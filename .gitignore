@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Data
+cape_cod_data/*.zip
+cape_cod_data/tables/
+**/.ipynb_checkpoints/
+
+# MODFLOW
+modflow_exe/mf6.exe
+modflow_workspace/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Results (keep .npz, remove temp)
+results/*.bak
+
+# LaTeX
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/*.synctex.gz
