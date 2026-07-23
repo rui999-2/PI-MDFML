@@ -1,0 +1,393 @@
+% ============================================================
+% PI-MDFML: 方法部分详细技术描述
+% 可以直接放入 paper/main.tex 的 Methodology 章节
+% ============================================================
+
+\section{Methodology}
+\label{sec:method}
+
+\subsection{Problem Formulation}
+
+We consider a forward model that describes contaminant transport in a 
+two-dimensional confined aquifer. The governing equation is the 
+advection-dispersion equation (ADE):
+
+\begin{equation}
+\frac{\partial C}{\partial t} = \nabla \cdot (\mathbf{D} \nabla C) - 
+\nabla \cdot (\mathbf{v} C) + Q(\mathbf{s}, t)
+\label{eq:ade}
+\end{equation}
+
+where $C(\mathbf{x}, t)$ is concentration at location $\mathbf{x}$ and 
+time $t$, $\mathbf{D}$ is the dispersion tensor, $\mathbf{v}$ is the 
+pore water velocity, and $Q$ represents source/sink terms. The velocity 
+field is computed from Darcy's law:
+
+\begin{equation}
+\mathbf{v} = -\frac{\mathbf{K}}{\phi} \nabla h
+\label{eq:darcy}
+\end{equation}
+
+where $\mathbf{K}$ is hydraulic conductivity, $\phi$ is porosity, and 
+$h$ is hydraulic head.
+
+The inverse problem: given sparse concentration measurements 
+$\mathbf{C}_{\text{obs}} \in \mathbb{R}^{T \times N_w}$ at $N_w$ 
+monitoring wells over $T$ time steps, and a hydraulic head field 
+$\mathbf{H} \in \mathbb{R}^{N_y \times N_x}$, estimate the source 
+locations $\mathbf{s} = (x_1, y_1, x_2, y_2)$. This is ill-posed 
+because multiple source configurations can produce similar 
+concentration patterns.
+
+\subsection{PI-MDFML Architecture}
+
+The overall architecture is shown in Figure~\ref{fig:architecture}. 
+It consists of four components: concentration encoder, head encoder, 
+cross-attention fusion module, and prediction head. Additionally, an 
+auxiliary branch and a differentiable physics forward model provide 
+physical constraints during training.
+
+\subsubsection{Concentration Encoder}
+
+The concentration encoder processes the time-series observations using 
+a three-layer LSTM network. Let $\mathbf{C} \in \mathbb{R}^{T \times N_w}$ 
+be the observed concentration matrix. The LSTM computes:
+
+\begin{align}
+\mathbf{i}_t &= \sigma(\mathbf{W}_{ii} \mathbf{c}_t + \mathbf{b}_{ii} + 
+\mathbf{W}_{hi} \mathbf{h}_{t-1} + \mathbf{b}_{hi}) \\
+\mathbf{f}_t &= \sigma(\mathbf{W}_{if} \mathbf{c}_t + \mathbf{b}_{if} + 
+\mathbf{W}_{hf} \mathbf{h}_{t-1} + \mathbf{b}_{hf}) \\
+\mathbf{g}_t &= \tanh(\mathbf{W}_{ig} \mathbf{c}_t + \mathbf{b}_{ig} + 
+\mathbf{W}_{hg} \mathbf{h}_{t-1} + \mathbf{b}_{hg}) \\
+\mathbf{o}_t &= \sigma(\mathbf{W}_{io} \mathbf{c}_t + \mathbf{b}_{io} + 
+\mathbf{W}_{ho} \mathbf{h}_{t-1} + \mathbf{b}_{ho}) \\
+\mathbf{h}_t &= \mathbf{o}_t \odot \tanh(\mathbf{c}_t)
+\end{align}
+
+where $\mathbf{c}_t$ is the concentration vector at time $t$, 
+$\mathbf{h}_t$ is the hidden state, and all $\mathbf{W}$ and $\mathbf{b}$ 
+are learnable parameters. Each LSTM layer has hidden size $d_h = 128$.
+
+After the LSTM, a Transformer self-attention layer captures 
+long-range temporal dependencies:
+
+\begin{equation}
+\text{Attention}(\mathbf{Q}, \mathbf{K}, \mathbf{V}) = 
+\text{softmax}\left(\frac{\mathbf{Q} \mathbf{K}^T}{\sqrt{d_k}}\right) \mathbf{V}
+\label{eq:attention}
+\end{equation}
+
+where $\mathbf{Q}, \mathbf{K}, \mathbf{V}$ are linear projections of 
+the LSTM output sequence.
+
+\textbf{Physics-guided positional encoding.} Instead of standard 
+sinusoidal positional encodings, we embed the actual physical time 
+(in days) into the attention mechanism:
+
+\begin{equation}
+\text{PE}(t, 2i) = \sin\left(\frac{t}{t_{\max}} \cdot 
+\frac{1}{10000^{2i/d_h}}\right), \quad
+\text{PE}(t, 2i+1) = \cos\left(\frac{t}{t_{\max}} \cdot 
+\frac{1}{10000^{2i/d_h}}\right)
+\label{eq:pe}
+\end{equation}
+
+where $t \in \{30, 60, \dots, 240\}$ days and $t_{\max} = 240$. 
+This lets the network know that, for example, the difference between 
+30 and 60 days represents one month of transport, not just one 
+sequence position.
+
+The output of the concentration encoder is a feature vector 
+$\mathbf{f}_{\text{conc}} \in \mathbb{R}^{128}$.
+
+\subsubsection{Head Encoder}
+
+The head encoder processes the hydraulic head field using a 
+convolutional neural network. Given $\mathbf{H} \in \mathbb{R}^{15 \times 20}$, 
+the network applies:
+
+\begin{enumerate}
+    \item Conv2D: 1 $\rightarrow$ 32 channels, $3\times3$ kernel, padding=1
+    \item BatchNorm + ReLU
+    \item MaxPool: $2\times2$, stride=2 (output: $8 \times 10 \times 32$)
+    \item Conv2D: 32 $\rightarrow$ 64 channels, $3\times3$ kernel, padding=1
+    \item BatchNorm + ReLU
+    \item MaxPool: $2\times2$, stride=2 (output: $4 \times 5 \times 64$)
+    \item Flatten + Linear: $64 \times 4 \times 5 \rightarrow 128$
+\end{enumerate}
+
+The output is $\mathbf{f}_{\text{head}} \in \mathbb{R}^{128}$.
+
+\subsubsection{Cross-Attention Fusion Module}
+
+The fusion module enables bidirectional information flow between 
+concentration and head features. Given $\mathbf{f}_{\text{conc}}$ and 
+$\mathbf{f}_{\text{head}}$, we compute attention in both directions:
+
+\textbf{Concentration $\rightarrow$ Head:}
+
+\begin{align}
+\mathbf{Q}_c &= \mathbf{W}_q^c \mathbf{f}_{\text{conc}}, \quad
+\mathbf{K}_h = \mathbf{W}_k^h \mathbf{f}_{\text{head}}, \quad
+\mathbf{V}_h = \mathbf{W}_v^h \mathbf{f}_{\text{head}} \\
+\mathbf{f}_{c \to h} &= \text{softmax}\left(
+\frac{\mathbf{Q}_c \mathbf{K}_h^{\top}}{\sqrt{d_k}}\right) \mathbf{V}_h
+\end{align}
+
+\textbf{Head $\rightarrow$ Concentration:}
+
+\begin{align}
+\mathbf{Q}_h &= \mathbf{W}_q^h \mathbf{f}_{\text{head}}, \quad
+\mathbf{K}_c = \mathbf{W}_k^c \mathbf{f}_{\text{conc}}, \quad
+\mathbf{V}_c = \mathbf{W}_v^c \mathbf{f}_{\text{conc}} \\
+\mathbf{f}_{h \to c} &= \text{softmax}\left(
+\frac{\mathbf{Q}_h \mathbf{K}_c^{\top}}{\sqrt{d_k}}\right) \mathbf{V}_c
+\end{align}
+
+The fused representation concatenates both attention outputs:
+
+\begin{equation}
+\mathbf{f}_{\text{fused}} = [\mathbf{f}_{c \to h}; \mathbf{f}_{h \to c}] 
+\in \mathbb{R}^{256}
+\label{eq:fused}
+\end{equation}
+
+\subsubsection{Prediction Head}
+
+The prediction head is a three-layer MLP with batch normalization and 
+dropout:
+
+\begin{align}
+\mathbf{h}_1 &= \text{Dropout}(\text{ReLU}(\text{BN}(\mathbf{W}_1 
+\mathbf{f}_{\text{fused}} + \mathbf{b}_1))) \\
+\mathbf{h}_2 &= \text{ReLU}(\mathbf{W}_2 \mathbf{h}_1 + \mathbf{b}_2) \\
+\hat{\mathbf{s}} &= \mathbf{W}_3 \mathbf{h}_2 + \mathbf{b}_3
+\end{align}
+
+where $\hat{\mathbf{s}} = (\hat{x}_1, \hat{y}_1, \hat{x}_2, \hat{y}_2)$ 
+is the predicted source location in normalized coordinates. 
+Dimensions: $256 \rightarrow 128 \rightarrow 64 \rightarrow 4$.
+
+\subsubsection{Auxiliary Boundary Prediction Branch}
+
+The auxiliary branch predicts boundary heads from concentration 
+features alone:
+
+\begin{equation}
+\hat{\mathbf{b}} = \text{MLP}_{\text{aux}}(\mathbf{f}_{\text{conc}}) 
+\in \mathbb{R}^2
+\end{equation}
+
+where $\hat{\mathbf{b}} = (\hat{h}_L, \hat{h}_R)$ are the predicted 
+left and right boundary heads. The auxiliary loss forces the 
+concentration encoder to learn features correlated with hydraulic 
+boundaries:
+
+\begin{equation}
+\mathcal{L}_{\text{aux}} = \|\hat{\mathbf{b}} - \mathbf{b}\|_2^2
+\label{eq:aux_loss}
+\end{equation}
+
+At test time, when boundary heads are unknown, this branch provides 
+estimated heads that allow the model to function without direct 
+boundary measurements.
+
+\subsection{Differentiable Physics Forward Model}
+
+A key innovation is the differentiable physics forward model that maps 
+predicted source locations to expected concentration fields. This model 
+is implemented entirely in PyTorch tensors, enabling gradient flow 
+from the physics loss back to the feature extractors.
+
+\subsubsection{Velocity Field Computation}
+
+Given the head field $\mathbf{H}$ and conductivity field $\mathbf{K}$, 
+we compute the velocity field via central finite differences:
+
+\begin{align}
+\frac{\partial h}{\partial x}\bigg|_{i,j} &\approx 
+\frac{h_{i,j+1} - h_{i,j-1}}{2\Delta x} \\
+\frac{\partial h}{\partial y}\bigg|_{i,j} &\approx 
+\frac{h_{i-1,j} - h_{i+1,j}}{2\Delta y} \\
+v_{x, i,j} &= -\frac{K_{i,j}}{\phi} \frac{\partial h}{\partial x}\bigg|_{i,j}, \quad
+v_{y, i,j} = -\frac{K_{i,j}}{\phi} \frac{\partial h}{\partial y}\bigg|_{i,j}
+\end{align}
+
+All operations use \texttt{torch.diff} or manual indexing and are 
+fully differentiable.
+
+\subsubsection{Velocity Interpolation at Source Location}
+
+The velocity at the predicted source location $\hat{\mathbf{s}}$ is 
+obtained via differentiable bilinear interpolation:
+
+\begin{equation}
+\mathbf{v}_{\hat{\mathbf{s}}} = \text{grid\_sample}(\mathbf{v}, 
+\hat{\mathbf{s}})
+\label{eq:interp}
+\end{equation}
+
+where \texttt{grid\_sample} is the standard PyTorch grid sampling 
+operation, providing sub-pixel accuracy with differentiable 
+bilinear interpolation.
+
+\subsubsection{Analytical ADE Solution}
+
+For each well $i$ at location $(x_i, y_i)$ and each time step $t$, 
+the expected concentration is computed using the 2D analytical 
+solution to the advection-dispersion equation:
+
+\begin{equation}
+\hat{C}_i(t) = \frac{M}{4\pi t \sqrt{D_L D_T}} 
+\exp\left(-\frac{(x_i - v t)^2}{4 D_L t} - 
+\frac{y_i^2}{4 D_T t}\right)
+\label{eq:analytical}
+\end{equation}
+
+where:
+\begin{itemize}
+    \item $M$ is the source strength parameter
+    \item $v = \|\mathbf{v}_{\hat{\mathbf{s}}}\|_2$ is the flow speed 
+          at the predicted source
+    \item $D_L = \alpha_L v + D_m$ is the longitudinal dispersion, 
+          with dispersivity $\alpha_L = 5.0$~m
+    \item $D_T = \alpha_T v + D_m$ is the transverse dispersion, 
+          with dispersivity $\alpha_T = 1.0$~m
+    \item $(x_i, y_i)$ are well coordinates in the flow-aligned 
+          coordinate system
+\end{itemize}
+
+\subsubsection{Scale-Invariant Physics Loss}
+
+Direct comparison of predicted and observed concentrations is 
+problematic because concentration magnitude varies with source 
+strength, which is unknown. We instead use a pattern-matching loss 
+that compares relative spatial distributions:
+
+\begin{equation}
+\mathcal{L}_{\text{physics}} = \sum_{t=1}^T 
+\left\|\frac{\hat{\mathbf{C}}(t)}{\|\hat{\mathbf{C}}(t)\|_2} - 
+\frac{\mathbf{C}_{\text{obs}}(t)}{\|\mathbf{C}_{\text{obs}}(t)\|_2}\right\|_2^2
+\label{eq:physics_loss}
+\end{equation}
+
+This focuses the optimization on matching \emph{where} the plume 
+goes rather than \emph{how strong} it is. The pattern loss is 
+invariant to multiplicative scaling of concentration, which is 
+essential when the absolute source strength is unknown.
+
+\subsection{Loss Function and Training Strategy}
+
+\subsubsection{Composite Loss}
+
+The total loss function combines four terms:
+
+\begin{equation}
+\mathcal{L} = \mathcal{L}_{\text{data}} + \lambda_{\text{aux}} 
+\mathcal{L}_{\text{aux}} + \lambda_{\text{phy}}(e) 
+\mathcal{L}_{\text{physics}} + \lambda_{\text{reg}} \|\Theta\|_2^2
+\label{eq:total_loss}
+\end{equation}
+
+where the components are:
+
+\textbf{Data loss:}
+\begin{equation}
+\mathcal{L}_{\text{data}} = w_{\text{src}} \|\hat{\mathbf{s}} - 
+\mathbf{s}\|_2^2 + \|\hat{\mathbf{k}} - \mathbf{k}\|_2^2 + 
+\|\hat{\mathbf{b}} - \mathbf{b}\|_2^2
+\end{equation}
+with $w_{\text{src}} = 2.0$ emphasizing source location accuracy.
+
+\textbf{Auxiliary loss:} $\lambda_{\text{aux}} = 0.3$ for the boundary 
+prediction branch.
+
+\textbf{Physics loss weight schedule:} The physics weight follows a 
+warm-up schedule:
+\begin{equation}
+\lambda_{\text{phy}}(e) = 
+\begin{cases}
+0.5 \cdot \frac{e}{50}, & e < 50 \\
+0.5, & e \geq 50
+\end{cases}
+\end{equation}
+where $e$ is the current epoch. This prevents the physics constraint 
+from overwhelming the data loss in early training.
+
+\textbf{Weight decay:} $\lambda_{\text{reg}} = 1 \times 10^{-4}$.
+
+\subsubsection{Optimization}
+
+We use the AdamW optimizer with:
+\begin{itemize}
+    \item Learning rate: $1 \times 10^{-3}$
+    \item Batch size: 256
+    \item Epochs: 100 (physics constraint active) to 200 (total)
+    \item Gradient clipping: $\|\mathbf{g}\|_2 \leq 1.0$
+\end{itemize}
+
+Data augmentation is applied during training: each batch has a 50\% 
+chance of receiving Gaussian noise $\mathcal{N}(0, \sigma^2)$ with 
+$\sigma \sim \text{Uniform}(0.01, 0.1)$ added to the concentration 
+input. This improves robustness to measurement noise.
+
+\subsubsection{Early Stopping with Best Model Saving}
+
+The physics constraint acts as a regularizer that prevents overfitting. 
+We monitor validation RMSE every 25 epochs and save the model with 
+the lowest average RMSE (known + unknown boundary). The optimal model 
+is typically found at epoch 100, when the physics weight has reached 
+its maximum and the model has converged.
+
+\subsection{Uncertainty Quantification}
+
+We use Monte Carlo (MC) Dropout \citep{gal2016} to quantify prediction 
+uncertainty. Dropout (rate $p=0.1$) remains active during inference, 
+and $N_{\text{MC}} = 100$ stochastic forward passes are performed. 
+The predictive mean and 95\% confidence intervals are:
+
+\begin{align}
+\bar{\mathbf{s}} &= \frac{1}{N_{\text{MC}}} \sum_{i=1}^{N_{\text{MC}}} 
+\hat{\mathbf{s}}_i \\
+\sigma_{\text{MC}} &= \sqrt{\frac{1}{N_{\text{MC}}-1} 
+\sum_{i=1}^{N_{\text{MC}}} (\hat{\mathbf{s}}_i - \bar{\mathbf{s}})^2} \\
+\text{CI}_{95\%} &= \bar{\mathbf{s}} \pm 1.96 \cdot \sigma_{\text{MC}}
+\label{eq:mc}
+\end{align}
+
+The model achieves 91\% empirical coverage at the nominal 95\% 
+confidence level on held-out test data, indicating well-calibrated 
+uncertainty estimates.
+
+\subsection{Comparison Methods}
+
+We compare PI-MDFML against several baselines.
+
+\textbf{Grid Search.} Exhaustive search over potential source locations 
+at 20~m resolution. For each candidate, the forward model (analytical 
+ADE) computes expected concentrations; the candidate minimizing MSE 
+is selected.
+
+\textbf{Particle Filter.} Sequential Monte Carlo with 500 particles 
+and 40 iterations. Particles are weighted by likelihood and resampled 
+at each iteration.
+
+\textbf{Ensemble Kalman Filter (EnKF).} Simplified ensemble Kalman 
+filter with 100 members and 20 iterations. The gradient-based update 
+uses numerical Jacobians.
+
+\textbf{MLP Baseline.} A 4-layer feedforward network:
+\begin{equation}
+\mathbb{R}^{380} \rightarrow \mathbb{R}^{512} \rightarrow 
+\mathbb{R}^{256} \rightarrow \mathbb{R}^{128} \rightarrow \mathbb{R}^4
+\end{equation}
+ReLU activation, dropout $p=0.2$, trained with AdamW and identical 
+data augmentation.
+
+\textbf{LSTM+CNN Baseline.} A 3-layer LSTM processes concentration 
+data (same architecture as PI-MDFML's concentration encoder), and 
+a 2-layer CNN processes head data (same as PI-MDFML's head encoder). 
+The outputs are concatenated and passed to a 2-layer MLP. This 
+isolates the contribution of cross-attention fusion and the auxiliary 
+branch.

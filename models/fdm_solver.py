@@ -321,7 +321,7 @@ class DifferentiableFDMSolver(nn.Module):
 
     # ============ 主前向 ============
 
-    def forward(self, source, head, K, return_velocity=False):
+    def forward(self, source, head, K, return_velocity=False, return_fields=False):
         """
         Args:
             source: (batch, 4) 源物理坐标 (x1,y1,x2,y2)
@@ -364,6 +364,7 @@ class DifferentiableFDMSolver(nn.Module):
         C = torch.zeros(batch_size, self.ny, self.nx, device=device)
 
         well_conc_list = []
+        field_list = [] if return_fields else None
         t_current = 0.0
 
         for period_idx in range(8):
@@ -394,12 +395,18 @@ class DifferentiableFDMSolver(nn.Module):
             # 记录当前应力期的井浓度
             well_conc = self._interp_at_wells(C)  # (batch, 10)
             well_conc_list.append(well_conc)
+            if return_fields:
+                field_list.append(C.clone())
 
             t_current = period_end
 
         # 堆叠时间步
         conc = torch.stack(well_conc_list, dim=1)  # (batch, 8, 10)
 
+        if return_velocity and return_fields:
+            return conc, vx, vy, torch.stack(field_list, dim=1)
+        if return_fields:
+            return conc, torch.stack(field_list, dim=1)
         if return_velocity:
             return conc, vx, vy
         return conc
