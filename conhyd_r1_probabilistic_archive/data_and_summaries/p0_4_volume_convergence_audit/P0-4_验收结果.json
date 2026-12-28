@@ -1,0 +1,12 @@
+{
+  "status": "completed",
+  "convergence_300_pass": true,
+  "zero_importance_hits_all_prefixes": true,
+  "uniform_crosscheck_pass": true,
+  "importance_reproduction_pass": true,
+  "all_criteria_pass": true,
+  "max_uniform_difference_in_combined_se": 2.7279379771427332,
+  "min_fraction_16k_to_32k_change_le5pct": 1.0,
+  "max_mean_16k_to_32k_change": 0.008440926996004988,
+  "zero_hits": 0
+}

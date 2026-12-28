@@ -1,0 +1,243 @@
+\documentclass[border=6pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{fontspec}
+\setmainfont{Arial}
+
+\definecolor{navy}{HTML}{1B435D}
+\definecolor{ink}{HTML}{1E2D3B}
+\definecolor{muted}{HTML}{4A5E6C}
+\definecolor{bandbg}{HTML}{F4F7FA}
+\definecolor{gridc}{HTML}{DCE4EA}
+
+% Model arm colours
+\definecolor{symB8}{HTML}{1E5F8A}
+\definecolor{symB12}{HTML}{178675}
+\definecolor{ordB8}{HTML}{CC6E38}
+
+% Diverging coverage-deviation cell colours (colour-blind-safe blue <-> neutral <-> terracotta)
+\definecolor{underStrong}{HTML}{3F7CA3}  % diff <= -20 pp
+\definecolor{underMed}{HTML}{6EA1C1}     % -20 < diff <= -14 pp
+\definecolor{underLight}{HTML}{9EC2D9}   % -14 < diff <= -7 pp
+\definecolor{underTint}{HTML}{CEE1ED}    % -7 < diff < -2 pp
+\definecolor{nearNom}{HTML}{EEF2F5}      % -2 <= diff <= +2 pp
+\definecolor{overTint}{HTML}{F4DFC8}     % +2 < diff <= +7 pp
+\definecolor{overLight}{HTML}{EAB78B}    % +7 < diff <= +15 pp
+\definecolor{overMed}{HTML}{DF965F}      % +15 < diff <= +25 pp
+\definecolor{overStrong}{HTML}{D67C42}   % diff > +25 pp
+
+\begin{document}
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  font=\sffamily\fontsize{8.8}{10.5}\selectfont
+]
+\path[use as bounding box] (0.0,-0.10) rectangle (18.2,11.15);
+
+% =========================================================
+% Panel titles
+% =========================================================
+\node[anchor=west, text=navy, font=\bfseries\fontsize{10.5}{12.5}\selectfont]
+  at (0.15,10.78) {(a)};
+\node[anchor=west, text=ink, font=\bfseries\fontsize{9.6}{11.5}\selectfont]
+  at (0.82,10.78) {Empirical joint coverage (\%)};
+
+\node[anchor=west, text=navy, font=\bfseries\fontsize{10.5}{12.5}\selectfont]
+  at (10.75,10.78) {(b)};
+\node[anchor=west, text=ink, font=\bfseries\fontsize{9.6}{11.5}\selectfont]
+  at (11.45,10.78) {50\% finite-box volume (mean $\pm$ seed SD)};
+
+% Column headers for Panel (a)
+\node[anchor=center, text=muted, font=\bfseries\fontsize{8.5}{10}\selectfont] at (1.58,10.16) {Regime / Heads};
+\node[anchor=center, text=muted, font=\bfseries\fontsize{8.5}{10}\selectfont] at (4.22,10.16) {Model arm};
+\node[anchor=center, text=ink,   font=\bfseries\fontsize{8.5}{10}\selectfont] at (6.05,10.16) {Nom.\ 50\%};
+\node[anchor=center, text=ink,   font=\bfseries\fontsize{8.5}{10}\selectfont] at (7.65,10.16) {Nom.\ 80\%};
+\node[anchor=center, text=ink,   font=\bfseries\fontsize{8.5}{10}\selectfont] at (9.25,10.16) {Nom.\ 90\%};
+
+% =========================================================
+% Row geometry:
+% 4 groups of 3 rows (12 rows total), top-to-bottom:
+% Group 1 (Outside / Complete): y = 9.48, 8.83, 8.18 (band [7.84, 9.82])
+% Group 2 (Outside / Missing):  y = 7.42, 6.77, 6.12 (band [5.78, 7.76])
+% Group 3 (Inside / Complete):  y = 5.36, 4.71, 4.06 (band [3.72, 5.70])
+% Group 4 (Inside / Missing):   y = 3.30, 2.65, 2.00 (band [1.66, 3.64])
+% =========================================================
+
+% Alternating group shading bands across both panels
+\fill[bandbg] (0.15, 7.84) rectangle (17.95, 9.82);
+\fill[white]  (0.15, 5.78) rectangle (17.95, 7.76);
+\fill[bandbg] (0.15, 3.72) rectangle (17.95, 5.70);
+\fill[white]  (0.15, 1.66) rectangle (17.95, 3.64);
+
+% Subtle horizontal dividers between groups
+\draw[navy!25, line width=0.6pt] (0.15, 9.82) -- (17.95, 9.82);
+\draw[gridc,   line width=0.5pt] (0.15, 7.80) -- (17.95, 7.80);
+\draw[gridc,   line width=0.5pt] (0.15, 5.74) -- (17.95, 5.74);
+\draw[gridc,   line width=0.5pt] (0.15, 3.68) -- (17.95, 3.68);
+\draw[navy!25, line width=0.6pt] (0.15, 1.66) -- (17.95, 1.66);
+
+% Group labels (crisp 8.8 pt Arial, zero squishing)
+\node[anchor=west, text=ink, align=left, font=\fontsize{8.7}{10.5}\selectfont] at (0.30, 8.83)
+  {\textbf{Outside clusters}\\{\color{muted}Complete heads}};
+\node[anchor=west, text=ink, align=left, font=\fontsize{8.7}{10.5}\selectfont] at (0.30, 6.77)
+  {\textbf{Outside clusters}\\{\color{muted}Missing heads}};
+\node[anchor=west, text=ink, align=left, font=\fontsize{8.7}{10.5}\selectfont] at (0.30, 4.71)
+  {\textbf{Inside clusters}\\{\color{muted}Complete heads}};
+\node[anchor=west, text=ink, align=left, font=\fontsize{8.7}{10.5}\selectfont] at (0.30, 2.65)
+  {\textbf{Inside clusters}\\{\color{muted}Missing heads}};
+
+% =========================================================
+% Panel (b) coordinate system:
+% x_zero = 10.95 cm; x_max (50) = 17.65 cm -> scale = 6.70 / 50 = 0.134 cm per (10^6 m^4)
+% =========================================================
+\foreach \vx in {10,20,30,40,50} {
+  \pgfmathsetmacro{\bx}{10.95 + \vx * 0.134}
+  \draw[gridc, line width=0.5pt] (\bx, 1.66) -- (\bx, 9.82);
+}
+\draw[muted, line width=0.85pt] (10.95, 1.66) -- (10.95, 9.82);
+\draw[muted, line width=0.85pt] (10.95, 1.66) -- (17.65, 1.66);
+
+\foreach \vx in {0,10,20,30,40,50} {
+  \pgfmathsetmacro{\bx}{10.95 + \vx * 0.134}
+  \draw[muted, line width=0.75pt] (\bx, 1.66) -- (\bx, 1.54);
+  \node[anchor=north, text=ink, font=\fontsize{8.5}{10}\selectfont] at (\bx, 1.48) {\vx};
+}
+\node[anchor=north, text=ink, font=\fontsize{8.8}{10.5}\selectfont]
+  at (14.30, 0.96) {Finite-box volume $V_{0.50,\mathcal{B}}$ ($10^6\ \mathrm{m}^4$)};
+
+% Helper macro for one data row:
+% \datarow{y}{armColour}{armLabel}{v50}{c50}{t50}{v80}{c80}{t80}{v90}{c90}{t90}{volMean}{volSD}
+\newcommand{\datarow}[9]{%
+  % will be invoked via 2-stage helper because TeX allows max 9 args
+}
+
+% Instead, define clean helper macros for heatmap cell and bar:
+\newcommand{\hcell}[5]{% xcenter, ycenter, fillcol, textcol, value
+  \fill[#3, rounded corners=0.6mm] (#1-0.71, #2-0.255) rectangle (#1+0.71, #2+0.255);
+  \node[anchor=center, text=#4, font=\fontsize{8.7}{10}\selectfont] at (#1, #2) {#5};
+}
+\newcommand{\armlabel}[3]{% ycenter, colour, text
+  \fill[#2, rounded corners=0.4mm] (3.32, #1-0.12) rectangle (3.56, #1+0.12);
+  \node[anchor=west, text=ink, font=\fontsize{8.6}{10}\selectfont] at (3.68, #1) {#3};
+}
+\newcommand{\volbar}[4]{% ycenter, colour, mean, sd
+  \pgfmathsetmacro{\xend}{10.95 + #3 * 0.134}
+  \pgfmathsetmacro{\xlo}{10.95 + (#3 - #4) * 0.134}
+  \pgfmathsetmacro{\xhi}{10.95 + (#3 + #4) * 0.134}
+  \fill[#2] (10.95, #1-0.19) rectangle (\xend, #1+0.19);
+  \draw[white, line width=1.65pt, line cap=round] (\xlo, #1) -- (\xhi, #1);
+  \draw[white, line width=1.65pt, line cap=round] (\xlo, #1-0.095) -- (\xlo, #1+0.095);
+  \draw[white, line width=1.65pt, line cap=round] (\xhi, #1-0.095) -- (\xhi, #1+0.095);
+  \draw[ink, line width=0.85pt] (\xlo, #1) -- (\xhi, #1);
+  \draw[ink, line width=0.85pt] (\xlo, #1-0.095) -- (\xlo, #1+0.095);
+  \draw[ink, line width=0.85pt] (\xhi, #1-0.095) -- (\xhi, #1+0.095);
+}
+
+% =========================================================
+% ALL 12 ROWS (EXACT VALUES FROM SUPPLEMENTARY TABLE S3)
+% =========================================================
+
+% --- Group 1: Outside clusters / Complete heads ---
+% Sym. B8: 26.30 (-23.70), 62.65 (-17.35), 79.60 (-10.40); Vol 31.912 +- 2.966
+\armlabel{9.48}{symB8}{Sym.\ B8}
+\hcell{6.05}{9.48}{underStrong}{white}{26.30}
+\hcell{7.65}{9.48}{underMed}{white}{62.65}
+\hcell{9.25}{9.48}{underLight}{ink}{79.60}
+\volbar{9.48}{symB8}{31.912}{2.966}
+
+% Sym. B12: 25.70 (-24.30), 65.55 (-14.45), 82.10 (-7.90); Vol 35.582 +- 6.306
+\armlabel{8.83}{symB12}{Sym.\ B12}
+\hcell{6.05}{8.83}{underStrong}{white}{25.70}
+\hcell{7.65}{8.83}{underMed}{white}{65.55}
+\hcell{9.25}{8.83}{underLight}{ink}{82.10}
+\volbar{8.83}{symB12}{35.582}{6.306}
+
+% Ord. B8: 29.75 (-20.25), 67.95 (-12.05), 82.10 (-7.90); Vol 32.659 +- 10.514
+\armlabel{8.18}{ordB8}{Ord.\ B8}
+\hcell{6.05}{8.18}{underStrong}{white}{29.75}
+\hcell{7.65}{8.18}{underLight}{ink}{67.95}
+\hcell{9.25}{8.18}{underLight}{ink}{82.10}
+\volbar{8.18}{ordB8}{32.659}{10.514}
+
+% --- Group 2: Outside clusters / Missing heads ---
+% Sym. B8: 26.95 (-23.05), 55.60 (-24.40), 69.10 (-20.90); Vol 10.087 +- 1.092
+\armlabel{7.42}{symB8}{Sym.\ B8}
+\hcell{6.05}{7.42}{underStrong}{white}{26.95}
+\hcell{7.65}{7.42}{underStrong}{white}{55.60}
+\hcell{9.25}{7.42}{underStrong}{white}{69.10}
+\volbar{7.42}{symB8}{10.087}{1.092}
+
+% Sym. B12: 28.25 (-21.75), 56.50 (-23.50), 71.65 (-18.35); Vol 10.203 +- 1.813
+\armlabel{6.77}{symB12}{Sym.\ B12}
+\hcell{6.05}{6.77}{underStrong}{white}{28.25}
+\hcell{7.65}{6.77}{underStrong}{white}{56.50}
+\hcell{9.25}{6.77}{underMed}{white}{71.65}
+\volbar{6.77}{symB12}{10.203}{1.813}
+
+% Ord. B8: 31.20 (-18.80), 61.30 (-18.70), 74.35 (-15.65); Vol 13.327 +- 3.010
+\armlabel{6.12}{ordB8}{Ord.\ B8}
+\hcell{6.05}{6.12}{underMed}{white}{31.20}
+\hcell{7.65}{6.12}{underMed}{white}{61.30}
+\hcell{9.25}{6.12}{underMed}{white}{74.35}
+\volbar{6.12}{ordB8}{13.327}{3.010}
+
+% --- Group 3: Inside clusters / Complete heads ---
+% Sym. B8: 81.95 (+31.95), 94.65 (+14.65), 97.25 (+7.25); Vol 25.183 +- 6.598
+\armlabel{5.36}{symB8}{Sym.\ B8}
+\hcell{6.05}{5.36}{overStrong}{white}{81.95}
+\hcell{7.65}{5.36}{overLight}{ink}{94.65}
+\hcell{9.25}{5.36}{overLight}{ink}{97.25}
+\volbar{5.36}{symB8}{25.183}{6.598}
+
+% Sym. B12: 82.05 (+32.05), 95.05 (+15.05), 97.20 (+7.20); Vol 32.365 +- 8.933
+\armlabel{4.71}{symB12}{Sym.\ B12}
+\hcell{6.05}{4.71}{overStrong}{white}{82.05}
+\hcell{7.65}{4.71}{overMed}{white}{95.05}
+\hcell{9.25}{4.71}{overLight}{ink}{97.20}
+\volbar{4.71}{symB12}{32.365}{8.933}
+
+% Ord. B8: 82.55 (+32.55), 94.45 (+14.45), 96.35 (+6.35); Vol 28.193 +- 11.310
+\armlabel{4.06}{ordB8}{Ord.\ B8}
+\hcell{6.05}{4.06}{overStrong}{white}{82.55}
+\hcell{7.65}{4.06}{overLight}{ink}{94.45}
+\hcell{9.25}{4.06}{overTint}{ink}{96.35}
+\volbar{4.06}{ordB8}{28.193}{11.310}
+
+% --- Group 4: Inside clusters / Missing heads ---
+% Sym. B8: 59.60 (+9.60), 84.35 (+4.35), 90.60 (+0.60); Vol 4.984 +- 0.251
+\armlabel{3.30}{symB8}{Sym.\ B8}
+\hcell{6.05}{3.30}{overLight}{ink}{59.60}
+\hcell{7.65}{3.30}{overTint}{ink}{84.35}
+\hcell{9.25}{3.30}{nearNom}{ink}{90.60}
+\volbar{3.30}{symB8}{4.984}{0.251}
+
+% Sym. B12: 54.85 (+4.85), 82.25 (+2.25), 89.50 (-0.50); Vol 4.326 +- 0.981
+\armlabel{2.65}{symB12}{Sym.\ B12}
+\hcell{6.05}{2.65}{overTint}{ink}{54.85}
+\hcell{7.65}{2.65}{overTint}{ink}{82.25}
+\hcell{9.25}{2.65}{nearNom}{ink}{89.50}
+\volbar{2.65}{symB12}{4.326}{0.981}
+
+% Ord. B8: 63.00 (+13.00), 85.15 (+5.15), 91.60 (+1.60); Vol 6.489 +- 1.072
+\armlabel{2.00}{ordB8}{Ord.\ B8}
+\hcell{6.05}{2.00}{overLight}{ink}{63.00}
+\hcell{7.65}{2.00}{overTint}{ink}{85.15}
+\hcell{9.25}{2.00}{nearNom}{ink}{91.60}
+\volbar{2.00}{ordB8}{6.489}{1.072}
+
+% =========================================================
+% Legend under Panel (a)
+% =========================================================
+\fill[underStrong, rounded corners=0.4mm] (0.30, 0.98) rectangle (0.68, 1.24);
+\node[anchor=west, text=ink, font=\fontsize{8.3}{10}\selectfont] at (0.78, 1.11) {Below nominal};
+
+\fill[nearNom, draw=muted!50, line width=0.5pt, rounded corners=0.4mm] (3.55, 0.98) rectangle (3.93, 1.24);
+\node[anchor=west, text=ink, font=\fontsize{8.3}{10}\selectfont] at (4.03, 1.11) {Near nominal ($\pm 2$~pp)};
+
+\fill[overStrong, rounded corners=0.4mm] (7.55, 0.98) rectangle (7.93, 1.24);
+\node[anchor=west, text=ink, font=\fontsize{8.3}{10}\selectfont] at (8.03, 1.11) {Above nominal};
+
+\node[anchor=north west, text=muted, font=\fontsize{8.0}{9.8}\selectfont, text width=9.65cm, align=left]
+  at (0.25, 0.72) {Cell shading shows deviation direction relative to nominal coverage (not probabilistic superiority).};
+
+\end{tikzpicture}
+\end{document}

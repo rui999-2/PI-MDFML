@@ -1,0 +1,2884 @@
+{
+  "selection": [
+    {
+      "method": "pi_mdfml_pure_nll",
+      "seed": 42,
+      "head": "known",
+      "sample_id": 308,
+      "rank_in_group": 1,
+      "selection_score_max_relative_se": 0.02806836503592204,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 1.5640770248728362,
+          "original_volume_m4": 53124080.81438296,
+          "original_mc_se_m4": 922824.3934625287,
+          "original_relative_se": 0.017371112672742575,
+          "original_ess": 1832.0973983852489,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 0.2649416822769007,
+          "original_volume_m4": 158416949.84144953,
+          "original_mc_se_m4": 2427057.863591386,
+          "original_relative_se": 0.015320695582262438,
+          "original_ess": 2088.52404425921,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": -0.7153020515864015,
+          "original_volume_m4": 261612983.6390498,
+          "original_mc_se_m4": 5014657.615503653,
+          "original_relative_se": 0.019168229136602905,
+          "original_ess": 1635.3980445649393,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": -1.8351032221023427,
+          "original_volume_m4": 418322357.6170439,
+          "original_mc_se_m4": 11741624.636282712,
+          "original_relative_se": 0.02806836503592204,
+          "original_ess": 969.1975463408294,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "pi_mdfml_pure_nll",
+      "seed": 42,
+      "head": "known",
+      "sample_id": 329,
+      "rank_in_group": 2,
+      "selection_score_max_relative_se": 0.028015184875309667,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 2.3772241849669387,
+          "original_volume_m4": 21304361.12038654,
+          "original_mc_se_m4": 399242.78077535954,
+          "original_relative_se": 0.018739955566811937,
+          "original_ess": 1679.992307148191,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 1.0628310363943108,
+          "original_volume_m4": 67352546.8479455,
+          "original_mc_se_m4": 1089781.7196631012,
+          "original_relative_se": 0.016180260000017262,
+          "original_ess": 1976.7630614407594,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 0.07375986742286815,
+          "original_volume_m4": 117703414.20155482,
+          "original_mc_se_m4": 2380803.5341420933,
+          "original_relative_se": 0.020227140820785503,
+          "original_ess": 1530.9763272394282,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": -0.9808892959491397,
+          "original_volume_m4": 194567669.4132689,
+          "original_mc_se_m4": 5450849.229370861,
+          "original_relative_se": 0.028015184875309667,
+          "original_ess": 972.006603779267,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "pi_mdfml_pure_nll",
+      "seed": 42,
+      "head": "known",
+      "sample_id": 681,
+      "rank_in_group": 3,
+      "selection_score_max_relative_se": 0.027774105406743962,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 2.4056179663613397,
+          "original_volume_m4": 20559137.261265412,
+          "original_mc_se_m4": 384069.10480723326,
+          "original_relative_se": 0.018681187830329894,
+          "original_ess": 1686.2206379127533,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 1.0823354935262655,
+          "original_volume_m4": 67212010.40594496,
+          "original_mc_se_m4": 1075807.3532725498,
+          "original_relative_se": 0.01600617727062355,
+          "original_ess": 1998.8974579372166,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 0.08361522045134567,
+          "original_volume_m4": 115990949.46083084,
+          "original_mc_se_m4": 2300247.1385147376,
+          "original_relative_se": 0.019831263984018955,
+          "original_ess": 1569.061519074734,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": -0.9836824182710416,
+          "original_volume_m4": 182004694.09941253,
+          "original_mc_se_m4": 5055017.558439275,
+          "original_relative_se": 0.027774105406743962,
+          "original_ess": 984.8789313425646,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "pi_mdfml_pure_nll",
+      "seed": 42,
+      "head": "unknown",
+      "sample_id": 703,
+      "rank_in_group": 1,
+      "selection_score_max_relative_se": 0.028647280837255127,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 2.0118127560933603,
+          "original_volume_m4": 32643168.728808183,
+          "original_mc_se_m4": 584764.4926707277,
+          "original_relative_se": 0.017913839723367984,
+          "original_ess": 1770.011964264952,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 0.6823944618906829,
+          "original_volume_m4": 103093577.10963613,
+          "original_mc_se_m4": 1590718.8242598195,
+          "original_relative_se": 0.015429853816869211,
+          "original_ess": 2073.987906172145,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": -0.3369406981496702,
+          "original_volume_m4": 168595728.24936536,
+          "original_mc_se_m4": 3258655.533392582,
+          "original_relative_se": 0.019328221226179543,
+          "original_ess": 1619.0935042245721,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": -1.4416779636810069,
+          "original_volume_m4": 271130304.75831276,
+          "original_mc_se_m4": 7767145.983901956,
+          "original_relative_se": 0.028647280837255127,
+          "original_ess": 939.3137859007684,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "pi_mdfml_pure_nll",
+      "seed": 42,
+      "head": "unknown",
+      "sample_id": 417,
+      "rank_in_group": 2,
+      "selection_score_max_relative_se": 0.028559332147703054,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 2.2414265368333357,
+          "original_volume_m4": 26692544.66418574,
+          "original_mc_se_m4": 467564.977869063,
+          "original_relative_se": 0.01751668803972857,
+          "original_ess": 1815.2112278168945,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 0.9264042418278663,
+          "original_volume_m4": 80453096.9918315,
+          "original_mc_se_m4": 1247121.62445561,
+          "original_relative_se": 0.015501225820831133,
+          "original_ess": 2064.5375985804826,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": -0.07290503984595721,
+          "original_volume_m4": 133334776.5598377,
+          "original_mc_se_m4": 2622610.3941537663,
+          "original_relative_se": 0.019669365051036003,
+          "original_ess": 1584.961649476715,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": -1.2198986970681527,
+          "original_volume_m4": 224840034.69004446,
+          "original_mc_se_m4": 6421281.2308140565,
+          "original_relative_se": 0.028559332147703054,
+          "original_ess": 943.7728915417038,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "pi_mdfml_pure_nll",
+      "seed": 42,
+      "head": "unknown",
+      "sample_id": 244,
+      "rank_in_group": 3,
+      "selection_score_max_relative_se": 0.02850218601904079,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 1.8260851476183027,
+          "original_volume_m4": 40304949.89021082,
+          "original_mc_se_m4": 710270.80961493,
+          "original_relative_se": 0.01762242135394489,
+          "original_ess": 1803.0540583550307,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 0.49689046389392344,
+          "original_volume_m4": 124297543.34276164,
+          "original_mc_se_m4": 1947488.579714797,
+          "original_relative_se": 0.015667957124015093,
+          "original_ess": 2042.6272923423905,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": -0.5318195328589743,
+          "original_volume_m4": 213073415.72041383,
+          "original_mc_se_m4": 4209391.407659165,
+          "original_relative_se": 0.01975559172141191,
+          "original_ess": 1576.4696263909489,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": -1.6224323271599608,
+          "original_volume_m4": 345132816.3039341,
+          "original_mc_se_m4": 9837039.731570162,
+          "original_relative_se": 0.02850218601904079,
+          "original_ess": 946.6856023404387,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "pi_mdfml_pure_nll",
+      "seed": 123,
+      "head": "known",
+      "sample_id": 34,
+      "rank_in_group": 1,
+      "selection_score_max_relative_se": 0.029516033130745495,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 3.1007768469736274,
+          "original_volume_m4": 11298431.510052575,
+          "original_mc_se_m4": 195927.4996503116,
+          "original_relative_se": 0.0173411238078479,
+          "original_ess": 1835.5973542080017,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 1.7415091252941433,
+          "original_volume_m4": 34304104.91188853,
+          "original_mc_se_m4": 547906.4748773384,
+          "original_relative_se": 0.015972038223549576,
+          "original_ess": 2003.2679378982823,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 0.672712228674789,
+          "original_volume_m4": 57859028.21206786,
+          "original_mc_se_m4": 1188373.216596561,
+          "original_relative_se": 0.020539114695132366,
+          "original_ess": 1501.7430759070678,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": -0.39969437990382517,
+          "original_volume_m4": 96802623.04045677,
+          "original_mc_se_m4": 2857229.4288051887,
+          "original_relative_se": 0.029516033130745495,
+          "original_ess": 896.7611425386907,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "pi_mdfml_pure_nll",
+      "seed": 123,
+      "head": "known",
+      "sample_id": 799,
+      "rank_in_group": 2,
+      "selection_score_max_relative_se": 0.029239552257825884,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 2.6544230990894335,
+          "original_volume_m4": 17362854.526330214,
+          "original_mc_se_m4": 300327.2022708459,
+          "original_relative_se": 0.017297109862632856,
+          "original_ess": 1840.7474062129577,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 1.2265017155604259,
+          "original_volume_m4": 54899026.21891679,
+          "original_mc_se_m4": 904577.7179875504,
+          "original_relative_se": 0.016477117724828717,
+          "original_ess": 1939.6017689351443,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 0.14583779364317062,
+          "original_volume_m4": 97372329.94911751,
+          "original_mc_se_m4": 2128606.111866245,
+          "original_relative_se": 0.021860482469491703,
+          "original_ess": 1385.224491614145,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": -0.837910672642805,
+          "original_volume_m4": 160682154.36005634,
+          "original_mc_se_m4": 4698274.249310913,
+          "original_relative_se": 0.029239552257825884,
+          "original_ess": 910.0147288548656,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "pi_mdfml_pure_nll",
+      "seed": 123,
+      "head": "known",
+      "sample_id": 443,
+      "rank_in_group": 3,
+      "selection_score_max_relative_se": 0.02900474713783723,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 3.1985744559332314,
+          "original_volume_m4": 9836822.832187403,
+          "original_mc_se_m4": 173842.88830545178,
+          "original_relative_se": 0.017672666395557573,
+          "original_ess": 1797.3084924784393,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 1.8440990212619277,
+          "original_volume_m4": 31001093.266623873,
+          "original_mc_se_m4": 494747.53411751735,
+          "original_relative_se": 0.015959035052811127,
+          "original_ess": 2004.935170193021,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 0.820644079730448,
+          "original_volume_m4": 53891047.519541845,
+          "original_mc_se_m4": 1100781.0574750046,
+          "original_relative_se": 0.02042604677661613,
+          "original_ess": 1512.2595461993453,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": -0.25395089854541686,
+          "original_volume_m4": 89691756.33487241,
+          "original_mc_se_m4": 2601486.7128414847,
+          "original_relative_se": 0.02900474713783723,
+          "original_ess": 921.4801323690804,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "pi_mdfml_pure_nll",
+      "seed": 123,
+      "head": "unknown",
+      "sample_id": 111,
+      "rank_in_group": 1,
+      "selection_score_max_relative_se": 0.029276764829669774,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 3.055154055667932,
+          "original_volume_m4": 11798146.45996554,
+          "original_mc_se_m4": 210159.26441331144,
+          "original_relative_se": 0.01781290519883284,
+          "original_ess": 1781.379328060524,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 1.712333681968128,
+          "original_volume_m4": 36327230.11050094,
+          "original_mc_se_m4": 559859.925589153,
+          "original_relative_se": 0.015411577593066115,
+          "original_ess": 2076.4147133412034,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 0.6642943411508142,
+          "original_volume_m4": 62583307.20767301,
+          "original_mc_se_m4": 1241644.5098492948,
+          "original_relative_se": 0.01983986729447023,
+          "original_ess": 1568.2219012993403,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": -0.46458379619040197,
+          "original_volume_m4": 100464432.68968065,
+          "original_mc_se_m4": 2941273.569601969,
+          "original_relative_se": 0.029276764829669774,
+          "original_ess": 908.215452233503,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "pi_mdfml_pure_nll",
+      "seed": 123,
+      "head": "unknown",
+      "sample_id": 588,
+      "rank_in_group": 2,
+      "selection_score_max_relative_se": 0.029170563269956776,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 2.6903152607837284,
+          "original_volume_m4": 16494744.02959999,
+          "original_mc_se_m4": 289892.6688091378,
+          "original_relative_se": 0.017574851012475388,
+          "original_ess": 1808.5125104224892,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 1.3124462733534936,
+          "original_volume_m4": 51393734.15133043,
+          "original_mc_se_m4": 832874.2560302762,
+          "original_relative_se": 0.016205754841200144,
+          "original_ess": 1973.5426977341372,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 0.23133319454462012,
+          "original_volume_m4": 90673935.83128074,
+          "original_mc_se_m4": 1888663.7970178896,
+          "original_relative_se": 0.020829180730967425,
+          "original_ess": 1475.1667333912626,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": -0.8013758403051312,
+          "original_volume_m4": 154531204.36178488,
+          "original_mc_se_m4": 4507762.274018066,
+          "original_relative_se": 0.029170563269956776,
+          "original_ess": 913.3632554638574,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "pi_mdfml_pure_nll",
+      "seed": 123,
+      "head": "unknown",
+      "sample_id": 656,
+      "rank_in_group": 3,
+      "selection_score_max_relative_se": 0.02908885523982261,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 2.372657870589638,
+          "original_volume_m4": 22487798.75264076,
+          "original_mc_se_m4": 402090.40608993673,
+          "original_relative_se": 0.017880380846200826,
+          "original_ess": 1773.7711346944218,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 0.9394332238097551,
+          "original_volume_m4": 72014440.09550534,
+          "original_mc_se_m4": 1175766.1127111062,
+          "original_relative_se": 0.01632681044456929,
+          "original_ess": 1958.3257125488415,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": -0.17136305759417583,
+          "original_volume_m4": 129214967.11016628,
+          "original_mc_se_m4": 2789723.0311899465,
+          "original_relative_se": 0.02158978246545913,
+          "original_ess": 1408.162063938519,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": -1.1305778532041446,
+          "original_volume_m4": 215113423.59961697,
+          "original_mc_se_m4": 6257403.239231898,
+          "original_relative_se": 0.02908885523982261,
+          "original_ess": 917.3507841155517,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "pi_mdfml_pure_nll",
+      "seed": 2024,
+      "head": "known",
+      "sample_id": 152,
+      "rank_in_group": 1,
+      "selection_score_max_relative_se": 0.030869505716843586,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 3.69016731432799,
+          "original_volume_m4": 5674408.78878663,
+          "original_mc_se_m4": 103556.90866193917,
+          "original_relative_se": 0.018249814653216578,
+          "original_ess": 1732.7567604297826,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 2.1676434658754378,
+          "original_volume_m4": 19697890.54636709,
+          "original_mc_se_m4": 341287.91753632005,
+          "original_relative_se": 0.017326115034143302,
+          "original_ess": 1837.3517523195374,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 1.0619409721700597,
+          "original_volume_m4": 37047872.27415385,
+          "original_mc_se_m4": 848799.0813580408,
+          "original_relative_se": 0.022910872588766687,
+          "original_ess": 1300.524471205715,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": 0.0316960206930099,
+          "original_volume_m4": 60980759.31916287,
+          "original_mc_se_m4": 1882445.898420361,
+          "original_relative_se": 0.030869505716843586,
+          "original_ess": 835.5375090223528,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "pi_mdfml_pure_nll",
+      "seed": 2024,
+      "head": "known",
+      "sample_id": 192,
+      "rank_in_group": 2,
+      "selection_score_max_relative_se": 0.02961899218428951,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 4.548476422189307,
+          "original_volume_m4": 1963777.955626076,
+          "original_mc_se_m4": 40546.16939728635,
+          "original_relative_se": 0.020647023397489837,
+          "original_ess": 1491.7889182639208,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 2.97138665277652,
+          "original_volume_m4": 8470686.008044213,
+          "original_mc_se_m4": 162472.7795916125,
+          "original_relative_se": 0.019180592863118726,
+          "original_ess": 1634.1312511837727,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 1.9566064850237928,
+          "original_volume_m4": 16152695.081877036,
+          "original_mc_se_m4": 370804.7039453709,
+          "original_relative_se": 0.022956212697991526,
+          "original_ess": 1297.0174208567644,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": 0.9184131262165096,
+          "original_volume_m4": 28024312.59577066,
+          "original_mc_se_m4": 830051.8957442173,
+          "original_relative_se": 0.02961899218428951,
+          "original_ess": 891.8926706855511,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "pi_mdfml_pure_nll",
+      "seed": 2024,
+      "head": "known",
+      "sample_id": 700,
+      "rank_in_group": 3,
+      "selection_score_max_relative_se": 0.029577093260409082,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 3.574209664678276,
+          "original_volume_m4": 6502372.863501268,
+          "original_mc_se_m4": 117454.67996364321,
+          "original_relative_se": 0.018063356628306076,
+          "original_ess": 1753.3222264906312,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 2.05373831322144,
+          "original_volume_m4": 22535808.09551182,
+          "original_mc_se_m4": 393594.15783557825,
+          "original_relative_se": 0.01746527819936333,
+          "original_ess": 1821.1549499419789,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 0.9593419239169868,
+          "original_volume_m4": 40871510.87403031,
+          "original_mc_se_m4": 886914.7960648735,
+          "original_relative_se": 0.0217000736478381,
+          "original_ess": 1398.7601389746562,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": -0.04448355549673585,
+          "original_volume_m4": 68350080.9765152,
+          "original_mc_se_m4": 2021596.7193989027,
+          "original_relative_se": 0.029577093260409082,
+          "original_ess": 893.8695335603454,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "pi_mdfml_pure_nll",
+      "seed": 2024,
+      "head": "unknown",
+      "sample_id": 767,
+      "rank_in_group": 1,
+      "selection_score_max_relative_se": 0.030833719001399036,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 3.594507219463901,
+          "original_volume_m4": 5638023.562141166,
+          "original_mc_se_m4": 108059.09635923449,
+          "original_relative_se": 0.019166130678282697,
+          "original_ess": 1635.6131674397734,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 2.0044407746312154,
+          "original_volume_m4": 22660611.162157256,
+          "original_mc_se_m4": 415509.1827605202,
+          "original_relative_se": 0.01833618607138062,
+          "original_ess": 1723.3230347746137,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 0.8804034138787886,
+          "original_volume_m4": 42628793.544555105,
+          "original_mc_se_m4": 986030.2855343089,
+          "original_relative_se": 0.02313061673921693,
+          "original_ess": 1283.6386587561403,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": -0.10630215858393963,
+          "original_volume_m4": 71499046.20996769,
+          "original_mc_se_m4": 2204581.499706188,
+          "original_relative_se": 0.030833719001399036,
+          "original_ess": 837.0815448661996,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "pi_mdfml_pure_nll",
+      "seed": 2024,
+      "head": "unknown",
+      "sample_id": 152,
+      "rank_in_group": 2,
+      "selection_score_max_relative_se": 0.030461852088559158,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 4.181008891814375,
+          "original_volume_m4": 3413990.685434594,
+          "original_mc_se_m4": 62515.13023929516,
+          "original_relative_se": 0.018311453076310054,
+          "original_ess": 1726.0184694014126,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 2.642607091222573,
+          "original_volume_m4": 12106172.210527832,
+          "original_mc_se_m4": 214063.67147807087,
+          "original_relative_se": 0.017682192831514135,
+          "original_ess": 1796.2214262055588,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 1.570782607230546,
+          "original_volume_m4": 21682754.99204143,
+          "original_mc_se_m4": 491033.07976924285,
+          "original_relative_se": 0.0226462495171612,
+          "original_ess": 1321.2342905655387,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": 0.5446102561561486,
+          "original_volume_m4": 37699680.030993715,
+          "original_mc_se_m4": 1148402.0768901377,
+          "original_relative_se": 0.030461852088559158,
+          "original_ess": 853.3599027358224,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "pi_mdfml_pure_nll",
+      "seed": 2024,
+      "head": "unknown",
+      "sample_id": 488,
+      "rank_in_group": 3,
+      "selection_score_max_relative_se": 0.030156015689227492,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 4.516684064718315,
+          "original_volume_m4": 2336060.0507325726,
+          "original_mc_se_m4": 44317.793384799734,
+          "original_relative_se": 0.018971170441830883,
+          "original_ess": 1655.7440942432784,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 2.968593574893549,
+          "original_volume_m4": 8735302.888989473,
+          "original_mc_se_m4": 163064.71359654347,
+          "original_relative_se": 0.018667322206088643,
+          "original_ess": 1687.694017935787,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 1.9015638549805023,
+          "original_volume_m4": 16840141.131589226,
+          "original_mc_se_m4": 381666.25356946205,
+          "original_relative_se": 0.02266407689740328,
+          "original_ess": 1319.8260553158598,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": 0.7811136595927618,
+          "original_volume_m4": 30090019.740639444,
+          "original_mc_se_m4": 907395.107387888,
+          "original_relative_se": 0.030156015689227492,
+          "original_ess": 867.0741590552254,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "pi_mdfml_pure_nll",
+      "seed": 2025,
+      "head": "known",
+      "sample_id": 644,
+      "rank_in_group": 1,
+      "selection_score_max_relative_se": 0.02831591621507073,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 4.399439780625085,
+          "original_volume_m4": 2833575.190268626,
+          "original_mc_se_m4": 51330.385600443864,
+          "original_relative_se": 0.018115060357928134,
+          "original_ess": 1747.5920606500952,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 2.905212728529113,
+          "original_volume_m4": 9920953.161688711,
+          "original_mc_se_m4": 169458.83612011583,
+          "original_relative_se": 0.017080902747783067,
+          "original_ess": 1866.2752777894311,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 1.9360367033735644,
+          "original_volume_m4": 17247585.7157014,
+          "original_mc_se_m4": 364110.7999432642,
+          "original_relative_se": 0.021110827100386267,
+          "original_ess": 1449.908193793437,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": 0.9781622264153338,
+          "original_volume_m4": 26800668.14715895,
+          "original_mc_se_m4": 758885.4737628676,
+          "original_relative_se": 0.02831591621507073,
+          "original_ess": 956.2643086645129,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "pi_mdfml_pure_nll",
+      "seed": 2025,
+      "head": "known",
+      "sample_id": 294,
+      "rank_in_group": 2,
+      "selection_score_max_relative_se": 0.028192617819130548,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 4.9700996674510645,
+          "original_volume_m4": 1526286.6733563878,
+          "original_mc_se_m4": 28620.73444968305,
+          "original_relative_se": 0.018751873386108057,
+          "original_ess": 1678.732464912985,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 3.4654642789594083,
+          "original_volume_m4": 5532016.774658307,
+          "original_mc_se_m4": 96539.42601632727,
+          "original_relative_se": 0.017451036384879753,
+          "original_ess": 1822.8052953922668,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 2.4517342602481866,
+          "original_volume_m4": 10129210.091265585,
+          "original_mc_se_m4": 221001.808410933,
+          "original_relative_se": 0.021818266816432487,
+          "original_ess": 1388.770897448952,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": 1.4850095885531147,
+          "original_volume_m4": 16873875.530413363,
+          "original_mc_se_m4": 475718.72395652265,
+          "original_relative_se": 0.028192617819130548,
+          "original_ess": 962.676756693732,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "pi_mdfml_pure_nll",
+      "seed": 2025,
+      "head": "known",
+      "sample_id": 425,
+      "rank_in_group": 3,
+      "selection_score_max_relative_se": 0.02813277592733854,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 4.4351323289295905,
+          "original_volume_m4": 2638096.553691573,
+          "original_mc_se_m4": 47976.20214316477,
+          "original_relative_se": 0.01818591593095034,
+          "original_ess": 1739.773639022168,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 2.933317368741916,
+          "original_volume_m4": 9256262.770027118,
+          "original_mc_se_m4": 162487.22404563302,
+          "original_relative_se": 0.017554301134555732,
+          "original_ess": 1810.876149375367,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 1.9376414229476542,
+          "original_volume_m4": 17096095.461026162,
+          "original_mc_se_m4": 367211.1485304928,
+          "original_relative_se": 0.021479240646943114,
+          "original_ess": 1417.663987483828,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": 0.9999293510501183,
+          "original_volume_m4": 27777943.934003886,
+          "original_mc_se_m4": 781470.6724175042,
+          "original_relative_se": 0.02813277592733854,
+          "original_ess": 965.8098666229637,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "pi_mdfml_pure_nll",
+      "seed": 2025,
+      "head": "unknown",
+      "sample_id": 462,
+      "rank_in_group": 1,
+      "selection_score_max_relative_se": 0.028187989419330317,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 4.667404128656456,
+          "original_volume_m4": 2096931.2177527058,
+          "original_mc_se_m4": 38795.37958323491,
+          "original_relative_se": 0.018501026287744506,
+          "original_ess": 1705.4804678354683,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 3.19192385965198,
+          "original_volume_m4": 7397311.564639997,
+          "original_mc_se_m4": 126248.82520042642,
+          "original_relative_se": 0.017066852477041847,
+          "original_ess": 1867.9474506412885,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 2.1441341312647766,
+          "original_volume_m4": 13638871.385363799,
+          "original_mc_se_m4": 296942.71750638203,
+          "original_relative_se": 0.02177179541593437,
+          "original_ess": 1392.6878797677791,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": 1.2006464994294919,
+          "original_volume_m4": 22180019.115109768,
+          "original_mc_se_m4": 625210.1441372583,
+          "original_relative_se": 0.028187989419330317,
+          "original_ess": 962.9185947440074,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "pi_mdfml_pure_nll",
+      "seed": 2025,
+      "head": "unknown",
+      "sample_id": 400,
+      "rank_in_group": 2,
+      "selection_score_max_relative_se": 0.02804170942228859,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 4.614849969883942,
+          "original_volume_m4": 2215552.873264016,
+          "original_mc_se_m4": 40475.819554271,
+          "original_relative_se": 0.018268947693692757,
+          "original_ess": 1730.6619542455276,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 3.113973383485241,
+          "original_volume_m4": 7702256.743207894,
+          "original_mc_se_m4": 134677.81400816058,
+          "original_relative_se": 0.017485500483598388,
+          "original_ess": 1818.8144086407194,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 2.1136026607436658,
+          "original_volume_m4": 14148477.60949634,
+          "original_mc_se_m4": 302072.464468637,
+          "original_relative_se": 0.021350174400805392,
+          "original_ess": 1428.8586590930863,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": 1.152481067783249,
+          "original_volume_m4": 22958277.8276969,
+          "original_mc_se_m4": 643789.3556804474,
+          "original_relative_se": 0.02804170942228859,
+          "original_ess": 970.6041700935889,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "pi_mdfml_pure_nll",
+      "seed": 2025,
+      "head": "unknown",
+      "sample_id": 710,
+      "rank_in_group": 3,
+      "selection_score_max_relative_se": 0.027955958671351443,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 4.9361365744197645,
+          "original_volume_m4": 1613137.6797407034,
+          "original_mc_se_m4": 30018.05122505824,
+          "original_relative_se": 0.0186084868031124,
+          "original_ess": 1693.9624258797905,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 3.4757366709374624,
+          "original_volume_m4": 5925344.600478792,
+          "original_mc_se_m4": 99486.6979349048,
+          "original_relative_se": 0.016790027355854692,
+          "original_ess": 1901.2244715071377,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 2.4462069338893677,
+          "original_volume_m4": 10247599.92856632,
+          "original_mc_se_m4": 218526.7956044589,
+          "original_relative_se": 0.021324680620609635,
+          "original_ess": 1431.082758888488,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": 1.4708139431089593,
+          "original_volume_m4": 16884978.613363236,
+          "original_mc_se_m4": 472035.7642818356,
+          "original_relative_se": 0.027955958671351443,
+          "original_ess": 975.1479206782448,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "pi_mdfml_pure_nll",
+      "seed": 3407,
+      "head": "known",
+      "sample_id": 617,
+      "rank_in_group": 1,
+      "selection_score_max_relative_se": 0.026069041895442176,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 2.6077938997607713,
+          "original_volume_m4": 17661938.967485614,
+          "original_mc_se_m4": 313536.16442902375,
+          "original_relative_se": 0.01775208061845428,
+          "original_ess": 1788.2687839404,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 1.269772505848084,
+          "original_volume_m4": 53890071.77970021,
+          "original_mc_se_m4": 880086.1266995674,
+          "original_relative_se": 0.016331136657180816,
+          "original_ess": 1957.7841602109402,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 0.3204845706509799,
+          "original_volume_m4": 93927597.1480062,
+          "original_mc_se_m4": 1894155.9839933566,
+          "original_relative_se": 0.02016612839577536,
+          "original_ess": 1536.7732768384492,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": -0.5881621511413362,
+          "original_volume_m4": 150508106.27870113,
+          "original_mc_se_m4": 3923602.1281831227,
+          "original_relative_se": 0.026069041895442176,
+          "original_ess": 1082.7553678160677,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "pi_mdfml_pure_nll",
+      "seed": 3407,
+      "head": "known",
+      "sample_id": 436,
+      "rank_in_group": 2,
+      "selection_score_max_relative_se": 0.025843307796482275,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 2.428577554144746,
+          "original_volume_m4": 21175908.998590946,
+          "original_mc_se_m4": 377088.41679282254,
+          "original_relative_se": 0.017807425259426368,
+          "original_ess": 1781.998814034279,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 1.0816335970114015,
+          "original_volume_m4": 66697550.34653263,
+          "original_mc_se_m4": 1055805.3545742095,
+          "original_relative_se": 0.01582974710598344,
+          "original_ess": 2021.5891919726143,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 0.15544635636465026,
+          "original_volume_m4": 110463538.47447288,
+          "original_mc_se_m4": 2140329.842482731,
+          "original_relative_se": 0.019375894272817832,
+          "original_ess": 1614.27210952464,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": -0.7691588075008383,
+          "original_volume_m4": 169893599.22510692,
+          "original_mc_se_m4": 4390612.577426641,
+          "original_relative_se": 0.025843307796482275,
+          "original_ess": 1096.6666381391558,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "pi_mdfml_pure_nll",
+      "seed": 3407,
+      "head": "known",
+      "sample_id": 577,
+      "rank_in_group": 3,
+      "selection_score_max_relative_se": 0.025774162707789705,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 2.4477416640209317,
+          "original_volume_m4": 20911047.80736303,
+          "original_mc_se_m4": 379255.9942762114,
+          "original_relative_se": 0.01813663273930591,
+          "original_ess": 1745.2075049179064,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 1.1282456481083607,
+          "original_volume_m4": 66448351.31807045,
+          "original_mc_se_m4": 1037480.6764466473,
+          "original_relative_se": 0.015613339621934414,
+          "original_ess": 2049.7789497089257,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 0.18655106266688656,
+          "original_volume_m4": 109598075.72544669,
+          "original_mc_se_m4": 2095614.8823182443,
+          "original_relative_se": 0.019120909454358972,
+          "original_ess": 1640.2570429984416,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": -0.7403570663210565,
+          "original_volume_m4": 171485432.8616008,
+          "original_mc_se_m4": 4419893.4485906465,
+          "original_relative_se": 0.025774162707789705,
+          "original_ess": 1100.974919640471,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "pi_mdfml_pure_nll",
+      "seed": 3407,
+      "head": "unknown",
+      "sample_id": 484,
+      "rank_in_group": 1,
+      "selection_score_max_relative_se": 0.026318122678606535,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 1.9641113412024325,
+          "original_volume_m4": 34284781.01421737,
+          "original_mc_se_m4": 613720.6346529005,
+          "original_relative_se": 0.017900672441174412,
+          "original_ess": 1771.4902694984335,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 0.6041432570978793,
+          "original_volume_m4": 106555908.07803686,
+          "original_mc_se_m4": 1704141.3451607097,
+          "original_relative_se": 0.015992931559577827,
+          "original_ess": 2000.592014871619,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": -0.34888439698568996,
+          "original_volume_m4": 180503979.30239233,
+          "original_mc_se_m4": 3608847.5280798017,
+          "original_relative_se": 0.01999317434456123,
+          "original_ess": 1553.3496642802027,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": -1.235619935631463,
+          "original_volume_m4": 292487170.14499676,
+          "original_mc_se_m4": 7697713.225794488,
+          "original_relative_se": 0.026318122678606535,
+          "original_ess": 1067.6744330167794,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "pi_mdfml_pure_nll",
+      "seed": 3407,
+      "head": "unknown",
+      "sample_id": 436,
+      "rank_in_group": 2,
+      "selection_score_max_relative_se": 0.026042031017391325,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 2.261427821925108,
+          "original_volume_m4": 24530340.68264182,
+          "original_mc_se_m4": 447818.72682344087,
+          "original_relative_se": 0.01825570759970434,
+          "original_ess": 1732.1112572178133,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 0.9069291951971564,
+          "original_volume_m4": 79437372.23760787,
+          "original_mc_se_m4": 1281338.3494927506,
+          "original_relative_se": 0.016130170389575517,
+          "original_ess": 1983.1059178941484,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": -0.037575128622604655,
+          "original_volume_m4": 132394712.08719093,
+          "original_mc_se_m4": 2581308.849299786,
+          "original_relative_se": 0.019497069094419863,
+          "original_ess": 1602.0929185528562,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": -0.9702356404480208,
+          "original_volume_m4": 203453242.24984685,
+          "original_mc_se_m4": 5298335.645259343,
+          "original_relative_se": 0.026042031017391325,
+          "original_ess": 1084.4076552327801,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "pi_mdfml_pure_nll",
+      "seed": 3407,
+      "head": "unknown",
+      "sample_id": 708,
+      "rank_in_group": 3,
+      "selection_score_max_relative_se": 0.02598547744407282,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 2.6164941803779875,
+          "original_volume_m4": 17028790.280010875,
+          "original_mc_se_m4": 312307.45657937386,
+          "original_relative_se": 0.018339967281526377,
+          "original_ess": 1722.911375234971,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 1.3051507981537627,
+          "original_volume_m4": 54297774.36350012,
+          "original_mc_se_m4": 870783.3512929351,
+          "original_relative_se": 0.016037183135047435,
+          "original_ess": 1994.9365435280304,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 0.36661368615707585,
+          "original_volume_m4": 90741900.17575121,
+          "original_mc_se_m4": 1786859.275424452,
+          "original_relative_se": 0.019691666936262273,
+          "original_ess": 1582.7600624745332,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": -0.5368091528900861,
+          "original_volume_m4": 143127974.7930191,
+          "original_mc_se_m4": 3719248.7605998204,
+          "original_relative_se": 0.02598547744407282,
+          "original_ess": 1087.8778972626822,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "mlp_gmm_time_matched",
+      "seed": 42,
+      "head": "known",
+      "sample_id": 563,
+      "rank_in_group": 1,
+      "selection_score_max_relative_se": 0.10635587827608946,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 6.7301250586172365,
+          "original_volume_m4": 275278.5009950047,
+          "original_mc_se_m4": 5027.833649919948,
+          "original_relative_se": 0.018264534396063077,
+          "original_ess": 1731.1448950584158,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 5.148396868958862,
+          "original_volume_m4": 988694.9588007316,
+          "original_mc_se_m4": 17260.589740529864,
+          "original_relative_se": 0.017457952614086995,
+          "original_ess": 1822.0036355519783,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 3.5965233051227847,
+          "original_volume_m4": 1969538.4092766761,
+          "original_mc_se_m4": 52411.423092271216,
+          "original_relative_se": 0.026611018523634483,
+          "original_ess": 1050.294348339,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": -0.5089526416457589,
+          "original_volume_m4": 14403001.488383893,
+          "original_mc_se_m4": 1531843.8731088925,
+          "original_relative_se": 0.10635587827608946,
+          "original_ess": 86.557964804284,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "mlp_gmm_time_matched",
+      "seed": 42,
+      "head": "known",
+      "sample_id": 698,
+      "rank_in_group": 2,
+      "selection_score_max_relative_se": 0.09706775839489458,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 7.400728995107431,
+          "original_volume_m4": 133942.59625859215,
+          "original_mc_se_m4": 2526.027828669126,
+          "original_relative_se": 0.018859032893407023,
+          "original_ess": 1667.453385464596,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 5.782430906691175,
+          "original_volume_m4": 498217.4435937732,
+          "original_mc_se_m4": 8896.943747311308,
+          "original_relative_se": 0.017857551680919313,
+          "original_ess": 1776.341159867672,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 4.220808994749231,
+          "original_volume_m4": 1102967.6683724967,
+          "original_mc_se_m4": 29842.70534806402,
+          "original_relative_se": 0.027056736297718452,
+          "original_ess": 1024.5598504055201,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": 0.4108406777257667,
+          "original_volume_m4": 6951952.8760693865,
+          "original_mc_se_m4": 674810.4821469957,
+          "original_relative_se": 0.09706775839489458,
+          "original_ess": 103.47692810299084,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "mlp_gmm_time_matched",
+      "seed": 42,
+      "head": "known",
+      "sample_id": 392,
+      "rank_in_group": 3,
+      "selection_score_max_relative_se": 0.09340345355601476,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 8.44554783993114,
+          "original_volume_m4": 48360.40716321496,
+          "original_mc_se_m4": 888.0360250283055,
+          "original_relative_se": 0.018362873208060675,
+          "original_ess": 1720.420001284614,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 6.814183007896728,
+          "original_volume_m4": 179825.32475275296,
+          "original_mc_se_m4": 3235.584037914828,
+          "original_relative_se": 0.017992927538785352,
+          "original_ess": 1761.1617194678295,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 5.124007569252482,
+          "original_volume_m4": 375645.995595275,
+          "original_mc_se_m4": 10456.891411371511,
+          "original_relative_se": 0.027837090063480608,
+          "original_ess": 981.4939099910591,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": 1.4433950325771518,
+          "original_volume_m4": 2532238.7358087855,
+          "original_mc_se_m4": 236519.84315285744,
+          "original_relative_se": 0.09340345355601476,
+          "original_ess": 111.52977121565131,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "mlp_gmm_time_matched",
+      "seed": 42,
+      "head": "unknown",
+      "sample_id": 271,
+      "rank_in_group": 1,
+      "selection_score_max_relative_se": 0.09292024248539837,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 6.979338333009113,
+          "original_volume_m4": 211705.39582308233,
+          "original_mc_se_m4": 3845.535705846162,
+          "original_relative_se": 0.018164561611173073,
+          "original_ess": 1742.1257730921868,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 5.403592393754081,
+          "original_volume_m4": 749687.224321794,
+          "original_mc_se_m4": 13268.993000327333,
+          "original_relative_se": 0.01769937191117423,
+          "original_ess": 1794.262956532855,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 3.932325016452863,
+          "original_volume_m4": 1483723.8198490446,
+          "original_mc_se_m4": 38109.816656457624,
+          "original_relative_se": 0.025685249604158106,
+          "original_ess": 1106.5477024433853,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": 0.3961652882597883,
+          "original_volume_m4": 7802293.648031103,
+          "original_mc_se_m4": 724991.0177173336,
+          "original_relative_se": 0.09292024248539837,
+          "original_ess": 112.66077082260395,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "mlp_gmm_time_matched",
+      "seed": 42,
+      "head": "unknown",
+      "sample_id": 712,
+      "rank_in_group": 2,
+      "selection_score_max_relative_se": 0.08264399314428407,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 7.817875887898503,
+          "original_volume_m4": 90894.2305651148,
+          "original_mc_se_m4": 1664.9703415313625,
+          "original_relative_se": 0.01831766803217077,
+          "original_ess": 1725.340704910102,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 6.207251949762447,
+          "original_volume_m4": 328370.88833392767,
+          "original_mc_se_m4": 5938.4745524559785,
+          "original_relative_se": 0.01808465598940979,
+          "original_ess": 1750.9591231965512,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 4.601241732259376,
+          "original_volume_m4": 722364.4439288501,
+          "original_mc_se_m4": 20003.15385104678,
+          "original_relative_se": 0.027691221542206757,
+          "original_ess": 989.3573175654773,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": 1.3470266632396257,
+          "original_volume_m4": 3437524.860011635,
+          "original_mc_se_m4": 284090.7809641076,
+          "original_relative_se": 0.08264399314428407,
+          "original_ess": 141.3926634944934,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "mlp_gmm_time_matched",
+      "seed": 42,
+      "head": "unknown",
+      "sample_id": 278,
+      "rank_in_group": 3,
+      "selection_score_max_relative_se": 0.07707944890648352,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 8.460326043418915,
+          "original_volume_m4": 47078.64608890823,
+          "original_mc_se_m4": 873.7697048550637,
+          "original_relative_se": 0.018559788299879008,
+          "original_ess": 1699.1710479973085,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 6.642908604707753,
+          "original_volume_m4": 179095.08811653318,
+          "original_mc_se_m4": 3485.5429164514326,
+          "original_relative_se": 0.019461968237696546,
+          "original_ess": 1605.6097178228777,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 4.394835287942953,
+          "original_volume_m4": 528762.6683565292,
+          "original_mc_se_m4": 20188.45201720742,
+          "original_relative_se": 0.03818055476563057,
+          "original_ess": 587.703080560945,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": 1.5097442187741608,
+          "original_volume_m4": 3800868.6000151346,
+          "original_mc_se_m4": 292968.8570551241,
+          "original_relative_se": 0.07707944890648352,
+          "original_ess": 161.70942201208456,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "mlp_gmm_time_matched",
+      "seed": 123,
+      "head": "known",
+      "sample_id": 539,
+      "rank_in_group": 1,
+      "selection_score_max_relative_se": 0.08618933393956975,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 5.938513168701029,
+          "original_volume_m4": 532024.2715651395,
+          "original_mc_se_m4": 10619.203800288631,
+          "original_relative_se": 0.019959998759170233,
+          "original_ess": 1556.5536986456286,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 4.24474793543577,
+          "original_volume_m4": 2224760.121175614,
+          "original_mc_se_m4": 42781.57334856956,
+          "original_relative_se": 0.01922974658767382,
+          "original_ess": 1629.1062648589693,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 2.7241387844962217,
+          "original_volume_m4": 4778453.441544018,
+          "original_mc_se_m4": 129636.45473008305,
+          "original_relative_se": 0.02712937487326335,
+          "original_ess": 1020.445734633769,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": -0.6454497877817876,
+          "original_volume_m4": 25047767.20170174,
+          "original_mc_se_m4": 2158850.3717880743,
+          "original_relative_se": 0.08618933393956975,
+          "original_ess": 130.36231895801612,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "mlp_gmm_time_matched",
+      "seed": 123,
+      "head": "known",
+      "sample_id": 12,
+      "rank_in_group": 2,
+      "selection_score_max_relative_se": 0.08596819472643549,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 7.7802524014342,
+          "original_volume_m4": 82983.60667039147,
+          "original_mc_se_m4": 1620.100580108225,
+          "original_relative_se": 0.019523140113001096,
+          "original_ess": 1599.4867056752362,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 5.337965340139777,
+          "original_volume_m4": 500942.60248677566,
+          "original_mc_se_m4": 13082.470899059275,
+          "original_relative_se": 0.026115708334877825,
+          "original_ess": 1079.9085507611994,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 3.346486582831496,
+          "original_volume_m4": 1705927.783980602,
+          "original_mc_se_m4": 64626.43463650295,
+          "original_relative_se": 0.03788345277178381,
+          "original_ess": 595.6116859211337,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": 0.10395870662393002,
+          "original_volume_m4": 11774248.807005765,
+          "original_mc_se_m4": 1012210.9141981725,
+          "original_relative_se": 0.08596819472643549,
+          "original_ess": 131.01237400042714,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "mlp_gmm_time_matched",
+      "seed": 123,
+      "head": "known",
+      "sample_id": 426,
+      "rank_in_group": 3,
+      "selection_score_max_relative_se": 0.07956842944539014,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 6.923630434565474,
+          "original_volume_m4": 222422.29381008114,
+          "original_mc_se_m4": 4108.8365790147045,
+          "original_relative_se": 0.018473132834980564,
+          "original_ess": 1708.484830923449,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 5.268262640280692,
+          "original_volume_m4": 838451.6232562008,
+          "original_mc_se_m4": 15208.663090487018,
+          "original_relative_se": 0.01813898699536514,
+          "original_ess": 1744.9474937925127,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 3.5698806366611473,
+          "original_volume_m4": 1761450.4552715567,
+          "original_mc_se_m4": 50624.725340831785,
+          "original_relative_se": 0.028740362914736167,
+          "original_ess": 934.6253640795265,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": 0.4337887661257569,
+          "original_volume_m4": 11289900.241100239,
+          "original_mc_se_m4": 898319.6307794775,
+          "original_relative_se": 0.07956842944539014,
+          "original_ess": 152.12064001467334,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "mlp_gmm_time_matched",
+      "seed": 123,
+      "head": "unknown",
+      "sample_id": 426,
+      "rank_in_group": 1,
+      "selection_score_max_relative_se": 0.08910221226213433,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 7.284250374879877,
+          "original_volume_m4": 155292.91914203076,
+          "original_mc_se_m4": 2829.5906971138793,
+          "original_relative_se": 0.01822098980910996,
+          "original_ess": 1735.9181142517175,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 5.716332125041085,
+          "original_volume_m4": 563247.0528265701,
+          "original_mc_se_m4": 9916.856727263217,
+          "original_relative_se": 0.017606584317657718,
+          "original_ess": 1804.8692511092315,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 4.289102622531126,
+          "original_volume_m4": 1156453.078782515,
+          "original_mc_se_m4": 28861.563378492723,
+          "original_relative_se": 0.024956968776353176,
+          "original_ess": 1153.6169579614427,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": 0.749609256523674,
+          "original_volume_m4": 4229784.493748165,
+          "original_mc_se_m4": 376883.15578503336,
+          "original_relative_se": 0.08910221226213433,
+          "original_ess": 122.22837126001386,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "mlp_gmm_time_matched",
+      "seed": 123,
+      "head": "unknown",
+      "sample_id": 240,
+      "rank_in_group": 2,
+      "selection_score_max_relative_se": 0.07976716804188885,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 8.630799915641592,
+          "original_volume_m4": 40334.591564940594,
+          "original_mc_se_m4": 744.8725106833433,
+          "original_relative_se": 0.018467337384192012,
+          "original_ess": 1709.109808871463,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 6.927113496974316,
+          "original_volume_m4": 154999.29391579222,
+          "original_mc_se_m4": 2825.2916592044376,
+          "original_relative_se": 0.01822777115835997,
+          "original_ess": 1735.173785059273,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 4.929143241737873,
+          "original_volume_m4": 364636.0533348048,
+          "original_mc_se_m4": 11582.27121578486,
+          "original_relative_se": 0.03176392216254641,
+          "original_ess": 798.1858504683947,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": 1.7457368033152507,
+          "original_volume_m4": 2127576.2952643167,
+          "original_mc_se_m4": 169710.7358662881,
+          "original_relative_se": 0.07976716804188885,
+          "original_ess": 151.3915539781714,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "mlp_gmm_time_matched",
+      "seed": 123,
+      "head": "unknown",
+      "sample_id": 712,
+      "rank_in_group": 3,
+      "selection_score_max_relative_se": 0.07684990241993181,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 6.333321383083347,
+          "original_volume_m4": 366697.19583097345,
+          "original_mc_se_m4": 7018.935530046858,
+          "original_relative_se": 0.019140957743462507,
+          "original_ess": 1638.1963405022543,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 4.19493074470799,
+          "original_volume_m4": 1901573.148624159,
+          "original_mc_se_m4": 42646.831295746786,
+          "original_relative_se": 0.02242713162341557,
+          "original_ess": 1338.698729097674,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 2.5726170763260745,
+          "original_volume_m4": 4535923.962039277,
+          "original_mc_se_m4": 143319.01251765675,
+          "original_relative_se": 0.031596431888426736,
+          "original_ess": 805.0029976293266,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": -0.42652524956698695,
+          "original_volume_m4": 19578100.965159327,
+          "original_mc_se_m4": 1504575.148740067,
+          "original_relative_se": 0.07684990241993181,
+          "original_ess": 162.63848399563773,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "mlp_gmm_time_matched",
+      "seed": 2024,
+      "head": "known",
+      "sample_id": 321,
+      "rank_in_group": 1,
+      "selection_score_max_relative_se": 0.09379213055959566,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 7.046186047731281,
+          "original_volume_m4": 198297.05850369539,
+          "original_mc_se_m4": 3655.7245660119534,
+          "original_relative_se": 0.018435596541861093,
+          "original_ess": 1712.537355104897,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 5.494518584209578,
+          "original_volume_m4": 693849.9547816265,
+          "original_mc_se_m4": 12336.950771503993,
+          "original_relative_se": 0.01778043031708025,
+          "original_ess": 1785.0539950719165,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 4.077434553212722,
+          "original_volume_m4": 1473986.592908647,
+          "original_mc_se_m4": 37219.59147906772,
+          "original_relative_se": 0.025250970163589858,
+          "original_ess": 1134.305835002801,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": 0.20216174879403828,
+          "original_volume_m4": 8000024.414759839,
+          "original_mc_se_m4": 750339.3343891077,
+          "original_relative_se": 0.09379213055959566,
+          "original_ess": 110.63223721445884,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "mlp_gmm_time_matched",
+      "seed": 2024,
+      "head": "known",
+      "sample_id": 101,
+      "rank_in_group": 2,
+      "selection_score_max_relative_se": 0.09111724498680804,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 6.874776068808608,
+          "original_volume_m4": 233021.61091319853,
+          "original_mc_se_m4": 4279.6437847347115,
+          "original_relative_se": 0.018365866444588676,
+          "original_ess": 1720.094743370901,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 5.295221453961964,
+          "original_volume_m4": 838503.7109257943,
+          "original_mc_se_m4": 14785.91912071882,
+          "original_relative_se": 0.017633695507910923,
+          "original_ess": 1801.763080394683,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 3.7345849858112667,
+          "original_volume_m4": 1769777.7666201903,
+          "original_mc_se_m4": 47341.35492892109,
+          "original_relative_se": 0.02674988680603137,
+          "original_ess": 1042.185183391298,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": 0.0219089776450837,
+          "original_volume_m4": 13532246.305768836,
+          "original_mc_se_m4": 1233021.0018645672,
+          "original_relative_se": 0.09111724498680804,
+          "original_ess": 117.03481504310551,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "mlp_gmm_time_matched",
+      "seed": 2024,
+      "head": "known",
+      "sample_id": 716,
+      "rank_in_group": 3,
+      "selection_score_max_relative_se": 0.08749125600089097,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 7.166107542931302,
+          "original_volume_m4": 157984.36737262752,
+          "original_mc_se_m4": 3016.470028443049,
+          "original_relative_se": 0.019093471579553795,
+          "original_ess": 1643.0821991673838,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 5.098877904894238,
+          "original_volume_m4": 760121.1661972567,
+          "original_mc_se_m4": 16604.079163703293,
+          "original_relative_se": 0.02184399001381632,
+          "original_ess": 1386.608629086748,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 3.1663321831021802,
+          "original_volume_m4": 2042696.1269421785,
+          "original_mc_se_m4": 71590.72485480542,
+          "original_relative_se": 0.035047173150503506,
+          "original_ess": 679.2808708432867,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": -0.30692667313653715,
+          "original_volume_m4": 21868674.886449844,
+          "original_mc_se_m4": 1913317.8328906388,
+          "original_relative_se": 0.08749125600089097,
+          "original_ess": 126.63049947910693,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "mlp_gmm_time_matched",
+      "seed": 2024,
+      "head": "unknown",
+      "sample_id": 82,
+      "rank_in_group": 1,
+      "selection_score_max_relative_se": 0.09493469014785957,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 6.334896544175538,
+          "original_volume_m4": 413187.4546055139,
+          "original_mc_se_m4": 7463.22856446893,
+          "original_relative_se": 0.01806257300719443,
+          "original_ess": 1753.4092354843121,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 4.777073495789334,
+          "original_volume_m4": 1442929.0834128174,
+          "original_mc_se_m4": 25188.145736661496,
+          "original_relative_se": 0.01745626034308385,
+          "original_ess": 1822.1997507946917,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 3.3898298879016413,
+          "original_volume_m4": 2816879.6569954627,
+          "original_mc_se_m4": 69859.09985655472,
+          "original_relative_se": 0.02480017195021663,
+          "original_ess": 1164.0915084438789,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": -0.456727741203022,
+          "original_volume_m4": 13479925.909294978,
+          "original_mc_se_m4": 1279712.589415023,
+          "original_relative_se": 0.09493469014785957,
+          "original_ess": 108.0551239754848,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "mlp_gmm_time_matched",
+      "seed": 2024,
+      "head": "unknown",
+      "sample_id": 552,
+      "rank_in_group": 2,
+      "selection_score_max_relative_se": 0.09489661172702742,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 7.249770380227471,
+          "original_volume_m4": 155334.36702263006,
+          "original_mc_se_m4": 2911.0660230154995,
+          "original_relative_se": 0.01874064367604754,
+          "original_ess": 1679.9195369354882,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 5.628392527440857,
+          "original_volume_m4": 581630.5889108126,
+          "original_mc_se_m4": 10473.764284791567,
+          "original_relative_se": 0.018007588466770988,
+          "original_ess": 1759.526563404466,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 3.9035569100662992,
+          "original_volume_m4": 1327187.0991750397,
+          "original_mc_se_m4": 38525.63672639643,
+          "original_relative_se": 0.029028037380971684,
+          "original_ess": 920.3341632641398,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": -0.03171645011047815,
+          "original_volume_m4": 11997529.516708976,
+          "original_mc_se_m4": 1138524.9002306825,
+          "original_relative_se": 0.09489661172702742,
+          "original_ess": 108.13956834767099,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "mlp_gmm_time_matched",
+      "seed": 2024,
+      "head": "unknown",
+      "sample_id": 451,
+      "rank_in_group": 3,
+      "selection_score_max_relative_se": 0.0919127418072347,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 6.819034450376831,
+          "original_volume_m4": 253669.59350913463,
+          "original_mc_se_m4": 4610.333404247665,
+          "original_relative_se": 0.01817456061828572,
+          "original_ess": 1741.023955960185,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 5.253687958245504,
+          "original_volume_m4": 887886.4652598808,
+          "original_mc_se_m4": 15555.466990467363,
+          "original_relative_se": 0.017519657748036897,
+          "original_ess": 1814.8685398163266,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 3.8226855116935545,
+          "original_volume_m4": 1723696.0895260884,
+          "original_mc_se_m4": 44015.66439487758,
+          "original_relative_se": 0.025535629315594263,
+          "original_ess": 1116.0094088827502,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": 0.13583216684185803,
+          "original_volume_m4": 7912919.925972409,
+          "original_mc_se_m4": 727298.1660972248,
+          "original_relative_se": 0.0919127418072347,
+          "original_ess": 115.07439813349889,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "mlp_gmm_time_matched",
+      "seed": 2025,
+      "head": "known",
+      "sample_id": 167,
+      "rank_in_group": 1,
+      "selection_score_max_relative_se": 0.08386690664336675,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 8.802510466898,
+          "original_volume_m4": 33230.45169259835,
+          "original_mc_se_m4": 615.1848328554238,
+          "original_relative_se": 0.01851268344307364,
+          "original_ess": 1704.2266822663294,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 7.123087614531708,
+          "original_volume_m4": 123499.15977498169,
+          "original_mc_se_m4": 2288.317079861801,
+          "original_relative_se": 0.018529009298777155,
+          "original_ess": 1702.4725262815004,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 5.312556655982389,
+          "original_volume_m4": 296774.81463624584,
+          "original_mc_se_m4": 8854.645147646968,
+          "original_relative_se": 0.029836241860684926,
+          "original_ess": 881.7373180985198,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": 1.4821018277948292,
+          "original_volume_m4": 3982777.798681402,
+          "original_mc_se_m4": 334023.2538232869,
+          "original_relative_se": 0.08386690664336675,
+          "original_ess": 137.43661425780098,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "mlp_gmm_time_matched",
+      "seed": 2025,
+      "head": "known",
+      "sample_id": 725,
+      "rank_in_group": 2,
+      "selection_score_max_relative_se": 0.07351538974295353,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 9.561566285396125,
+          "original_volume_m4": 16023.476934103148,
+          "original_mc_se_m4": 289.41847526331367,
+          "original_relative_se": 0.018062151957003628,
+          "original_ess": 1753.4559885975846,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 7.781199516695058,
+          "original_volume_m4": 61266.762656165,
+          "original_mc_se_m4": 1185.9304088296562,
+          "original_relative_se": 0.01935683162313002,
+          "original_ess": 1616.1979778478367,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 5.167400072375187,
+          "original_volume_m4": 170450.3583878411,
+          "original_mc_se_m4": 6719.6098500597645,
+          "original_relative_se": 0.0394226795039646,
+          "original_ess": 556.2017217651573,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": 2.5171143563864935,
+          "original_volume_m4": 1623300.0588570093,
+          "original_mc_se_m4": 119337.53649663246,
+          "original_relative_se": 0.07351538974295353,
+          "original_ess": 177.07471425692358,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "mlp_gmm_time_matched",
+      "seed": 2025,
+      "head": "known",
+      "sample_id": 540,
+      "rank_in_group": 3,
+      "selection_score_max_relative_se": 0.0625509479106476,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 7.48530166647713,
+          "original_volume_m4": 116646.0242012644,
+          "original_mc_se_m4": 2242.3578134694703,
+          "original_relative_se": 0.019223611167410573,
+          "original_ess": 1629.7325012243439,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 5.264920183552078,
+          "original_volume_m4": 573080.8111855269,
+          "original_mc_se_m4": 12987.724912650901,
+          "original_relative_se": 0.022662990383124706,
+          "original_ess": 1319.9118279277498,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 2.645367693069748,
+          "original_volume_m4": 2546042.9163339073,
+          "original_mc_se_m4": 115751.01353261735,
+          "original_relative_se": 0.04546310385815856,
+          "original_ess": 432.8011650499187,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": 0.7456344802789049,
+          "original_volume_m4": 12101010.31453199,
+          "original_mc_se_m4": 756929.6658504998,
+          "original_relative_se": 0.0625509479106476,
+          "original_ess": 240.62718147956,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "mlp_gmm_time_matched",
+      "seed": 2025,
+      "head": "unknown",
+      "sample_id": 373,
+      "rank_in_group": 1,
+      "selection_score_max_relative_se": 0.08835213082504126,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 7.418771314742248,
+          "original_volume_m4": 135497.27300565425,
+          "original_mc_se_m4": 2487.8231333164063,
+          "original_relative_se": 0.018360687843603982,
+          "original_ess": 1720.6575165569022,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 5.7967035868064345,
+          "original_volume_m4": 492358.0055917675,
+          "original_mc_se_m4": 8806.889968608126,
+          "original_relative_se": 0.017887167200669525,
+          "original_ess": 1773.007953018412,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 4.194573286815805,
+          "original_volume_m4": 1054360.5284197684,
+          "original_mc_se_m4": 28877.635148764533,
+          "original_relative_se": 0.027388767286314415,
+          "original_ess": 1005.9329344059264,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": 0.6294197437238603,
+          "original_volume_m4": 6697420.042105606,
+          "original_mc_se_m4": 591731.3317503678,
+          "original_relative_se": 0.08835213082504126,
+          "original_ess": 124.24931884552947,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "mlp_gmm_time_matched",
+      "seed": 2025,
+      "head": "unknown",
+      "sample_id": 205,
+      "rank_in_group": 2,
+      "selection_score_max_relative_se": 0.0765405570979921,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 9.742137529512469,
+          "original_volume_m4": 13576.991882865166,
+          "original_mc_se_m4": 244.89501649412017,
+          "original_relative_se": 0.018037501871323188,
+          "original_ess": 1756.1955634686476,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 8.010566344457875,
+          "original_volume_m4": 49473.90898980649,
+          "original_mc_se_m4": 939.8730669183753,
+          "original_relative_se": 0.01899734801856924,
+          "original_ess": 1653.0244034540035,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 5.784753781546397,
+          "original_volume_m4": 133272.1438909508,
+          "original_mc_se_m4": 4732.930876968638,
+          "original_relative_se": 0.035513279360474104,
+          "original_ess": 664.4404688489797,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": 2.6305859808986067,
+          "original_volume_m4": 1346907.1473594017,
+          "original_mc_se_m4": 103093.02341815594,
+          "original_relative_se": 0.0765405570979921,
+          "original_ess": 163.90306382034,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "mlp_gmm_time_matched",
+      "seed": 2025,
+      "head": "unknown",
+      "sample_id": 153,
+      "rank_in_group": 3,
+      "selection_score_max_relative_se": 0.07461142283840867,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 7.679726139189476,
+          "original_volume_m4": 104750.97474657552,
+          "original_mc_se_m4": 1916.9115213720647,
+          "original_relative_se": 0.01829970103867441,
+          "original_ess": 1727.300900347466,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 5.909537301829168,
+          "original_volume_m4": 402320.944584888,
+          "original_mc_se_m4": 7613.883332984348,
+          "original_relative_se": 0.018924899226512557,
+          "original_ess": 1660.5641037515081,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 3.7207612161455907,
+          "original_volume_m4": 1054735.216795253,
+          "original_mc_se_m4": 36481.45010338396,
+          "original_relative_se": 0.034588254495029155,
+          "original_ess": 694.349985350464,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": 0.8144406943324464,
+          "original_volume_m4": 7735728.59258311,
+          "original_mc_se_m4": 577173.7169843864,
+          "original_relative_se": 0.07461142283840867,
+          "original_ess": 172.12752884259342,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "mlp_gmm_time_matched",
+      "seed": 3407,
+      "head": "known",
+      "sample_id": 363,
+      "rank_in_group": 1,
+      "selection_score_max_relative_se": 0.0857224079997925,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 7.080586435933359,
+          "original_volume_m4": 191054.94375628376,
+          "original_mc_se_m4": 3530.222062998264,
+          "original_relative_se": 0.018477522714625674,
+          "original_ess": 1708.0116026727849,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 5.490721901796683,
+          "original_volume_m4": 685989.9022351594,
+          "original_mc_se_m4": 12275.094851717777,
+          "original_relative_se": 0.0178939876690923,
+          "original_ess": 1772.2413049383606,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 3.997514246793804,
+          "original_volume_m4": 1404616.2983771204,
+          "original_mc_se_m4": 36833.91767203522,
+          "original_relative_se": 0.026223473068476253,
+          "original_ess": 1073.3722072274086,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": 0.4627872861015885,
+          "original_volume_m4": 8309608.063085385,
+          "original_mc_se_m4": 712319.6127021709,
+          "original_relative_se": 0.0857224079997925,
+          "original_ess": 131.74054045223076,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "mlp_gmm_time_matched",
+      "seed": 3407,
+      "head": "known",
+      "sample_id": 196,
+      "rank_in_group": 2,
+      "selection_score_max_relative_se": 0.06740295645974627,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 7.531216993495772,
+          "original_volume_m4": 117802.08167825897,
+          "original_mc_se_m4": 2206.281738748855,
+          "original_relative_se": 0.018728716057621556,
+          "original_ess": 1681.181443024223,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 5.743363115350492,
+          "original_volume_m4": 474249.4487849853,
+          "original_mc_se_m4": 9075.096712429795,
+          "original_relative_se": 0.019135703237357377,
+          "original_ess": 1638.7361429984471,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 3.1028366379884886,
+          "original_volume_m4": 1430514.232905518,
+          "original_mc_se_m4": 58123.84250885548,
+          "original_relative_se": 0.04063143250997239,
+          "original_ess": 527.801724166815,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": 0.8392850238978983,
+          "original_volume_m4": 10368987.26052074,
+          "original_mc_se_m4": 698900.3968525431,
+          "original_relative_se": 0.06740295645974627,
+          "original_ess": 208.93445539255558,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "mlp_gmm_time_matched",
+      "seed": 3407,
+      "head": "known",
+      "sample_id": 297,
+      "rank_in_group": 3,
+      "selection_score_max_relative_se": 0.06473180934848127,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 7.324004715012135,
+          "original_volume_m4": 144923.89834978603,
+          "original_mc_se_m4": 2737.9011314167365,
+          "original_relative_se": 0.018891992021968534,
+          "original_ess": 1664.001900821503,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 5.582313933709741,
+          "original_volume_m4": 574525.5204333601,
+          "original_mc_se_m4": 10801.738597063251,
+          "original_relative_se": 0.018801146707835684,
+          "original_ess": 1673.5352935864084,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 3.4732925017510192,
+          "original_volume_m4": 1439605.5091079029,
+          "original_mc_se_m4": 47087.87138649294,
+          "original_relative_se": 0.03270887134606231,
+          "original_ess": 761.180007803382,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": 1.1060923629150492,
+          "original_volume_m4": 8161333.447662936,
+          "original_mc_se_m4": 528297.8807635005,
+          "original_relative_se": 0.06473180934848127,
+          "original_ess": 225.5643456357599,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "mlp_gmm_time_matched",
+      "seed": 3407,
+      "head": "unknown",
+      "sample_id": 83,
+      "rank_in_group": 1,
+      "selection_score_max_relative_se": 0.07379048359119508,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 7.3478885949026544,
+          "original_volume_m4": 143725.85777997103,
+          "original_mc_se_m4": 2638.652130610068,
+          "original_relative_se": 0.018358924214246564,
+          "original_ess": 1720.8492229595984,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 5.545808627438667,
+          "original_volume_m4": 563189.216023492,
+          "original_mc_se_m4": 10825.875867333656,
+          "original_relative_se": 0.019222448795756204,
+          "original_ess": 1629.8511750886616,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 3.1788238936344597,
+          "original_volume_m4": 1537534.5073325715,
+          "original_mc_se_m4": 56333.89517468941,
+          "original_relative_se": 0.036639109500327,
+          "original_ess": 630.422727006216,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": 0.3998099370391388,
+          "original_volume_m4": 13774487.614976235,
+          "original_mc_se_m4": 1016426.1023300238,
+          "original_relative_se": 0.07379048359119508,
+          "original_ess": 175.81345733132494,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "mlp_gmm_time_matched",
+      "seed": 3407,
+      "head": "unknown",
+      "sample_id": 65,
+      "rank_in_group": 2,
+      "selection_score_max_relative_se": 0.06946095913895715,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 6.908258166673672,
+          "original_volume_m4": 223579.9076371662,
+          "original_mc_se_m4": 4133.537514385237,
+          "original_relative_se": 0.01848796503258824,
+          "original_ess": 1706.8865242947406,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 5.291662307778536,
+          "original_volume_m4": 836634.9317039503,
+          "original_mc_se_m4": 14871.200191783057,
+          "original_relative_se": 0.01777501706926737,
+          "original_ess": 1785.667347274833,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 3.7418181946664912,
+          "original_volume_m4": 1782576.7306438393,
+          "original_mc_se_m4": 46902.8250364625,
+          "original_relative_se": 0.02631181268675145,
+          "original_ess": 1068.0530388112995,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": 0.9355599562409834,
+          "original_volume_m4": 5309048.93808869,
+          "original_mc_se_m4": 368771.6313553024,
+          "original_relative_se": 0.06946095913895715,
+          "original_ess": 197.32476812418216,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    },
+    {
+      "method": "mlp_gmm_time_matched",
+      "seed": 3407,
+      "head": "unknown",
+      "sample_id": 462,
+      "rank_in_group": 3,
+      "selection_score_max_relative_se": 0.06914779432369812,
+      "selection_contains_invalid_relative_se": false,
+      "selection_rule": "maximum original relative SE across four alpha levels; descending; tie by sample_id",
+      "alpha_data": {
+        "0.50": {
+          "threshold_logp_unit": 7.778989717739173,
+          "original_volume_m4": 93800.37884331103,
+          "original_mc_se_m4": 1740.051327868209,
+          "original_relative_se": 0.018550578892382517,
+          "original_ess": 1700.1581165421298,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.80": {
+          "threshold_logp_unit": 6.094172742380787,
+          "original_volume_m4": 346977.6045755525,
+          "original_mc_se_m4": 6523.57510438137,
+          "original_relative_se": 0.01880114168279381,
+          "original_ess": 1673.5358226620804,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.90": {
+          "threshold_logp_unit": 4.2229383381082295,
+          "original_volume_m4": 838319.485319821,
+          "original_mc_se_m4": 25723.54365098073,
+          "original_relative_se": 0.030684654360821795,
+          "original_ess": 843.5552774084373,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        },
+        "0.95": {
+          "threshold_logp_unit": 1.3226782652585132,
+          "original_volume_m4": 5929462.44267571,
+          "original_mc_se_m4": 410009.24943623267,
+          "original_relative_se": 0.06914779432369812,
+          "original_ess": 199.02910630101672,
+          "original_importance_samples": 4096,
+          "original_threshold_samples": 65536
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "status": "independent_case_and_result_audits_passed",
+  "experiment_id": "P0-3N-v1.2-split-conformal-followup",
+  "audited_utc": "2026-11-08T13:14:16.664424+00:00",
+  "historical_case_counts": {
+    "historical": 3200,
+    "recovered": 71,
+    "pilot": 3,
+    "uniform_pilot": 6
+  },
+  "v1_1_formal_test_cases": 800,
+  "new_followup_case_counts": {
+    "pilot": 6,
+    "calibration": 200,
+    "test": 800
+  },
+  "new_calibration_unique": 200,
+  "new_test_unique": 800,
+  "exact_overlap_counts": {
+    "historical": 0,
+    "recovered": 0,
+    "old_pilot": 0,
+    "uniform_pilot": 0,
+    "v1_1_formal_test": 0,
+    "new_pilot_vs_calibration": 0,
+    "new_pilot_vs_test": 0,
+    "calibration_vs_test": 0,
+    "within_test": 0
+  },
+  "all_1006_case_bundles_and_manifest_hashes_verified": true,
+  "failed_qc_cases": {
+    "pilot": 0,
+    "calibration": 0,
+    "test": 0
+  },
+  "unattempted_cases": {
+    "pilot": 0,
+    "calibration": 0,
+    "test": 0
+  },
+  "test_generation_started_after_calibration_threshold_freeze": true,
+  "evaluation_task_count": 8000,
+  "case_result_rows": 8000,
+  "coverage_volume_rows": 64000,
+  "calibration_threshold_count": 40,
+  "followup_freeze_sha256": "fae52b5a53f1bdfbc626311c7f741cee6c03db0671021b3c59aef873a5a183cf",
+  "calibration_freeze_sha256": "53128afdcdbc3174c50a8eeeb9bd649619d9aefdb860bd2c2011ee89e1e8bc7e",
+  "notes": [
+    "v1.1旧800例继续作为封存测试，未用于v1.2阈值。",
+    "保形阈值只改变集合边界，不改变模型权重、概率密度温度、NLL或点预测。",
+    "该v1.2探索性方法是在观察v1.1欠覆盖后提出，不能称为原预注册实验。"
+  ]
+}

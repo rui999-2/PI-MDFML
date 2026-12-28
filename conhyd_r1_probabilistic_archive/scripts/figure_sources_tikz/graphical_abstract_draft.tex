@@ -1,0 +1,150 @@
+\documentclass[border=6pt]{standalone}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,shapes.geometric}
+
+\definecolor{navy}{HTML}{1B365D}
+\definecolor{tealc}{HTML}{0E7C7B}
+\definecolor{amberc}{HTML}{C86D14}
+\definecolor{coral}{HTML}{B83B3B}
+\definecolor{bglight}{HTML}{F7F9FC}
+\definecolor{borderc}{HTML}{B8C7D9}
+\definecolor{amberbg}{HTML}{FFF6EA}
+\definecolor{tealbg}{HTML}{EEF8F8}
+\definecolor{coralbg}{HTML}{FDF2F2}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily,
+  panel/.style={draw=borderc, rounded corners=5pt, line width=0.9pt, fill=bglight, inner sep=0pt},
+  hdr/.style={font=\sffamily\bfseries\normalsize, text=white, fill=navy, rounded corners=3pt, minimum height=0.72cm, align=center},
+  box/.style={draw=borderc, rounded corners=3pt, fill=white, line width=0.65pt, inner sep=5pt, align=left},
+  arr/.style={-{Stealth[length=3.2mm,width=2.2mm]}, line width=1.4pt, draw=navy}
+]
+
+% Canvas: 25cm x 10cm (5:2 aspect ratio, matching Elsevier 1328x531 px guidance)
+\path[use as bounding box] (0,0) rectangle (25.0,10.0);
+
+% Top title bar
+\node[fill=navy, text=white, rounded corners=4pt, minimum width=24.6cm, minimum height=0.92cm, font=\sffamily\bfseries\large, align=center] at (12.5,9.45)
+  {Dual-Source Groundwater Inversion Under Sparse Monitoring: Joint 4D Uncertainty \& Calibration Trade-Offs};
+
+% ===================== PANEL 1 =====================
+\draw[panel] (0.2,0.72) rectangle (7.8,8.72);
+\node[hdr, minimum width=7.2cm] at (4.0,8.25) {1. Problem \& Synthetic Benchmarks};
+
+% Mini aquifer schematic
+\draw[draw=navy!70, fill=white, line width=0.8pt] (0.65,4.90) rectangle (7.35,7.68);
+\node[font=\sffamily\scriptsize\bfseries, text=navy, anchor=north west] at (0.75,7.63) {200 m $\times$ 150 m domain (10 fixed wells)};
+% 4 clusters (positioned cleanly below header text)
+\foreach \cx/\cy in {2.35/5.65, 5.15/5.65, 2.35/6.65, 5.15/6.65} {
+  \fill[tealc!16, draw=tealc!55, dashed, line width=0.5pt] (\cx,\cy) circle (0.43);
+}
+% Wells
+\foreach \wx/\wy in {1.7/5.48, 3.15/6.02, 4.45/5.48, 5.55/6.02, 2.4/6.72, 3.75/5.88, 5.1/6.72, 2.05/6.38, 3.4/5.32, 4.8/7.02} {
+  \node[regular polygon, regular polygon sides=3, fill=navy, inner sep=1.2pt] at (\wx,\wy) {};
+}
+% Two sources + symmetric uncertainty ellipses
+\fill[coral!22, draw=coral, line width=0.8pt] (2.30,6.60) ellipse (0.28 and 0.18);
+\fill[coral!22, draw=coral, line width=0.8pt] (6.52,6.78) ellipse (0.48 and 0.29);
+\fill[coral] (2.30,6.60) circle (0.075);
+\fill[coral] (6.52,6.78) circle (0.075);
+\node[font=\sffamily\scriptsize\bfseries, text=coral, anchor=west] at (2.66,6.60) {$S_1$};
+\node[font=\sffamily\scriptsize\bfseries, text=coral, anchor=north] at (6.52,6.40) {$S_2$ (outside)};
+\node[font=\sffamily\tiny, text=navy!80, anchor=south west] at (0.75,4.94) {Triangles: fixed wells \quad Shaded circles: sampling clusters};
+
+% Key setup boxes
+\node[box, minimum width=6.7cm, font=\sffamily\footnotesize] at (4.0,3.82) {
+  \textbf{Target:} Unordered source pair $[\mathbf{s}]=\{\mathbf{s},P\mathbf{s}\}$ in 4D\\
+  \textbf{Models:} PI-MDFML (heuristic reg., no PDE) vs.\\
+  \hspace{1.05cm} Compact MLP-GMM \& MLP-Student-$t$
+};
+\node[box, fill=tealbg, draw=tealc!60, minimum width=6.7cm, font=\sffamily\footnotesize] at (4.0,1.88) {
+  \textbf{Evaluation (5 seeds; complete \& missing heads):}\\
+  $\bullet$ Perm.-inv.\ RMSE \quad $\bullet$ Metric joint NLL\\
+  $\bullet$ Spatially stratified coverage \quad $\bullet$ 4D volume ($\mathrm{m}^4$)
+};
+
+% Arrow 1 -> 2
+\draw[arr] (7.85,4.72) -- (8.55,4.72);
+
+% ===================== PANEL 2 =====================
+\draw[panel] (8.6,0.72) rectangle (16.4,8.72);
+\node[hdr, fill=tealc, minimum width=7.4cm] at (12.5,8.25) {2. Complexity \& Spatial Miscalibration};
+
+% Model comparison mini card
+\node[box, minimum width=7.0cm, font=\sffamily\footnotesize] at (12.5,6.68) {
+  \textbf{Compact MLP-GMM vs.\ PI-MDFML (outside, complete):}\\[2pt]
+  \begin{tabular}{@{}lcc@{}}
+  Metric & \textbf{MLP-GMM} & \textbf{PI-MDFML} \\
+  RMSE (m) & \textcolor{tealc}{\textbf{44.54}} & 50.75 \\
+  Joint NLL (nat) & \textcolor{tealc}{\textbf{18.608}} & 19.683 \\
+  CPU forward time & \textcolor{tealc}{\textbf{0.013 ms ($\approx 1/25\times$)}} & 0.331 ms \\
+  \end{tabular}
+};
+
+% Spatial coverage contrast bar chart (visual punch!)
+\draw[draw=borderc, fill=white, rounded corners=3pt, line width=0.65pt] (9.0,1.02) rectangle (16.0,5.28);
+\node[font=\sffamily\footnotesize\bfseries, text=navy, align=center] at (12.5,4.96) {Uncalibrated Nominal 50\% Joint Coverage (B8)};
+
+% Axes
+\draw[line width=0.7pt, draw=navy!70] (9.9,1.72) -- (9.9,4.55);
+\draw[line width=0.7pt, draw=navy!70] (9.9,1.72) -- (15.5,1.72);
+% Nominal 50% dashed line (height scale: 0%=1.72, 100%=4.42 -> 2.7cm = 100%)
+\draw[dashed, line width=0.9pt, draw=navy] (9.9,3.07) -- (15.5,3.07);
+\node[font=\sffamily\tiny\bfseries, text=navy, anchor=east] at (9.85,3.07) {50\%};
+\node[font=\sffamily\tiny, text=navy!80, anchor=east] at (9.85,4.42) {100\%};
+\node[font=\sffamily\tiny, text=navy!80, anchor=east] at (9.85,1.72) {0\%};
+\node[font=\sffamily\tiny\bfseries, text=navy, anchor=south east] at (15.48,3.10) {Nominal target};
+
+% Bar 1: Inside clusters 81.95% -> 1.72 + 2.21 = 3.93
+\fill[amberc!80] (10.75,1.72) rectangle (12.15,3.93);
+\node[font=\sffamily\footnotesize\bfseries, text=amberc!90!black, anchor=south] at (11.45,3.95) {81.95\%};
+\node[font=\sffamily\scriptsize, align=center, anchor=north] at (11.45,1.68) {Inside clusters\\[-1pt]\tiny(overcoverage)};
+
+% Bar 2: Outside clusters 26.30% -> 1.72 + 0.71 = 2.43
+\fill[coral!85] (13.25,1.72) rectangle (14.65,2.43);
+\node[font=\sffamily\footnotesize\bfseries, text=coral, anchor=south] at (13.95,2.45) {26.30\%};
+\node[font=\sffamily\scriptsize, align=center, anchor=north] at (13.95,1.68) {Outside clusters\\[-1pt]\tiny(severe undercoverage)};
+
+% Gap bracket annotation
+\node[font=\sffamily\scriptsize\bfseries, text=coral, fill=coralbg, draw=coral!50, rounded corners=2pt, inner sep=2.5pt] at (13.95,3.78) {55.65 pp spatial gap!};
+
+% Arrow 2 -> 3
+\draw[arr] (16.45,4.72) -- (17.15,4.72);
+
+% ===================== PANEL 3 =====================
+\draw[panel] (17.2,0.72) rectangle (24.8,8.72);
+\node[hdr, fill=amberc, minimum width=7.2cm] at (21.0,8.25) {3. Calibration Trade-Off \& Transfer};
+
+% Temp scaling card
+\node[box, fill=amberbg, draw=amberc!70, minimum width=6.8cm, font=\sffamily\footnotesize] at (21.0,6.28) {
+  \textbf{Held-Out Density-Temperature Scaling (PI-MDFML):}\\[2pt]
+  $\bullet$ \textbf{Complete heads:} 50\% cov.\ $26.6\% \!\to\! 46.8\%$\\
+  \hspace{0.35cm} $\Delta\text{NLL}=-0.182$ nat \quad \textcolor{amberc!90!black}{\textbf{95\% Vol: $2.00\times$}}\\[2pt]
+  $\bullet$ \textbf{Missing heads:} 50\% cov.\ $26.6\% \!\to\! 52.1\%$\\
+  \hspace{0.35cm} 95\% cov.\ $78.7\% \!\to\! 93.1\%$ \quad \textcolor{amberc!90!black}{\textbf{95\% Vol: $2.75\times$}}\\[2pt]
+  \scriptsize\textit{4D volume $2.00\times$--$2.75\times \approx +19\%$--$29\%$ linear radius/coord.}
+};
+
+% GWF+GWT transfer card
+\node[box, fill=coralbg, draw=coral!65, minimum width=6.8cm, font=\sffamily\footnotesize] at (21.0,3.45) {
+  \textbf{Zero-Shot Transfer to MODFLOW 6 (GWF+GWT):}\\[2pt]
+  $\bullet$ Frozen radial $T$ reduces undercoverage but leaves\\
+  \hspace{0.35cm} 50\% cov.\ at \textcolor{coral}{\textbf{39.4\%--42.4\%}} (complete) \&\\
+  \hspace{0.35cm} \textcolor{coral}{\textbf{29.9\%--35.0\%}} (missing)\\
+  $\bullet$ Baseline 95\% vol.: $2.45 \!\to\! 4.84 \times 10^8\,\mathrm{m}^4$ ($\approx 2\times$)
+};
+
+% Bottom takeaway inside panel 3 (wrapped cleanly inside 6.8cm width)
+\node[box, fill=navy, text=white, draw=navy, text width=6.5cm, font=\sffamily\footnotesize\bfseries, align=center, inner sep=5pt] at (21.0,1.46) {
+  Audit by spatial regime; evaluate RMSE,\\[-1pt]
+  proper log scores, coverage \& 4D volume
+};
+
+% Footer scope bar
+\node[font=\sffamily\scriptsize\itshape, text=navy!80, align=center] at (12.5,0.34)
+  {All results derive from controlled synthetic benchmarks (5 random seeds, fixed 10-well network); real contaminated-site validation remains required before operational field deployment.};
+
+\end{tikzpicture}
+\end{document}

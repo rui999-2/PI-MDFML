@@ -1,0 +1,32 @@
+{
+  "status": "verified_evaluation_integrity_addendum",
+  "followup_freeze_sha256": "fae52b5a53f1bdfbc626311c7f741cee6c03db0671021b3c59aef873a5a183cf",
+  "calibration_freeze_sha256": "53128afdcdbc3174c50a8eeeb9bd649619d9aefdb860bd2c2011ee89e1e8bc7e",
+  "evaluation_manifest_sha256": "c3eeea29e41aea8740527cadfa714b94f7a777620be4310173dec8d8de759a65",
+  "original_evaluator_sha256": "78845391a9cbe41dd8be545a1694ca31d97c2c30838d699483bef31697c6e009",
+  "runtime_identity_adapter_sha256": "b975eeba199d4f35e5636236b7f1e5dc8377930d1592390de28ddaa344ef7f34",
+  "preflight_incident_records": [
+    {
+      "path": "D:\\文档\\PI-MDFML_v19_本机修订_20261103\\P0-3N_Calibration_Followup_v1_2\\setup_attempt_01_note.json",
+      "sha256": "86b4a8c8cf15ef432098bea6e790f2e7921e65a52fe9d93ff8b633a006ed1cd8"
+    },
+    {
+      "path": "D:\\文档\\PI-MDFML_v19_本机修订_20261103\\P0-3N_Calibration_Followup_v1_2\\test\\evaluation_preflight_incident_01.json",
+      "sha256": "ca2460017493fb94ef29490c9df18fb14436b8148d2768ba7733bbe20eeb42b0"
+    },
+    {
+      "path": "D:\\文档\\PI-MDFML_v19_本机修订_20261103\\P0-3N_Calibration_Followup_v1_2\\test\\evaluation_preflight_incident_02.json",
+      "sha256": "fd78f7ddd404494c06854a8426ffd14dfd7235ce9d33f8aeafa1a2cdd0bf1a46"
+    },
+    {
+      "path": "D:\\文档\\PI-MDFML_v19_本机修订_20261103\\P0-3N_Calibration_Followup_v1_2\\test\\evaluation_preflight_incident_03.json",
+      "sha256": "99c3918b39018b18d8e471c477e5db6364ef53e068d58bf52a91753d28aa51fd"
+    }
+  ],
+  "runtime_values_loaded_from_hashed_frozen_artifacts": {
+    "checkpoint_hashes_input_normalization_source_mean_std": "92caf509adaf1230abafe5e7501a3aa2f70c52820218e3bc1fd4b93d9638718b",
+    "threshold_and_volume_sample_counts": "136174c26f0cc0b97c4048f8813016c3595256cee04a8035ada764837b1206bf"
+  },
+  "metrics_evaluated": 8000,
+  "calibration_or_test_feedback_loop": false
+}

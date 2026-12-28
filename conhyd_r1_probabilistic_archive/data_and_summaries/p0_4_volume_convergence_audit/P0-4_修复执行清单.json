@@ -1,0 +1,21 @@
+{
+  "status": "completed",
+  "stage": "crosscheck_repair",
+  "note": "原始收敛运行完成 300 个分布，但候选案例 ID 的文本/整数类型不一致导致交叉核验未触发。此修复只补跑 30 个独立均匀积分和阈值重复，不重跑收敛估计。",
+  "original_full_manifest_sha256": "a11bb756653d89dd67e996f490a4ab9d72be94ab4979022bf92bf208bc07ba3f",
+  "repaired_main_script_sha256": "a9c43f92f622bb033c25169a803ae130753b5621e3b364390affeae331af7cf4",
+  "repair_script_sha256": "de4e364592f61228684a404d92d76fca14e018beaa62788b382748d1754364c6",
+  "crosscheck_distribution_count": 30,
+  "uniform_samples_per_distribution": 1000000,
+  "independent_threshold_streams_per_distribution": 3,
+  "importance_reproduction_rows": 120,
+  "importance_reproduction_all_pass": true,
+  "uniform_rows": 120,
+  "threshold_rows": 360,
+  "elapsed_seconds": 97.61,
+  "outputs": [
+    "independent_uniform_crosscheck_repaired.csv",
+    "threshold_repeatability_repaired.csv",
+    "importance_reproduction_check.csv"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "experiment_id": "P0-3N-v1.2-split-conformal-followup",
+  "status": "completed_800_new_test_cases",
+  "completed_utc": "2026-11-08T13:08:10.175314+00:00",
+  "followup_freeze_sha256": "fae52b5a53f1bdfbc626311c7f741cee6c03db0671021b3c59aef873a5a183cf",
+  "calibration_freeze_sha256": "53128afdcdbc3174c50a8eeeb9bd649619d9aefdb860bd2c2011ee89e1e8bc7e",
+  "independent_test_cases": 800,
+  "model_seed_count": 5,
+  "case_result_rows": 8000,
+  "coverage_volume_rows": 64000,
+  "density_temperature_unchanged": true,
+  "test_labels_used_for_calibration": false,
+  "output_hashes": {
+    "p0_3n_followup_case_results_v1_2.csv": "2e248070218e44585e4969a900feaf258065d958eaef3d3c7b3f6df1ce9f5ff5",
+    "p0_3n_followup_coverage_volume_v1_2.csv": "27208701b7cc8edf194612bef4692b47bdb98f13f902a82fb3b677938af1c224",
+    "p0_3n_followup_seed_summary_v1_2.csv": "d0cdfc5e31be60718a9338d5efa7755cd2d6f96c03d7f8d2782d2a4e0425512a"
+  },
+  "journal_sha256": "5574b7cce3976d43d0da9fd83901c9884e3cc4438f17d0ba1087de845697a6b7",
+  "test_generation_plan_sha256": "60ae5aacd09f672a7ae0fc5c8468bba224a466f0131e9a31c318ff71e7cf707c",
+  "test_generation_execution_sha256": "70935c08f2af67bc5f30fc329f16ec68082a29f0a78ee95286be914b92dc9119",
+  "runtime_seconds_this_final_session": 723.1719999999987,
+  "interpretation": "保形阈值仅改变预测集合，不改变模型密度、NLL或点预测；v1.2是观察到v1.1欠覆盖后的探索性后续测试。"
+}

@@ -1,0 +1,367 @@
+{
+  "审计范围": "只读文件完整性与保存数值复算，未重新运行模型",
+  "50%覆盖率复算": {
+    "outside_hotspots/known": {
+      "种子数": 5,
+      "覆盖率百分比": 26.3,
+      "种子样本标准差": 5.236291626714463,
+      "逐种子": [
+        21.25,
+        22.5,
+        28.499999999999996,
+        25.0,
+        34.25
+      ]
+    },
+    "hotspot_radius_uniform/known": {
+      "种子数": 5,
+      "覆盖率百分比": 81.95,
+      "种子样本标准差": 5.233306793987908,
+      "逐种子": [
+        83.75,
+        74.5,
+        81.5,
+        81.0,
+        89.0
+      ]
+    }
+  },
+  "物理训练状态": "completed",
+  "物理种子": [
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    218,
+    219,
+    220
+  ],
+  "物理训练历史总小时": 4.109861111111111,
+  "物理切分": {
+    "train": 2000,
+    "validation": 400,
+    "test_hotspot": 400,
+    "test_outside": 400
+  },
+  "物理数据哈希一致": true,
+  "物理报告哈希一致": true,
+  "物理检查点核查": [
+    {
+      "种子": 201,
+      "训练臂": "symmetric",
+      "存在": true,
+      "哈希一致": true
+    },
+    {
+      "种子": 201,
+      "训练臂": "ordered",
+      "存在": true,
+      "哈希一致": true
+    },
+    {
+      "种子": 202,
+      "训练臂": "symmetric",
+      "存在": true,
+      "哈希一致": true
+    },
+    {
+      "种子": 202,
+      "训练臂": "ordered",
+      "存在": true,
+      "哈希一致": true
+    },
+    {
+      "种子": 203,
+      "训练臂": "symmetric",
+      "存在": true,
+      "哈希一致": true
+    },
+    {
+      "种子": 203,
+      "训练臂": "ordered",
+      "存在": true,
+      "哈希一致": true
+    },
+    {
+      "种子": 204,
+      "训练臂": "symmetric",
+      "存在": true,
+      "哈希一致": true
+    },
+    {
+      "种子": 204,
+      "训练臂": "ordered",
+      "存在": true,
+      "哈希一致": true
+    },
+    {
+      "种子": 205,
+      "训练臂": "symmetric",
+      "存在": true,
+      "哈希一致": true
+    },
+    {
+      "种子": 205,
+      "训练臂": "ordered",
+      "存在": true,
+      "哈希一致": true
+    },
+    {
+      "种子": 206,
+      "训练臂": "symmetric",
+      "存在": true,
+      "哈希一致": true
+    },
+    {
+      "种子": 206,
+      "训练臂": "ordered",
+      "存在": true,
+      "哈希一致": true
+    },
+    {
+      "种子": 207,
+      "训练臂": "symmetric",
+      "存在": true,
+      "哈希一致": true
+    },
+    {
+      "种子": 207,
+      "训练臂": "ordered",
+      "存在": true,
+      "哈希一致": true
+    },
+    {
+      "种子": 208,
+      "训练臂": "symmetric",
+      "存在": true,
+      "哈希一致": true
+    },
+    {
+      "种子": 208,
+      "训练臂": "ordered",
+      "存在": true,
+      "哈希一致": true
+    },
+    {
+      "种子": 209,
+      "训练臂": "symmetric",
+      "存在": true,
+      "哈希一致": true
+    },
+    {
+      "种子": 209,
+      "训练臂": "ordered",
+      "存在": true,
+      "哈希一致": true
+    },
+    {
+      "种子": 210,
+      "训练臂": "symmetric",
+      "存在": true,
+      "哈希一致": true
+    },
+    {
+      "种子": 210,
+      "训练臂": "ordered",
+      "存在": true,
+      "哈希一致": true
+    },
+    {
+      "种子": 211,
+      "训练臂": "symmetric",
+      "存在": true,
+      "哈希一致": true
+    },
+    {
+      "种子": 211,
+      "训练臂": "ordered",
+      "存在": true,
+      "哈希一致": true
+    },
+    {
+      "种子": 212,
+      "训练臂": "symmetric",
+      "存在": true,
+      "哈希一致": true
+    },
+    {
+      "种子": 212,
+      "训练臂": "ordered",
+      "存在": true,
+      "哈希一致": true
+    },
+    {
+      "种子": 213,
+      "训练臂": "symmetric",
+      "存在": true,
+      "哈希一致": true
+    },
+    {
+      "种子": 213,
+      "训练臂": "ordered",
+      "存在": true,
+      "哈希一致": true
+    },
+    {
+      "种子": 214,
+      "训练臂": "symmetric",
+      "存在": true,
+      "哈希一致": true
+    },
+    {
+      "种子": 214,
+      "训练臂": "ordered",
+      "存在": true,
+      "哈希一致": true
+    },
+    {
+      "种子": 215,
+      "训练臂": "symmetric",
+      "存在": true,
+      "哈希一致": true
+    },
+    {
+      "种子": 215,
+      "训练臂": "ordered",
+      "存在": true,
+      "哈希一致": true
+    },
+    {
+      "种子": 216,
+      "训练臂": "symmetric",
+      "存在": true,
+      "哈希一致": true
+    },
+    {
+      "种子": 216,
+      "训练臂": "ordered",
+      "存在": true,
+      "哈希一致": true
+    },
+    {
+      "种子": 217,
+      "训练臂": "symmetric",
+      "存在": true,
+      "哈希一致": true
+    },
+    {
+      "种子": 217,
+      "训练臂": "ordered",
+      "存在": true,
+      "哈希一致": true
+    },
+    {
+      "种子": 218,
+      "训练臂": "symmetric",
+      "存在": true,
+      "哈希一致": true
+    },
+    {
+      "种子": 218,
+      "训练臂": "ordered",
+      "存在": true,
+      "哈希一致": true
+    },
+    {
+      "种子": 219,
+      "训练臂": "symmetric",
+      "存在": true,
+      "哈希一致": true
+    },
+    {
+      "种子": 219,
+      "训练臂": "ordered",
+      "存在": true,
+      "哈希一致": true
+    },
+    {
+      "种子": 220,
+      "训练臂": "symmetric",
+      "存在": true,
+      "哈希一致": true
+    },
+    {
+      "种子": 220,
+      "训练臂": "ordered",
+      "存在": true,
+      "哈希一致": true
+    }
+  ],
+  "物理同初始化哈希对数": 20,
+  "物理四场景保存统计": {
+    "test_outside/known": {
+      "n_pairs": 20,
+      "mean_difference_ordered_minus_symmetric_m": 0.6102140584510309,
+      "sd_difference_m": 3.8179077625041695,
+      "ci90_m": [
+        -0.8659641369206497,
+        2.0863922538227113
+      ],
+      "equivalent_within_plus_minus_5m": true,
+      "tost_alpha_each_side": 0.05
+    },
+    "test_outside/unknown": {
+      "n_pairs": 20,
+      "mean_difference_ordered_minus_symmetric_m": -0.0286716602018565,
+      "sd_difference_m": 0.8116609490196842,
+      "ci90_m": [
+        -0.34249699845247766,
+        0.2851536780487646
+      ],
+      "equivalent_within_plus_minus_5m": true,
+      "tost_alpha_each_side": 0.05
+    },
+    "test_hotspot/known": {
+      "n_pairs": 20,
+      "mean_difference_ordered_minus_symmetric_m": 1.533087314398152,
+      "sd_difference_m": 5.677201057830306,
+      "ci90_m": [
+        -0.6619789191593917,
+        3.7281535479556958
+      ],
+      "equivalent_within_plus_minus_5m": true,
+      "tost_alpha_each_side": 0.05
+    },
+    "test_hotspot/unknown": {
+      "n_pairs": 20,
+      "mean_difference_ordered_minus_symmetric_m": 0.37096498469307376,
+      "sd_difference_m": 1.0737102340356506,
+      "ci90_m": [
+        -0.044180622332082975,
+        0.7861105917182305
+      ],
+      "equivalent_within_plus_minus_5m": true,
+      "tost_alpha_each_side": 0.05
+    }
+  },
+  "径向B8历史单次秒": [
+    240.01,
+    277.37,
+    276.35,
+    270.64,
+    260.03
+  ],
+  "径向B8历史单次中位秒": 270.64,
+  "消融保存组名": [
+    "A0_full",
+    "A1_no_aux",
+    "A2_no_physics",
+    "A3_no_boundary_dropout",
+    "A4_simple_fusion"
+  ],
+  "证据清单文件数": 159,
+  "证据清单缺失数": 0
+}

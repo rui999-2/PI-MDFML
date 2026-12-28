@@ -1,0 +1,315 @@
+{
+  "status": "passed",
+  "training_performed": false,
+  "optimizer_steps": 0,
+  "input_write_operations": 0,
+  "environment": {
+    "python": "3.12.10",
+    "numpy": "2.5.4",
+    "torch": "2.4.1+cpu"
+  },
+  "target_conversion": {
+    "status": "passed",
+    "seed_count": 5,
+    "coordinate_entries_checked": 40000,
+    "maximum_absolute_difference": 0.0,
+    "records": [
+      {
+        "seed": 42,
+        "coordinate_entries": 8000,
+        "unequal_legacy_mlp_vs_new_pi": 0,
+        "unequal_new_pi_vs_time_matched_mlp": 0,
+        "maximum_absolute_difference": 0.0,
+        "data_sha256": "3299578b8ecdee87d698827558270d08d3ae5e2f094dce2a7233e9c99c876375"
+      },
+      {
+        "seed": 123,
+        "coordinate_entries": 8000,
+        "unequal_legacy_mlp_vs_new_pi": 0,
+        "unequal_new_pi_vs_time_matched_mlp": 0,
+        "maximum_absolute_difference": 0.0,
+        "data_sha256": "7f2d574a0e69642588a8f6375fe2da78008fcff08e58fe789a4e1ad333d82661"
+      },
+      {
+        "seed": 2024,
+        "coordinate_entries": 8000,
+        "unequal_legacy_mlp_vs_new_pi": 0,
+        "unequal_new_pi_vs_time_matched_mlp": 0,
+        "maximum_absolute_difference": 0.0,
+        "data_sha256": "f065af813d2e1f597915d61543cb80ada17a195790b8a039fd714d23d12d8a08"
+      },
+      {
+        "seed": 2025,
+        "coordinate_entries": 8000,
+        "unequal_legacy_mlp_vs_new_pi": 0,
+        "unequal_new_pi_vs_time_matched_mlp": 0,
+        "maximum_absolute_difference": 0.0,
+        "data_sha256": "036ec54a73abb307567041a000ec459569a950b239153820c57346c36b292d25"
+      },
+      {
+        "seed": 3407,
+        "coordinate_entries": 8000,
+        "unequal_legacy_mlp_vs_new_pi": 0,
+        "unequal_new_pi_vs_time_matched_mlp": 0,
+        "maximum_absolute_difference": 0.0,
+        "data_sha256": "f0c59c28785ec003701c95014531df7ec6ccc00765403ea7e4614b6e544b6d8a"
+      }
+    ]
+  },
+  "metric_summary": {
+    "status": "passed",
+    "summary_input": "F:\\PI-MDFML_research_workstream_B\\P0_followup_20261030\\P0_1_fair_nll_retrain\\p0_1_equal_updates_metrics_by_seed.csv",
+    "summary_sha256": "0e2d3bf3107991efe4b960ad1fdd05d602db2d4ce2021f753783ba41612024ac",
+    "metric_csv_count": 20,
+    "metric_rows_checked": 128000,
+    "summary_numeric_cells_checked": 400,
+    "maximum_absolute_summary_difference": 0.0,
+    "records": [
+      {
+        "method": "pi_mdfml_pure_nll",
+        "seed": 42,
+        "rows": 6400,
+        "unique_keys": 6400,
+        "sha256": "2cf5332dffcffb3eb050333651eb7039bb2c576cec7541cd1b1f94268d666434"
+      },
+      {
+        "method": "pi_mdfml_pure_nll",
+        "seed": 123,
+        "rows": 6400,
+        "unique_keys": 6400,
+        "sha256": "b6ae8029585d26ad94fc263b73cc850ffc049f9cc3439ff89eab466cb0a473f6"
+      },
+      {
+        "method": "pi_mdfml_pure_nll",
+        "seed": 2024,
+        "rows": 6400,
+        "unique_keys": 6400,
+        "sha256": "868f36f9ca781c3a3caf54b7483f9388ab848d179f53a162a40bea79be90f548"
+      },
+      {
+        "method": "pi_mdfml_pure_nll",
+        "seed": 2025,
+        "rows": 6400,
+        "unique_keys": 6400,
+        "sha256": "dd0d2dde230bfebdac1c1bdec3d9c9eb20e39df05c4f4269f958e099ac802d60"
+      },
+      {
+        "method": "pi_mdfml_pure_nll",
+        "seed": 3407,
+        "rows": 6400,
+        "unique_keys": 6400,
+        "sha256": "d28ec41c9777d7dd1ba729b6c5454d552d2560c783af88522db5a28b53a4118d"
+      },
+      {
+        "method": "mlp_gmm",
+        "seed": 42,
+        "rows": 6400,
+        "unique_keys": 6400,
+        "sha256": "17058e537d24e12032ecf2e8ca9a4d6ec95502fdae24c7b1565c99dc41d4b0d2"
+      },
+      {
+        "method": "mlp_gmm",
+        "seed": 123,
+        "rows": 6400,
+        "unique_keys": 6400,
+        "sha256": "78020e780e4405b507b708ba62321e7b78cbfd70cabc28aac14901c06d30e62b"
+      },
+      {
+        "method": "mlp_gmm",
+        "seed": 2024,
+        "rows": 6400,
+        "unique_keys": 6400,
+        "sha256": "0090db07fa0ac661d665dbb7f6d4988ae736a0eed3614642e5797a184efb2bb9"
+      },
+      {
+        "method": "mlp_gmm",
+        "seed": 2025,
+        "rows": 6400,
+        "unique_keys": 6400,
+        "sha256": "287c00eebc2ee4661e380e3bc48d02978629b53857d0bd4ced5809e495fae217"
+      },
+      {
+        "method": "mlp_gmm",
+        "seed": 3407,
+        "rows": 6400,
+        "unique_keys": 6400,
+        "sha256": "a523ea93bac757e782361ee9a488b1f7aa2f281d938cd6f39b9d1bf605632b3d"
+      },
+      {
+        "method": "mlp_student_t",
+        "seed": 42,
+        "rows": 6400,
+        "unique_keys": 6400,
+        "sha256": "9080ff5eab4e737cbabe45df5e2c86810e256813648a8a9078cfade820965f91"
+      },
+      {
+        "method": "mlp_student_t",
+        "seed": 123,
+        "rows": 6400,
+        "unique_keys": 6400,
+        "sha256": "d048297cf874e210b2c0eee2d0ae737890d3be41a3d8bd8b9d0a15b7d834e75a"
+      },
+      {
+        "method": "mlp_student_t",
+        "seed": 2024,
+        "rows": 6400,
+        "unique_keys": 6400,
+        "sha256": "379e6a4a663fc86a43cade0375611c3c6547a9234db9ad58fff7222d98f319eb"
+      },
+      {
+        "method": "mlp_student_t",
+        "seed": 2025,
+        "rows": 6400,
+        "unique_keys": 6400,
+        "sha256": "6c1c5fcea01f1960c5954bf510a368fef1ff3aa2d070e3c4d71908c3a27f8973"
+      },
+      {
+        "method": "mlp_student_t",
+        "seed": 3407,
+        "rows": 6400,
+        "unique_keys": 6400,
+        "sha256": "33a2e682edf272a98aa3a1ba026d670bc2b0c918dbd0a204280266ae5f9460b2"
+      },
+      {
+        "method": "pi_mdfml_legacy",
+        "seed": 42,
+        "rows": 6400,
+        "unique_keys": 6400,
+        "sha256": "1779f9bbe2d0ffff4cf4865e6ac73d029cf7642d712889e67c7d4217814e8b45"
+      },
+      {
+        "method": "pi_mdfml_legacy",
+        "seed": 123,
+        "rows": 6400,
+        "unique_keys": 6400,
+        "sha256": "9ab94939186bdde1e9bbfd1ab59a1e8418728bf3c49700f97ebf8835db9fcd6e"
+      },
+      {
+        "method": "pi_mdfml_legacy",
+        "seed": 2024,
+        "rows": 6400,
+        "unique_keys": 6400,
+        "sha256": "adc4de2b50f0452de118061ba85b868c1a67fe8fc9363123f7d15b6d6bffc980"
+      },
+      {
+        "method": "pi_mdfml_legacy",
+        "seed": 2025,
+        "rows": 6400,
+        "unique_keys": 6400,
+        "sha256": "0a8bf23d71086876909db19326145cdb0d613ed627360af5fd786b9f1c6d8b69"
+      },
+      {
+        "method": "pi_mdfml_legacy",
+        "seed": 3407,
+        "rows": 6400,
+        "unique_keys": 6400,
+        "sha256": "60f01c3613d4096838c266b72e18c46a74109b426ccebb80efdfc322249d7aaa"
+      }
+    ]
+  },
+  "audited_source_sha256": {
+    "F:\\PI-MDFML_research_workstream_B\\P0_followup_20261030\\P0_1_fair_nll_retrain\\run_p0_1_fair_nll.py": "971b17270c713ed1f7a088d2d0aeb0672a84e9d6778b8d730a9825e67459f6ed",
+    "F:\\PI-MDFML_research_workstream_B\\P0_followup_20261030\\P0_1_fair_nll_retrain\\run_time_matched_mlp_gmm.py": "9cdaee5ffccf7a8e1964c27d6e31b23d740c2ee726f28c199457ce5cc87e72ae",
+    "F:\\PI-MDFML_research_workstream_B\\P0_followup_20261030\\P0_1_fair_nll_retrain\\summarize_p0_1_results.py": "1c9bc38a111e28b1c0e169d7a082cad752290de6da9220820ce64f0741f6f0a2",
+    "F:\\PI-MDFML_research_workstream_B\\P0C_公平概率基线_20261029_数据对齐修正\\run_p0c_fair_probabilistic_baselines.py": "7f80fe66e394a41563c532d10aae4d69e27d776e757ec78a95c7bdc2b42dd829",
+    "F:\\backup_20261027\\boundary_unknown\\experiments\\run_c1_mdn.py": "b6d61f747e35deb15e713d79e80dc967c45458b57d65f0351fe73d55e2ce2839",
+    "F:\\backup_20261027\\boundary_unknown\\experiments\\d4c1_training.py": "71e96b89e1ea9888a160a28cde77ecd046aff3af5a4c5efb57cd5d33b3d23f7b",
+    "F:\\backup_20261027\\boundary_unknown\\models\\pi_mdfml.py": "52ecf6799f7e4a36a508dcd987c93e392e061ce3490144c63a57fd28885dfe42",
+    "F:\\backup_20261027\\boundary_unknown\\models\\pi_mdfml_mdn.py": "8c894b570caafbad1bc5da4e24d073bb1e00593d9d836aad259af96a905008a2"
+  },
+  "nll_gradient_path": {
+    "status": "passed",
+    "scope": "4案例瞬时自动微分；没有优化器更新或训练",
+    "total_parameter_elements": 876257,
+    "elements_with_nll_path": 696303,
+    "elements_without_nll_path": 179954,
+    "module_summary": {
+      "boundary_context_gate": {
+        "parameter_elements": 1,
+        "elements_without_nll_path": 0
+      },
+      "fallback_gate": {
+        "parameter_elements": 1,
+        "elements_without_nll_path": 0
+      },
+      "conc_encoder": {
+        "parameter_elements": 486410,
+        "elements_without_nll_path": 17802
+      },
+      "head_encoder": {
+        "parameter_elements": 150592,
+        "elements_without_nll_path": 123008
+      },
+      "cross_attention": {
+        "parameter_elements": 116096,
+        "elements_without_nll_path": 0
+      },
+      "conc_decoder": {
+        "parameter_elements": 37642,
+        "elements_without_nll_path": 37642
+      },
+      "conc_boundary_predictor": {
+        "parameter_elements": 24898,
+        "elements_without_nll_path": 0
+      },
+      "pos_embed": {
+        "parameter_elements": 640,
+        "elements_without_nll_path": 640
+      },
+      "fc1": {
+        "parameter_elements": 32896,
+        "elements_without_nll_path": 0
+      },
+      "bn1": {
+        "parameter_elements": 256,
+        "elements_without_nll_path": 0
+      },
+      "fc2": {
+        "parameter_elements": 8256,
+        "elements_without_nll_path": 0
+      },
+      "bn2": {
+        "parameter_elements": 128,
+        "elements_without_nll_path": 0
+      },
+      "fc3": {
+        "parameter_elements": 2080,
+        "elements_without_nll_path": 0
+      },
+      "boundary_context": {
+        "parameter_elements": 160,
+        "elements_without_nll_path": 0
+      },
+      "conc_source_context": {
+        "parameter_elements": 4192,
+        "elements_without_nll_path": 0
+      },
+      "source_head": {
+        "parameter_elements": 132,
+        "elements_without_nll_path": 132
+      },
+      "kl_head": {
+        "parameter_elements": 660,
+        "elements_without_nll_path": 660
+      },
+      "boundary_head": {
+        "parameter_elements": 66,
+        "elements_without_nll_path": 66
+      },
+      "adaptive_weight": {
+        "parameter_elements": 4,
+        "elements_without_nll_path": 4
+      },
+      "mdn": {
+        "parameter_elements": 11147,
+        "elements_without_nll_path": 0
+      }
+    },
+    "adamw_live_source_file": "E:\\PI-MDFML_experiment_20261021\\python_deps\\torch\\optim\\adamw.py",
+    "adamw_grad_none_skip_lines": [
+      131
+    ],
+    "adamw_source_skip_confirmed": true,
+    "note": "有自动微分路径不等于该批次梯度非零；这里仅区分未连接(None)与有路径。"
+  }
+}

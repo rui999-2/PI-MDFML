@@ -1,0 +1,249 @@
+{
+  "inputs": [
+    {
+      "kind": "metrics",
+      "method": "pi_mdfml_pure_nll",
+      "seed": 42,
+      "path": "F:\\PI-MDFML_research_workstream_B\\P0_followup_20261030\\P0_1_fair_nll_retrain\\metrics\\pi_mdfml_seed_42.csv",
+      "sha256": "2cf5332dffcffb3eb050333651eb7039bb2c576cec7541cd1b1f94268d666434"
+    },
+    {
+      "kind": "metrics",
+      "method": "pi_mdfml_pure_nll",
+      "seed": 123,
+      "path": "F:\\PI-MDFML_research_workstream_B\\P0_followup_20261030\\P0_1_fair_nll_retrain\\metrics\\pi_mdfml_seed_123.csv",
+      "sha256": "b6ae8029585d26ad94fc263b73cc850ffc049f9cc3439ff89eab466cb0a473f6"
+    },
+    {
+      "kind": "metrics",
+      "method": "pi_mdfml_pure_nll",
+      "seed": 2024,
+      "path": "F:\\PI-MDFML_research_workstream_B\\P0_followup_20261030\\P0_1_fair_nll_retrain\\metrics\\pi_mdfml_seed_2024.csv",
+      "sha256": "868f36f9ca781c3a3caf54b7483f9388ab848d179f53a162a40bea79be90f548"
+    },
+    {
+      "kind": "metrics",
+      "method": "pi_mdfml_pure_nll",
+      "seed": 2025,
+      "path": "F:\\PI-MDFML_research_workstream_B\\P0_followup_20261030\\P0_1_fair_nll_retrain\\metrics\\pi_mdfml_seed_2025.csv",
+      "sha256": "dd0d2dde230bfebdac1c1bdec3d9c9eb20e39df05c4f4269f958e099ac802d60"
+    },
+    {
+      "kind": "metrics",
+      "method": "pi_mdfml_pure_nll",
+      "seed": 3407,
+      "path": "F:\\PI-MDFML_research_workstream_B\\P0_followup_20261030\\P0_1_fair_nll_retrain\\metrics\\pi_mdfml_seed_3407.csv",
+      "sha256": "d28ec41c9777d7dd1ba729b6c5454d552d2560c783af88522db5a28b53a4118d"
+    },
+    {
+      "kind": "metrics",
+      "method": "mlp_gmm",
+      "seed": 42,
+      "path": "F:\\PI-MDFML_research_workstream_B\\P0C_公平概率基线_20261029_数据对齐修正\\metrics\\mlp_gmm_seed_42.csv",
+      "sha256": "17058e537d24e12032ecf2e8ca9a4d6ec95502fdae24c7b1565c99dc41d4b0d2"
+    },
+    {
+      "kind": "metrics",
+      "method": "mlp_gmm",
+      "seed": 123,
+      "path": "F:\\PI-MDFML_research_workstream_B\\P0C_公平概率基线_20261029_数据对齐修正\\metrics\\mlp_gmm_seed_123.csv",
+      "sha256": "78020e780e4405b507b708ba62321e7b78cbfd70cabc28aac14901c06d30e62b"
+    },
+    {
+      "kind": "metrics",
+      "method": "mlp_gmm",
+      "seed": 2024,
+      "path": "F:\\PI-MDFML_research_workstream_B\\P0C_公平概率基线_20261029_数据对齐修正\\metrics\\mlp_gmm_seed_2024.csv",
+      "sha256": "0090db07fa0ac661d665dbb7f6d4988ae736a0eed3614642e5797a184efb2bb9"
+    },
+    {
+      "kind": "metrics",
+      "method": "mlp_gmm",
+      "seed": 2025,
+      "path": "F:\\PI-MDFML_research_workstream_B\\P0C_公平概率基线_20261029_数据对齐修正\\metrics\\mlp_gmm_seed_2025.csv",
+      "sha256": "287c00eebc2ee4661e380e3bc48d02978629b53857d0bd4ced5809e495fae217"
+    },
+    {
+      "kind": "metrics",
+      "method": "mlp_gmm",
+      "seed": 3407,
+      "path": "F:\\PI-MDFML_research_workstream_B\\P0C_公平概率基线_20261029_数据对齐修正\\metrics\\mlp_gmm_seed_3407.csv",
+      "sha256": "a523ea93bac757e782361ee9a488b1f7aa2f281d938cd6f39b9d1bf605632b3d"
+    },
+    {
+      "kind": "metrics",
+      "method": "mlp_student_t",
+      "seed": 42,
+      "path": "F:\\PI-MDFML_research_workstream_B\\P0C_公平概率基线_20261029_数据对齐修正\\metrics\\mlp_student_t_seed_42.csv",
+      "sha256": "9080ff5eab4e737cbabe45df5e2c86810e256813648a8a9078cfade820965f91"
+    },
+    {
+      "kind": "metrics",
+      "method": "mlp_student_t",
+      "seed": 123,
+      "path": "F:\\PI-MDFML_research_workstream_B\\P0C_公平概率基线_20261029_数据对齐修正\\metrics\\mlp_student_t_seed_123.csv",
+      "sha256": "d048297cf874e210b2c0eee2d0ae737890d3be41a3d8bd8b9d0a15b7d834e75a"
+    },
+    {
+      "kind": "metrics",
+      "method": "mlp_student_t",
+      "seed": 2024,
+      "path": "F:\\PI-MDFML_research_workstream_B\\P0C_公平概率基线_20261029_数据对齐修正\\metrics\\mlp_student_t_seed_2024.csv",
+      "sha256": "379e6a4a663fc86a43cade0375611c3c6547a9234db9ad58fff7222d98f319eb"
+    },
+    {
+      "kind": "metrics",
+      "method": "mlp_student_t",
+      "seed": 2025,
+      "path": "F:\\PI-MDFML_research_workstream_B\\P0C_公平概率基线_20261029_数据对齐修正\\metrics\\mlp_student_t_seed_2025.csv",
+      "sha256": "6c1c5fcea01f1960c5954bf510a368fef1ff3aa2d070e3c4d71908c3a27f8973"
+    },
+    {
+      "kind": "metrics",
+      "method": "mlp_student_t",
+      "seed": 3407,
+      "path": "F:\\PI-MDFML_research_workstream_B\\P0C_公平概率基线_20261029_数据对齐修正\\metrics\\mlp_student_t_seed_3407.csv",
+      "sha256": "33a2e682edf272a98aa3a1ba026d670bc2b0c918dbd0a204280266ae5f9460b2"
+    },
+    {
+      "kind": "metrics",
+      "method": "pi_mdfml_legacy",
+      "seed": 42,
+      "path": "F:\\PI-MDFML_research_workstream_B\\P0C_公平概率基线_20261029_数据对齐修正\\metrics\\pi_mdfml_seed_42.csv",
+      "sha256": "1779f9bbe2d0ffff4cf4865e6ac73d029cf7642d712889e67c7d4217814e8b45"
+    },
+    {
+      "kind": "metrics",
+      "method": "pi_mdfml_legacy",
+      "seed": 123,
+      "path": "F:\\PI-MDFML_research_workstream_B\\P0C_公平概率基线_20261029_数据对齐修正\\metrics\\pi_mdfml_seed_123.csv",
+      "sha256": "9ab94939186bdde1e9bbfd1ab59a1e8418728bf3c49700f97ebf8835db9fcd6e"
+    },
+    {
+      "kind": "metrics",
+      "method": "pi_mdfml_legacy",
+      "seed": 2024,
+      "path": "F:\\PI-MDFML_research_workstream_B\\P0C_公平概率基线_20261029_数据对齐修正\\metrics\\pi_mdfml_seed_2024.csv",
+      "sha256": "adc4de2b50f0452de118061ba85b868c1a67fe8fc9363123f7d15b6d6bffc980"
+    },
+    {
+      "kind": "metrics",
+      "method": "pi_mdfml_legacy",
+      "seed": 2025,
+      "path": "F:\\PI-MDFML_research_workstream_B\\P0C_公平概率基线_20261029_数据对齐修正\\metrics\\pi_mdfml_seed_2025.csv",
+      "sha256": "0a8bf23d71086876909db19326145cdb0d613ed627360af5fd786b9f1c6d8b69"
+    },
+    {
+      "kind": "metrics",
+      "method": "pi_mdfml_legacy",
+      "seed": 3407,
+      "path": "F:\\PI-MDFML_research_workstream_B\\P0C_公平概率基线_20261029_数据对齐修正\\metrics\\pi_mdfml_seed_3407.csv",
+      "sha256": "60f01c3613d4096838c266b72e18c46a74109b426ccebb80efdfc322249d7aaa"
+    },
+    {
+      "kind": "metrics",
+      "method": "mlp_gmm_time_matched",
+      "seed": 42,
+      "path": "F:\\PI-MDFML_research_workstream_B\\P0_followup_20261030\\P0_1_fair_nll_retrain\\time_matched_mlp_gmm\\metrics\\mlp_gmm_seed_42.csv",
+      "sha256": "a37d58ac69ccdee3539a36257dcbe983c72aa1a0ced1fcc10b229403ddddf4a4"
+    },
+    {
+      "kind": "metrics",
+      "method": "mlp_gmm_time_matched",
+      "seed": 123,
+      "path": "F:\\PI-MDFML_research_workstream_B\\P0_followup_20261030\\P0_1_fair_nll_retrain\\time_matched_mlp_gmm\\metrics\\mlp_gmm_seed_123.csv",
+      "sha256": "49524bfaee6f151b4da4945202abb60b57add9983918b0b1517f1a4eda418a57"
+    },
+    {
+      "kind": "metrics",
+      "method": "mlp_gmm_time_matched",
+      "seed": 2024,
+      "path": "F:\\PI-MDFML_research_workstream_B\\P0_followup_20261030\\P0_1_fair_nll_retrain\\time_matched_mlp_gmm\\metrics\\mlp_gmm_seed_2024.csv",
+      "sha256": "2bf1eeae1b65bac6a632fd7e7e815cb9d7845b7644b493490ac97fef7a708c54"
+    },
+    {
+      "kind": "metrics",
+      "method": "mlp_gmm_time_matched",
+      "seed": 2025,
+      "path": "F:\\PI-MDFML_research_workstream_B\\P0_followup_20261030\\P0_1_fair_nll_retrain\\time_matched_mlp_gmm\\metrics\\mlp_gmm_seed_2025.csv",
+      "sha256": "0b238b4a68426af3853eefc4b315130dfb165592c5d762abe4ac8a68d54b2009"
+    },
+    {
+      "kind": "metrics",
+      "method": "mlp_gmm_time_matched",
+      "seed": 3407,
+      "path": "F:\\PI-MDFML_research_workstream_B\\P0_followup_20261030\\P0_1_fair_nll_retrain\\time_matched_mlp_gmm\\metrics\\mlp_gmm_seed_3407.csv",
+      "sha256": "11c02e06e2260c92c4f49277e4d56ef365571050936c1e636cfb50714fcc69f3"
+    },
+    {
+      "kind": "predictions",
+      "method": "pi_mdfml_pure_nll",
+      "seed": 42,
+      "path": "F:\\PI-MDFML_research_workstream_B\\P0_followup_20261030\\P0_1_fair_nll_retrain\\predictions\\pi_mdfml_seed_42.npz",
+      "sha256": "5f56aaacddfed5adc416c95f8acef51fba926a02b44c1b7104c253eb10ac6555"
+    },
+    {
+      "kind": "predictions",
+      "method": "pi_mdfml_pure_nll",
+      "seed": 123,
+      "path": "F:\\PI-MDFML_research_workstream_B\\P0_followup_20261030\\P0_1_fair_nll_retrain\\predictions\\pi_mdfml_seed_123.npz",
+      "sha256": "e4aa68c6e90d3aab4a14bdff23b3ffefb4dfdd059b36d3e17e5461b5ff5d3452"
+    },
+    {
+      "kind": "predictions",
+      "method": "pi_mdfml_pure_nll",
+      "seed": 2024,
+      "path": "F:\\PI-MDFML_research_workstream_B\\P0_followup_20261030\\P0_1_fair_nll_retrain\\predictions\\pi_mdfml_seed_2024.npz",
+      "sha256": "6b0e7c07bfb0f288f764b58a8697f97043523431690e1c2c52cff68b8b5fa87b"
+    },
+    {
+      "kind": "predictions",
+      "method": "pi_mdfml_pure_nll",
+      "seed": 2025,
+      "path": "F:\\PI-MDFML_research_workstream_B\\P0_followup_20261030\\P0_1_fair_nll_retrain\\predictions\\pi_mdfml_seed_2025.npz",
+      "sha256": "18e0a486421388beafce01dc42e8a5fe140ba348a5de56ca616fe6fb6c43460b"
+    },
+    {
+      "kind": "predictions",
+      "method": "pi_mdfml_pure_nll",
+      "seed": 3407,
+      "path": "F:\\PI-MDFML_research_workstream_B\\P0_followup_20261030\\P0_1_fair_nll_retrain\\predictions\\pi_mdfml_seed_3407.npz",
+      "sha256": "a3d72b5582ee43ca02d278757af329a5fd8ad5f0575c7919f86ea11913c219b5"
+    },
+    {
+      "kind": "predictions",
+      "method": "mlp_gmm_time_matched",
+      "seed": 42,
+      "path": "F:\\PI-MDFML_research_workstream_B\\P0_followup_20261030\\P0_1_fair_nll_retrain\\time_matched_mlp_gmm\\predictions\\mlp_gmm_seed_42.npz",
+      "sha256": "37cec67bae9a85cdbb19836d5f43a7ab286190b0a471acce128c64193c4c6d96"
+    },
+    {
+      "kind": "predictions",
+      "method": "mlp_gmm_time_matched",
+      "seed": 123,
+      "path": "F:\\PI-MDFML_research_workstream_B\\P0_followup_20261030\\P0_1_fair_nll_retrain\\time_matched_mlp_gmm\\predictions\\mlp_gmm_seed_123.npz",
+      "sha256": "f4d19ad34fc258b3820be31f4f243901f1f15ec8f74f6da47a567845e52af55d"
+    },
+    {
+      "kind": "predictions",
+      "method": "mlp_gmm_time_matched",
+      "seed": 2024,
+      "path": "F:\\PI-MDFML_research_workstream_B\\P0_followup_20261030\\P0_1_fair_nll_retrain\\time_matched_mlp_gmm\\predictions\\mlp_gmm_seed_2024.npz",
+      "sha256": "846c8728f28b300bf24dd6138871fa669947c362814898f83d0ea096c8547b9e"
+    },
+    {
+      "kind": "predictions",
+      "method": "mlp_gmm_time_matched",
+      "seed": 2025,
+      "path": "F:\\PI-MDFML_research_workstream_B\\P0_followup_20261030\\P0_1_fair_nll_retrain\\time_matched_mlp_gmm\\predictions\\mlp_gmm_seed_2025.npz",
+      "sha256": "e171cab8d3c1488b180fc34d378011de369ec6d2a616f607a11f8e73e0a8e067"
+    },
+    {
+      "kind": "predictions",
+      "method": "mlp_gmm_time_matched",
+      "seed": 3407,
+      "path": "F:\\PI-MDFML_research_workstream_B\\P0_followup_20261030\\P0_1_fair_nll_retrain\\time_matched_mlp_gmm\\predictions\\mlp_gmm_seed_3407.npz",
+      "sha256": "599cedfcaabdb2561e44437c668af93bd65fbbb98a21894354b751b2cdb37bce"
+    }
+  ]
+}

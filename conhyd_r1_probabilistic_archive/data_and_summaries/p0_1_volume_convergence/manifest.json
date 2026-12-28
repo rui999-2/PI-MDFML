@@ -1,0 +1,37 @@
+{
+  "status": "completed",
+  "training_performed": false,
+  "hydrological_cases_generated": 0,
+  "scope": "fixed saved thresholds, independent new random stream, same importance estimator",
+  "threshold_error_included": false,
+  "independent_integration_method": false,
+  "selected_distributions": 60,
+  "expected_output_rows": 1440,
+  "mean_volume_mc_se_rows": 200,
+  "sample_counts": [
+    4096,
+    8192,
+    16384,
+    32768,
+    65536,
+    131072
+  ],
+  "stream_namespace": "P0_1_new_volume_convergence_fixed_threshold_v1",
+  "volume_jacobian_m4": 900000000.0,
+  "device": "cpu",
+  "torch_threads": 1,
+  "torch": "2.4.1+cpu",
+  "backend_sha256": "7f80fe66e394a41563c532d10aae4d69e27d776e757ec78a95c7bdc2b42dd829",
+  "script_sha256": "0d5ecb282ff2bb105b85e4ad19a7ef6a02e46012c595b2923bb3fa051c447dfb",
+  "completed_distributions": 60,
+  "failures": [],
+  "output_rows": 1440,
+  "elapsed_seconds": 24.519625000000815,
+  "result_files": {
+    "selected_distributions.json": "045d413dd434089275693c3cab1c2f154bc8ef2009b6030ca85c4d9414c12149",
+    "input_hashes.json": "c9c196fd9a3e819e455f258e9612027369641625f02b08758b93bdfa4fa10892",
+    "mean_volume_conditional_mc_se.csv": "d87a71d7981e61a83fc5945c0afad2a173c9cc414346f8e9661142654cf1ed3d",
+    "convergence_metrics.csv": "ece328c48c6e41d514ebe2ef61e97a41918a726d5e966e7a407aaaf181efca61",
+    "convergence_summary.csv": "dfd431e0565eecf36f8293a6ace64ec069b093bc63b8ffc05211edc9294d19a0"
+  }
+}

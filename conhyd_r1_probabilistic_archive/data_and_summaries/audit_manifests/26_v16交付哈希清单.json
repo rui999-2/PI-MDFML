@@ -1,0 +1,399 @@
+{
+  "status": "updated_review_draft_with_experiment_gaps",
+  "date": "2026-10-29",
+  "scope": "v16中文主稿、补充材料、图件、P0-C可核验汇总及实验状态报告；不表示所有建议实验已完成或可投稿定稿",
+  "main_pdf_pages": 33,
+  "supplement_pdf_pages": 33,
+  "p0c_completed": true,
+  "remaining_experiments": [
+    "独立概率密度温度缩放",
+    "四项独立概率模型消融",
+    "扰动条件下覆盖率/NLL/区域体积"
+  ],
+  "files": [
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\v16_中文投稿稿\\evidence\\P0C\\all_conditions_symmetric_rmse.csv",
+      "relative_path": "v16_中文投稿稿/evidence/P0C/all_conditions_symmetric_rmse.csv",
+      "bytes": 19959,
+      "sha256": "5bc4da49cfaceb45b997250118a87ac97ee10913235bb7e670cef8c379267146"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\v16_中文投稿稿\\evidence\\P0C\\cost_metadata.csv",
+      "relative_path": "v16_中文投稿稿/evidence/P0C/cost_metadata.csv",
+      "bytes": 13919,
+      "sha256": "8124ba6b2d7bbb7f29150623a516d95e0b9d2b8556a56a4be8556aabe06d6359"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\v16_中文投稿稿\\evidence\\P0C\\cost_metadata.json",
+      "relative_path": "v16_中文投稿稿/evidence/P0C/cost_metadata.json",
+      "bytes": 48028,
+      "sha256": "eef0719b3603254d22c8019cbf443793bfb7bf1f2da080344103e3280365e394"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\v16_中文投稿稿\\evidence\\P0C\\data_alignment_preflight.json",
+      "relative_path": "v16_中文投稿稿/evidence/P0C/data_alignment_preflight.json",
+      "bytes": 3580,
+      "sha256": "7dec309a2a1732d1a8058f80754a4ce4fd29e31b91553b1190922be54dabf09c"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\v16_中文投稿稿\\evidence\\P0C\\final_verification.json",
+      "relative_path": "v16_中文投稿稿/evidence/P0C/final_verification.json",
+      "bytes": 27269,
+      "sha256": "17fcda27e2f620e979b60645e48feba7256c00fcfd5a6f0c0f577fbfe9053339"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\v16_中文投稿稿\\evidence\\P0C\\P0C_复现说明.md",
+      "relative_path": "v16_中文投稿稿/evidence/P0C/P0C_复现说明.md",
+      "bytes": 11004,
+      "sha256": "ec7cee736f27e025f5857ea9fd69c7c4197c175bb8668cb36f662e64f74ce897"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\v16_中文投稿稿\\evidence\\P0C\\table_S22_selected_rmse.csv",
+      "relative_path": "v16_中文投稿稿/evidence/P0C/table_S22_selected_rmse.csv",
+      "bytes": 7830,
+      "sha256": "db3b6bb34e38b2cc1e686b4c22bea3e8a030e0833b000a5b9443a696adbf985f"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\v16_中文投稿稿\\evidence\\P0C\\verification.json",
+      "relative_path": "v16_中文投稿稿/evidence/P0C/verification.json",
+      "bytes": 2201,
+      "sha256": "0acbad01b4320141908d4e42e9edf8162dd41b373c0d645e3a6ea537ecf6f877"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\v16_中文投稿稿\\evidence\\P0C\\模型摘要.csv",
+      "relative_path": "v16_中文投稿稿/evidence/P0C/模型摘要.csv",
+      "bytes": 6501,
+      "sha256": "46e2b952a8f053b9c5c26d3e1398e2893c919128199336d8daa4edbbc7cfe5c1"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\v16_中文投稿稿\\evidence\\P0C\\逐种子指标.csv",
+      "relative_path": "v16_中文投稿稿/evidence/P0C/逐种子指标.csv",
+      "bytes": 16805,
+      "sha256": "0c6bb33e262c8997ad034e04bdfaa91c0ce4b15512b06af4bbf78926113aee7b"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\v16_中文投稿稿\\evidence\\P0C\\配对差.csv",
+      "relative_path": "v16_中文投稿稿/evidence/P0C/配对差.csv",
+      "bytes": 13860,
+      "sha256": "8deb47fde0ec08528d70c8c9ca5cf93bb54c9a70ebcddee3e613240fc923222a"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\v16_中文投稿稿\\figures\\fig01_geometry.pdf",
+      "relative_path": "v16_中文投稿稿/figures/fig01_geometry.pdf",
+      "bytes": 56479,
+      "sha256": "cb6288b89d2c3d42b7b988dce3da42ffc550746e8a1e9e98c70d2c82fa8314bc"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\v16_中文投稿稿\\figures\\fig01_geometry.png",
+      "relative_path": "v16_中文投稿稿/figures/fig01_geometry.png",
+      "bytes": 210651,
+      "sha256": "90a2409bba697550bab9525e21877bed7eca014e4585ef7c8437531de7055df6"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\v16_中文投稿稿\\figures\\fig01_geometry.svg",
+      "relative_path": "v16_中文投稿稿/figures/fig01_geometry.svg",
+      "bytes": 75187,
+      "sha256": "976e34ed88f18ff9e9a699e9b334e6f81bdd34d5ff7ca3f06f3e961a88da460c"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\v16_中文投稿稿\\figures\\fig02_framework.pdf",
+      "relative_path": "v16_中文投稿稿/figures/fig02_framework.pdf",
+      "bytes": 97143,
+      "sha256": "d421f67de1e23209f390db9fceda7fb1b3f2e876f208dd6af793d9cc954cea5f"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\v16_中文投稿稿\\figures\\fig02_framework.png",
+      "relative_path": "v16_中文投稿稿/figures/fig02_framework.png",
+      "bytes": 366637,
+      "sha256": "1500b7b7288a937320039538ef05f45caf19bddaadb58fe27f00db2d2320ada3"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\v16_中文投稿稿\\figures\\fig02_framework.svg",
+      "relative_path": "v16_中文投稿稿/figures/fig02_framework.svg",
+      "bytes": 160852,
+      "sha256": "2bbe2b86af833c280b04758e1fa572ee1c3fd4124f67228999717006110b3b57"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\v16_中文投稿稿\\figures\\fig03_training_objective.pdf",
+      "relative_path": "v16_中文投稿稿/figures/fig03_training_objective.pdf",
+      "bytes": 58814,
+      "sha256": "f8f4acbe34657385c2a2a9accc76dddbc5c659d6e18a045fc8dfb800e96e7917"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\v16_中文投稿稿\\figures\\fig03_training_objective.png",
+      "relative_path": "v16_中文投稿稿/figures/fig03_training_objective.png",
+      "bytes": 141555,
+      "sha256": "90765b59ca0e001ebb27f3fad96e0cca9b9a735cdd9ff597d187fa7243d8073a"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\v16_中文投稿稿\\figures\\fig03_training_objective.svg",
+      "relative_path": "v16_中文投稿稿/figures/fig03_training_objective.svg",
+      "bytes": 190778,
+      "sha256": "3bcb5d634569dc9d81639853c1b98f1c2595258c5f7926c36b3e30444beb8b6a"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\v16_中文投稿稿\\figures\\fig04_coverage_volume.pdf",
+      "relative_path": "v16_中文投稿稿/figures/fig04_coverage_volume.pdf",
+      "bytes": 62526,
+      "sha256": "98de2603bf7878cb427028b52b33462bda258ab6d613da5f5069d3d01fc37869"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\v16_中文投稿稿\\figures\\fig04_coverage_volume.png",
+      "relative_path": "v16_中文投稿稿/figures/fig04_coverage_volume.png",
+      "bytes": 117089,
+      "sha256": "bec4591d87e9f9d894ee34ce271c9b7941f491eea92741e37191d303f780beb8"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\v16_中文投稿稿\\figures\\fig04_coverage_volume.svg",
+      "relative_path": "v16_中文投稿稿/figures/fig04_coverage_volume.svg",
+      "bytes": 160422,
+      "sha256": "1055b7b6cd7ca06d5ec6a3afc9ff18b2ead0d03e0bc4c5ef66ea7d43729322d6"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\v16_中文投稿稿\\figures\\fig05_monitoring.pdf",
+      "relative_path": "v16_中文投稿稿/figures/fig05_monitoring.pdf",
+      "bytes": 61868,
+      "sha256": "6efb547d769872cde148f5048436c72afe9657594bf406359ac865301dd80c76"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\v16_中文投稿稿\\figures\\fig05_monitoring.png",
+      "relative_path": "v16_中文投稿稿/figures/fig05_monitoring.png",
+      "bytes": 88431,
+      "sha256": "5653a72f9063f784a3a008e1cf290c9474ae1b60442a9c2f581653aa0ae98c82"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\v16_中文投稿稿\\figures\\fig05_monitoring.svg",
+      "relative_path": "v16_中文投稿稿/figures/fig05_monitoring.svg",
+      "bytes": 42289,
+      "sha256": "e8b2f9a8f2ae9951781c3aeac848653c996a95e348c418f5bdd1cbf398d64418"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\v16_中文投稿稿\\figures\\fig06_p0c_coverage.pdf",
+      "relative_path": "v16_中文投稿稿/figures/fig06_p0c_coverage.pdf",
+      "bytes": 31881,
+      "sha256": "96e0cfa9df830d699bbb23a85f5a2e89ce7871704f568106d6b6207fae403d15"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\v16_中文投稿稿\\figures\\fig06_p0c_coverage.png",
+      "relative_path": "v16_中文投稿稿/figures/fig06_p0c_coverage.png",
+      "bytes": 66000,
+      "sha256": "719aa2a5a201c16010e8a88ccf7dba861f9a753d2ee6bdd643c21cbbed1b1bab"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\v16_中文投稿稿\\figures\\supp_S1_mc_precision.pdf",
+      "relative_path": "v16_中文投稿稿/figures/supp_S1_mc_precision.pdf",
+      "bytes": 62742,
+      "sha256": "6e4d23281ecc9ff7b00804ab3f34f1058ed31b862f711c2b2382c818506ea290"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\v16_中文投稿稿\\figures\\supp_S1_mc_precision.png",
+      "relative_path": "v16_中文投稿稿/figures/supp_S1_mc_precision.png",
+      "bytes": 309161,
+      "sha256": "764d301c44aea2a9d74bb7b6bb407e5080ed6f2d88dd9d638b61e30006a237b5"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\v16_中文投稿稿\\figures\\supp_S1_mc_precision.svg",
+      "relative_path": "v16_中文投稿稿/figures/supp_S1_mc_precision.svg",
+      "bytes": 130769,
+      "sha256": "f45661382849046bd3ed7df9b5e68701e7705e3e95e4bc63a34f00e7ca929f0a"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\v16_中文投稿稿\\figures\\supp_S3_early_c1.pdf",
+      "relative_path": "v16_中文投稿稿/figures/supp_S3_early_c1.pdf",
+      "bytes": 54172,
+      "sha256": "8451eb8a39642724cbccf3df6aa934dd9067a2087a66e9959e7377805c8d1428"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\v16_中文投稿稿\\figures\\supp_S3_early_c1.png",
+      "relative_path": "v16_中文投稿稿/figures/supp_S3_early_c1.png",
+      "bytes": 329276,
+      "sha256": "16d15fc4530d8edf016469855f9344d069aa97a37209b34a228e24a9f4443e73"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\v16_中文投稿稿\\figures\\supp_S3_early_c1.svg",
+      "relative_path": "v16_中文投稿稿/figures/supp_S3_early_c1.svg",
+      "bytes": 139000,
+      "sha256": "83b6134753c28898620f309c65cb1e36bc1b8c8b305e1fc7ed8ec0d534de5a39"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\v16_中文投稿稿\\figures\\supp_S4_exploratory_time.pdf",
+      "relative_path": "v16_中文投稿稿/figures/supp_S4_exploratory_time.pdf",
+      "bytes": 63093,
+      "sha256": "67ce509e83a350ebc847c19e9aeaaa9cca5a09f84fd8313af1e1b8939855e6d8"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\v16_中文投稿稿\\figures\\supp_S4_exploratory_time.png",
+      "relative_path": "v16_中文投稿稿/figures/supp_S4_exploratory_time.png",
+      "bytes": 332532,
+      "sha256": "440eb68790fccfd1edcd91462b507fb2b26d9b4ee923d6975b828e9cd8308d58"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\v16_中文投稿稿\\figures\\supp_S4_exploratory_time.svg",
+      "relative_path": "v16_中文投稿稿/figures/supp_S4_exploratory_time.svg",
+      "bytes": 184921,
+      "sha256": "1930417e0d48e2803f5c5d7fc15c1d3e7347562ce67eb4f2a134b08786611aa4"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\v16_中文投稿稿\\figures\\supp_S5_nll.pdf",
+      "relative_path": "v16_中文投稿稿/figures/supp_S5_nll.pdf",
+      "bytes": 36301,
+      "sha256": "38a49474e79abf5724668a088f6738471baac6796304238631647fef24aa3d00"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\v16_中文投稿稿\\figures\\supp_S5_nll.png",
+      "relative_path": "v16_中文投稿稿/figures/supp_S5_nll.png",
+      "bytes": 127034,
+      "sha256": "7c01b872b5b419cb815284eef8fbe387d2f9dc824e7ce3ab8074ea4962d8a127"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\v16_中文投稿稿\\figures\\supp_S5_nll.svg",
+      "relative_path": "v16_中文投稿稿/figures/supp_S5_nll.svg",
+      "bytes": 49573,
+      "sha256": "4e79a2bc46100746403c347d9317c005076c98b8d8f35de48e018d8cac75e9db"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\v16_中文投稿稿\\figures\\supp_S6_geometry_strata.pdf",
+      "relative_path": "v16_中文投稿稿/figures/supp_S6_geometry_strata.pdf",
+      "bytes": 61020,
+      "sha256": "8a3f82637fb6c5beb046267fd7c6792c1da823d365bbff916ebe4c31fd83591a"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\v16_中文投稿稿\\figures\\supp_S6_geometry_strata.png",
+      "relative_path": "v16_中文投稿稿/figures/supp_S6_geometry_strata.png",
+      "bytes": 72214,
+      "sha256": "dc28a5b57241fed1d79d45e1e65ad72030a2abc391fa9645bb0cb2886f9bc9f3"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\v16_中文投稿稿\\figures\\supp_S7_js_divergence.pdf",
+      "relative_path": "v16_中文投稿稿/figures/supp_S7_js_divergence.pdf",
+      "bytes": 64441,
+      "sha256": "babb8d92dac910345cdfe450354c10617ffcae1a85fe8b341857645551c615fa"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\v16_中文投稿稿\\figures\\supp_S7_js_divergence.png",
+      "relative_path": "v16_中文投稿稿/figures/supp_S7_js_divergence.png",
+      "bytes": 78990,
+      "sha256": "27a68289db0f35ddf0eea319977b570114c11b54c2922cbbccc1363c4db04dfe"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\v16_中文投稿稿\\figures\\supp_S8_s2_calibration.png",
+      "relative_path": "v16_中文投稿稿/figures/supp_S8_s2_calibration.png",
+      "bytes": 853338,
+      "sha256": "6091842d50027811bd6dd20b18ee3aea2efd5e992c6bdfa1539ad55dd5b320ad"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\v16_中文投稿稿\\main_zh.pdf",
+      "relative_path": "v16_中文投稿稿/main_zh.pdf",
+      "bytes": 1532216,
+      "sha256": "c8772bd21467fdaa4c40afabc015918e458b5886220a2c9b878faa075436a9d2"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\v16_中文投稿稿\\main_zh.tex",
+      "relative_path": "v16_中文投稿稿/main_zh.tex",
+      "bytes": 104908,
+      "sha256": "1ca13d68003620bb580f52c94ba2230371807e69f52e96227d12927ddb950c03"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\v16_中文投稿稿\\README.md",
+      "relative_path": "v16_中文投稿稿/README.md",
+      "bytes": 1886,
+      "sha256": "9426c5efb9c4f1e9227ccb5ccd03668dba8f29126f94a7a5267848de21a20e92"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\v16_中文投稿稿\\supp_zh.pdf",
+      "relative_path": "v16_中文投稿稿/supp_zh.pdf",
+      "bytes": 2428939,
+      "sha256": "0193f604a9225992ed20004355920b872d53f3dac6bc5a76a2ddbce8e32fabbe"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\v16_中文投稿稿\\supp_zh.tex",
+      "relative_path": "v16_中文投稿稿/supp_zh.tex",
+      "bytes": 108052,
+      "sha256": "10f01d4e670b462ee91199527e23567a8f0ab7a03315368f01167aa0e603db22"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\05_复现说明与投稿前问题.md",
+      "relative_path": null,
+      "bytes": 2947,
+      "sha256": "0abb302b022c5ec6e23ccfcba3dd8e80b355039f63b9fc5faed915b0e3e0b410"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\15_P0A正式概率评价结果报告.md",
+      "relative_path": null,
+      "bytes": 6820,
+      "sha256": "a0b85bdb1d1c92b6fe39e5dfa20fab45a13753cd9675321c2647554e72df5d9f"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\16_P0A完成与后续实验缺口预算.md",
+      "relative_path": null,
+      "bytes": 1390,
+      "sha256": "91679c37a609597dc6eabbf59a564743fcecb28d0a2ba2d3497dd1a388a483d3"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\18_v15到v16关键段落改稿包.md",
+      "relative_path": null,
+      "bytes": 19863,
+      "sha256": "a9599eecb522ddeeb133322f58aa56f189de47e88a8d0fea51cd5cecc2c50d65"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\19_P0BC既有实验资产核验.md",
+      "relative_path": null,
+      "bytes": 10031,
+      "sha256": "6a1c7131297c8f65c47e27a9fb5950e5f5de1eeae79b163c7f1bdafc41340fb4"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\20_S2独立校准95水平补充冻结方案.md",
+      "relative_path": null,
+      "bytes": 2737,
+      "sha256": "94bc507f5f640c6a583ba7cad4009c30c4caa5fa6c8a23a11d124015ac0fa6c5"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\21_S2四档覆盖率补充结果.json",
+      "relative_path": null,
+      "bytes": 74245,
+      "sha256": "d64f47dccf733a9bcd20edc850f5fb5176156a7e4c6716772c260aeae146874e"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\22_S2逐种子覆盖率补充结果.csv",
+      "relative_path": null,
+      "bytes": 15103,
+      "sha256": "1178f31723002cb7be39b9f68f0ddc53304217d42135484e3a2446e9851e2599"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\23_S2独立校准图8.png",
+      "relative_path": null,
+      "bytes": 853338,
+      "sha256": "6091842d50027811bd6dd20b18ee3aea2efd5e992c6bdfa1539ad55dd5b320ad"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\25_v16更新记录与投稿前清单.md",
+      "relative_path": null,
+      "bytes": 4433,
+      "sha256": "0d6b00de8b21de003673ada00cb01cccef0f3a5a42b7d3ad1bfd856734986c7f"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\29_P0C数据对齐纠正与重算说明.md",
+      "relative_path": null,
+      "bytes": 3723,
+      "sha256": "0e618a94f5f3eb8f9c45dcfb72240ddca010ef08f6226e0d1a9646c86dc5381d"
+    },
+    {
+      "path": "C:\\Users\\86166\\Documents\\Codex\\2026-10-28\\pi-mdfml-v15-a-b-3\\outputs\\30_实验结果与投稿缺口.md",
+      "relative_path": null,
+      "bytes": 5636,
+      "sha256": "f8358d09d7f883731dc4ea95de591d0ef7e4a7bf3956fa943ef85ee86fc1a3c3"
+    },
+    {
+      "path": "F:\\PI-MDFML_research_workstream_B\\P0A物理概率评价_20261028_重试01\\summary.json",
+      "relative_path": null,
+      "bytes": 657347,
+      "sha256": "e5d6d22265341b30ae0d32272740f7f75134dcf1f022202990609f05a9d311f4"
+    },
+    {
+      "path": "F:\\PI-MDFML_research_workstream_B\\P0A物理概率评价_20261028_重试01\\scenario_summary.csv",
+      "relative_path": null,
+      "bytes": 6653,
+      "sha256": "4c652816d682970b806dd2eae1df48a61fee4f9ec7315d51e94f124d4b9fd390"
+    }
+  ]
+}

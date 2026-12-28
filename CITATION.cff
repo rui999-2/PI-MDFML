@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software, configuration, or benchmark archive, please cite the accompanying manuscript and release."
+title: "PI-MDFML Dual-Source Probabilistic Inversion: Companion Scripts, Configurations, and Benchmark Summaries (CONHYD-D-26-01604 R1)"
+type: software
+authors:
+  - family-names: "Dai"
+    given-names: "Rui"
+    email: "3381941695@qq.com"
+    affiliation: "School of Mathematics and Information Science, North Minzu University, Yinchuan 750021, China"
+  - family-names: "Ding"
+    given-names: "Weifu"
+    email: "124549408@qq.com"
+    affiliation: "School of Mathematics and Information Science, North Minzu University, Yinchuan 750021, China"
+repository-code: "https://github.com/rui999-2/PI-MDFML"
+license: "MIT"
+version: "1.0.0-conhyd-r1"
+date-released: "2026-12-28"
+keywords:
+  - groundwater contaminant-source inversion
+  - dual sources
+  - joint probabilistic prediction
+  - permutation invariance
+  - uncertainty calibration
+  - mixture density network

@@ -1,0 +1,29 @@
+{
+  "experiment_id": "P0-3N-v1.2-split-conformal-followup",
+  "status": "completed_and_audited",
+  "created_utc": "2026-11-08T13:15:23.022162+00:00",
+  "followup_freeze_sha256": "fae52b5a53f1bdfbc626311c7f741cee6c03db0671021b3c59aef873a5a183cf",
+  "calibration_freeze_sha256": "53128afdcdbc3174c50a8eeeb9bd649619d9aefdb860bd2c2011ee89e1e8bc7e",
+  "case_count": 1006,
+  "calibration_cases": 200,
+  "new_test_cases": 800,
+  "all_qc_passed": true,
+  "report_sha256": "c69bf79cdeabe1970e30c59ae2e573a30a1c3675f545c1d2e226a8fd4d183acd",
+  "independence_audit_sha256": "484b524506f4cc45cf4c5f119a24813479c4aee03574b4093c7c32c4bbbc7bc8",
+  "case_traceability_sha256": "1c893ea197feb5c676226d08386429354ad12050a91ffe87a5c9257170a13425",
+  "evaluation_manifest_sha256": "c3eeea29e41aea8740527cadfa714b94f7a777620be4310173dec8d8de759a65",
+  "evaluation_integrity_addendum_sha256": "7dd2cd30610468972473c75d8bcfd6ba876b729f2498123be6db53ae745b8322",
+  "evaluation_csv_hashes": {
+    "p0_3n_followup_case_results_v1_2.csv": "2e248070218e44585e4969a900feaf258065d958eaef3d3c7b3f6df1ce9f5ff5",
+    "p0_3n_followup_coverage_volume_v1_2.csv": "27208701b7cc8edf194612bef4692b47bdb98f13f902a82fb3b677938af1c224",
+    "p0_3n_followup_seed_summary_v1_2.csv": "d0cdfc5e31be60718a9338d5efa7755cd2d6f96c03d7f8d2782d2a4e0425512a"
+  },
+  "independent_case_groups": {
+    "pilot": 6,
+    "calibration": 200,
+    "test": 800
+  },
+  "exact_input_overlap_count": 0,
+  "paper_modified": false,
+  "raw_case_outputs_location": "D:\\文档\\PI-MDFML_v19_本机修订_20261103\\P0-3N_Calibration_Followup_v1_2"
+}

@@ -1,0 +1,11 @@
+{
+  "status": "completed_6_pass",
+  "cases": 6,
+  "max_flow_budget_percent": 3.875301518801182e-08,
+  "max_transport_budget_percent": 3.526422987934242e-11,
+  "max_mass_rate_relative_error": 2.1188410230574553e-13,
+  "mean_solver_runtime_seconds": 0.2631666666675301,
+  "model_predictions_used": false,
+  "calibration_or_test_labels_used": false,
+  "proceed_gate": "all six pass finite-value, time-output, source-rate, and <0.1% budget gates"
+}

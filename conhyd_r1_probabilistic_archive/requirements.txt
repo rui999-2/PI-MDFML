@@ -1,0 +1,6 @@
+# Core benchmark environment recorded in manuscript Section 3.2
+torch==2.4.1
+numpy==1.24.4
+scipy>=1.10
+matplotlib>=3.7
+tqdm>=4.65

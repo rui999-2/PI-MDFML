@@ -1,0 +1,154 @@
+{
+  "manuscript": {
+    "id": "CONHYD-D-26-01604",
+    "revision": "R1",
+    "title": "Assessing uncertainty in locating two groundwater contaminant sources under sparse monitoring",
+    "journal": "Journal of Contaminant Hydrology"
+  },
+  "environment": {
+    "python": "3.x",
+    "pytorch": "2.4.1",
+    "numpy": "1.24.4",
+    "hardware": "CPU"
+  },
+  "domain_and_network": {
+    "computational_domain_m": {
+      "x": [0.0, 200.0],
+      "y": [0.0, 150.0]
+    },
+    "feasible_source_support_m": {
+      "x": [20.0, 180.0],
+      "y": [20.0, 130.0]
+    },
+    "sampling_clusters_m": {
+      "radius": 20.0,
+      "centers": [
+        [60.0, 50.0],
+        [140.0, 50.0],
+        [60.0, 100.0],
+        [140.0, 100.0]
+      ]
+    },
+    "fixed_monitoring_wells_m": {
+      "W1": [40.0, 40.0],
+      "W2": [80.0, 70.0],
+      "W3": [120.0, 40.0],
+      "W4": [160.0, 70.0],
+      "W5": [60.0, 110.0],
+      "W6": [100.0, 60.0],
+      "W7": [140.0, 110.0],
+      "W8": [50.0, 90.0],
+      "W9": [90.0, 30.0],
+      "W10": [130.0, 130.0]
+    },
+    "head_grid_shape": [15, 20],
+    "observation_schedules_days": {
+      "B8": [30, 60, 90, 120, 150, 180, 210, 240],
+      "B12": [30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330, 360]
+    }
+  },
+  "coordinate_transform": {
+    "scale_diag_m": [200.0, 150.0, 200.0, 150.0],
+    "jacobian_m4": 900000000.0,
+    "log_jacobian_nat": 20.61790548292761
+  },
+  "training": {
+    "random_seeds": [42, 123, 2024, 2025, 3407],
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 256,
+    "epochs": 200,
+    "gradient_updates": 1600,
+    "gradient_norm_clip": 1.0,
+    "evaluation_weights": "final_update",
+    "splits": {
+      "primary_radial": {
+        "train": 2000,
+        "validation": 400,
+        "test_inside_clusters": 400,
+        "test_outside_clusters": 400
+      },
+      "probabilistic_baselines": {
+        "test_outside_clusters": 800,
+        "test_seed_offset": 910000,
+        "source_seed_offset": 100003
+      },
+      "density_temperature_scaling": {
+        "calibration_outside_clusters": 800,
+        "test_outside_clusters": 800,
+        "cal_seed_offset": 920000,
+        "test_seed_offset": 930000,
+        "source_seed_offset": 100003
+      },
+      "split_conformal_reconstructed_PI_MDFML_R_C1": {
+        "reconstructed_seeds": [930001, 930002, 930003, 930004, 930005],
+        "pilot": 6,
+        "calibration": 200,
+        "blind_test": 800
+      }
+    }
+  },
+  "models": {
+    "PI-MDFML": {
+      "trainable_parameters_probabilistic": 876257,
+      "trainable_parameters_deterministic": 865110,
+      "concentration_encoder": "3-layer LSTM (width 128) + 4-head self-attention",
+      "head_encoder": "2D CNN blocks (32, 64 channels, 3x3 kernels, 2x2 max pool -> 3x5 tokens projected to 128)",
+      "fusion": "8-head bidirectional cross-attention + concentration-branch fallback pathway",
+      "mdn_head": {
+        "mixture_components_K": 5,
+        "covariance": "full_4x4_cholesky",
+        "diagonal_floor_epsilon_L": 0.0001,
+        "hidden_layers": [64, 64]
+      },
+      "loss_weights": {
+        "L_prob": 1.0,
+        "L_med_code_L_kl": 1.0,
+        "L_b": 1.0,
+        "L_rec": 0.3,
+        "L_a": 0.3,
+        "heuristic_reg_outer": 0.05,
+        "w_m_schedule": "0.3 * e / 199 for e in 0..199",
+        "w_d_schedule": "0 for e < 50; 0.1 * (e - 50) / 149 for e >= 50"
+      },
+      "physical_scope": "heuristic transport-inspired regularisation; no PDE residual or mass-balance constraint"
+    },
+    "MLP-GMM": {
+      "trainable_parameters": 376587,
+      "hidden_widths": [512, 256, 128, 64, 64],
+      "mixture_components_K": 5,
+      "covariance": "full_4x4_cholesky",
+      "diagonal_floor_epsilon_L": 0.0001,
+      "concentration_dropout": 0.3,
+      "head_dropout": 0.3,
+      "objective": "symmetric_joint_NLL_only"
+    },
+    "MLP-Student-t": {
+      "trainable_parameters": 376587,
+      "hidden_widths": [512, 256, 128, 64, 64],
+      "mixture_components_K": 5,
+      "scale_matrix": "full_4x4_cholesky",
+      "degrees_of_freedom_nu": 5.0,
+      "diagonal_floor_epsilon_L": 0.0001,
+      "concentration_dropout": 0.3,
+      "head_dropout": 0.3,
+      "objective": "symmetric_joint_NLL_only"
+    }
+  },
+  "monte_carlo_evaluation": {
+    "primary_finite_box_suite": {
+      "frechet_samples": 256,
+      "threshold_samples": 1024,
+      "box_uniform_samples": 4096,
+      "truncation_check_samples": 1024,
+      "box_tail_budget_epsilon": 0.001,
+      "nominal_levels": [0.5, 0.8, 0.9]
+    },
+    "full_space_importance_suites": {
+      "threshold_samples": 65536,
+      "importance_samples": 4096,
+      "nominal_levels": [0.5, 0.8, 0.9, 0.95]
+    }
+  }
+}

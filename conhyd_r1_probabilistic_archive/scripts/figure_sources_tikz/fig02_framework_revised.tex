@@ -1,0 +1,106 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{fontspec}
+\setmainfont{Arial}
+\usetikzlibrary{arrows.meta,positioning}
+
+\definecolor{navy}{HTML}{1B435D}
+\definecolor{teal}{HTML}{127E7E}
+\definecolor{bluefill}{HTML}{EAF3F8}
+\definecolor{tealfill}{HTML}{E6F4F3}
+\definecolor{amber}{HTML}{B36A1E}
+\definecolor{amberfill}{HTML}{FDF4E7}
+\definecolor{ink}{HTML}{1E2D3B}
+\definecolor{muted}{HTML}{4A5E6C}
+\definecolor{panel}{HTML}{F7F9FB}
+
+\begin{document}
+\begin{tikzpicture}[
+  x=1cm,y=1cm,
+  font=\sffamily\fontsize{9.2}{11.2}\selectfont,
+  flow/.style={-{Stealth[length=2.4mm,width=1.8mm]}, line width=1.05pt, draw=navy},
+  dataflow/.style={-{Stealth[length=2.4mm,width=1.8mm]}, line width=1.05pt, draw=teal},
+  panelbox/.style={rounded corners=2.2mm, draw=navy!30, fill=panel, line width=0.7pt},
+  card/.style={rounded corners=1.8mm, draw=navy, fill=bluefill, line width=0.9pt,
+    align=center, text=ink, inner sep=4pt},
+  headcard/.style={rounded corners=1.8mm, draw=teal, fill=tealfill, line width=0.9pt,
+    align=center, text=ink, inner sep=4pt},
+  outcard/.style={rounded corners=1.8mm, draw=navy, fill=white, line width=1.1pt,
+    align=center, text=ink, inner sep=5pt},
+  losscard/.style={rounded corners=1.6mm, draw=muted!85, fill=white, line width=0.8pt,
+    dashed, align=center, text=ink, inner sep=4pt},
+  warncard/.style={rounded corners=1.6mm, draw=amber, fill=amberfill, line width=0.85pt,
+    dashed, align=center, text=ink, inner sep=4pt}
+]
+\path[use as bounding box] (0,0) rectangle (18.4,12.55);
+
+% Overall heading
+\node[anchor=west, text=navy, font=\bfseries\fontsize{13.5}{16}\selectfont]
+  at (0.3,12.02) {PI-MDFML architecture for dual-source probabilistic inversion};
+
+% Panel (a): Inference pathways
+\draw[panelbox] (0.25,5.35) rectangle (18.15,11.30);
+\node[anchor=west, text=navy, font=\bfseries\fontsize{10.2}{12}\selectfont]
+  at (0.55,10.92) {(a)\quad Inference pathways};
+\node[anchor=east, text=muted, font=\fontsize{8.2}{10}\selectfont]
+  at (17.85,10.92) {Solid arrows denote forward inference; outputs parameterise an $\mathbb{R}^4$ joint density};
+
+\node[card, minimum width=3.20cm, minimum height=2.05cm] (conc)
+  at (2.20,9.20) {\parbox{2.95cm}{\centering \bfseries Concentration sequence\par
+    \vspace{2pt}{\normalfont\fontsize{8.1}{9.8}\selectfont 10 fixed wells; $T\in\{8,12\}$\\standardised time series}}};
+
+\node[headcard, minimum width=3.20cm, minimum height=2.05cm] (heads)
+  at (2.20,6.65) {\parbox{2.95cm}{\centering \bfseries Hydraulic heads + mask\par
+    \vspace{2pt}{\normalfont\fontsize{8.1}{9.8}\selectfont $15\times 20$ static grid;\\explicit missingness indicator}}};
+
+\node[card, minimum width=3.25cm, minimum height=2.05cm] (concenc)
+  at (6.15,9.20) {\parbox{3.00cm}{\centering \bfseries Concentration encoder\par
+    \vspace{2pt}{\normalfont\fontsize{8.1}{9.8}\selectfont 3-layer LSTM (width 128)\\+ 4-head self-attention}}};
+
+\node[headcard, minimum width=3.25cm, minimum height=2.05cm] (headenc)
+  at (6.15,6.65) {\parbox{3.00cm}{\centering \bfseries Head encoder\par
+    \vspace{2pt}{\normalfont\fontsize{8.1}{9.8}\selectfont 2D convolutional blocks\\($3\times 5$ pooled spatial tokens)}}};
+
+\node[card, minimum width=3.15cm, minimum height=2.60cm] (fusion)
+  at (10.15,7.92) {\parbox{2.95cm}{\centering \bfseries Bidirectional\\cross-attention\par
+    \vspace{3pt}{\normalfont\fontsize{8.1}{9.8}\selectfont 8-head cross-modal fusion\\\& concentration-branch\\fallback pathway}}};
+
+\node[outcard, minimum width=5.20cm, minimum height=2.60cm] (prob)
+  at (15.15,7.92) {\parbox{4.90cm}{\centering \bfseries Joint probability output (MDN head)\par
+    \vspace{3pt}{\normalfont\fontsize{8.1}{9.8}\selectfont $K=5$ Gaussian mixture components\\Full $4\times 4$ Cholesky covariance on $\mathbb{R}^4$}\par
+    \vspace{3pt}{\normalfont\fontsize{8.1}{9.8}\selectfont \textbf{Exchange-symmetric density} $p_{\mathrm{sym},\theta}$\\Locations, joint regions \& log scores}}};
+
+\draw[flow] (conc.east) -- (concenc.west);
+\draw[dataflow] (heads.east) -- (headenc.west);
+\draw[flow] (concenc.east) -- ([yshift=6mm]fusion.west);
+\draw[dataflow] (headenc.east) -- ([yshift=-6mm]fusion.west);
+\draw[flow] (fusion.east) -- (prob.west);
+
+% Panel (b): Training pathways
+\draw[panelbox] (0.25,0.35) rectangle (18.15,5.02);
+\node[anchor=west, text=navy, font=\bfseries\fontsize{10.2}{12}\selectfont]
+  at (0.55,4.65) {(b)\quad Training pathways};
+\node[anchor=east, text=muted, font=\fontsize{8.2}{10}\selectfont]
+  at (17.85,4.65) {Dashed outlines denote training-only supervision and regularisation (withheld at inference)};
+
+\node[losscard, minimum width=4.00cm, minimum height=2.25cm] (rec)
+  at (2.60,2.85) {\parbox{3.75cm}{\centering \bfseries Concentration reconstruction\par
+    \vspace{2pt}{\normalfont\fontsize{8.0}{9.6}\selectfont Time-conditioned decoder ($\mathcal{L}_{\mathrm{rec}}$);\\explicit physical time $t$ enters\\this head only}}};
+
+\node[losscard, minimum width=4.00cm, minimum height=2.25cm] (aux)
+  at (6.98,2.85) {\parbox{3.75cm}{\centering \bfseries Auxiliary supervision\par
+    \vspace{2pt}{\normalfont\fontsize{8.0}{9.6}\selectfont Medium-expansion coefficients ($\mathcal{L}_{\mathrm{med}}$);\\fused \& concentration-branch\\boundary heads ($\mathcal{L}_b, \mathcal{L}_a$)}}};
+
+\node[warncard, minimum width=4.00cm, minimum height=2.25cm] (reg)
+  at (11.38,2.85) {\parbox{3.75cm}{\centering \bfseries Heuristic regularisation\par
+    \vspace{2pt}{\normalfont\fontsize{8.0}{9.6}\selectfont Transport-inspired statistics\\($\mathcal{L}_{\mathrm{sm}}, \mathcal{L}_{\mathrm{var}}, \mathcal{L}_{\mathrm{corr}}$) on index differences;\\\textbf{no PDE residual or mass balance}}}};
+
+\node[losscard, minimum width=4.00cm, minimum height=2.25cm] (obj)
+  at (15.78,2.85) {\parbox{3.75cm}{\centering \bfseries Probability objective\par
+    \vspace{2pt}{\normalfont\fontsize{8.0}{9.6}\selectfont Ordered NLL ($\mathcal{L}_{\mathrm{ord}}$) or\\source-exchange-symmetric\\NLL ($\mathcal{L}_{\mathrm{sym}}$) on $\mathbb{R}^4$}}};
+
+\node[anchor=west, text=muted, font=\fontsize{8.0}{9.6}\selectfont, text width=17.2cm, align=left]
+  at (0.55,1.02) {\textbf{Scope note:} ``PI'' in PI-MDFML denotes transport-inspired heuristic regularisation and auxiliary supervision; no groundwater-flow or solute-transport PDE residual or mass-balance constraint is enforced.};
+\end{tikzpicture}
+\end{document}
