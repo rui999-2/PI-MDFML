@@ -1,0 +1,15 @@
+{
+  "timestamp_local": "2026-12-28 15:45:32",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "python": "3.8.10 (default, May 19 2021, 13:12:57) [MSC v.1916 64 bit (AMD64)]",
+  "numpy": "1.24.4",
+  "torch": "2.4.1+cpu",
+  "cuda_available": false,
+  "device": "cpu",
+  "cpu_logical_cores": 8,
+  "torch_default_num_threads": 4,
+  "torch_configured_num_threads_per_worker": 1,
+  "scipy": "1.10.1",
+  "matplotlib": "3.7.5",
+  "pandas": "2.0.0"
+}

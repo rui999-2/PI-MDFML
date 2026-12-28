@@ -1,0 +1,272 @@
+{
+  "experiment_id": "CONHYD-D-26-01604_R2_3_2x2_Reconstructed",
+  "frozen_local_time": "2026-12-28 15:45:34",
+  "scope": "Reviewer 2 #3 ONLY: 2x2 observation-count x monitoring-horizon factorial in an independent reconstructed radial benchmark. No network sensitivity, no 10-seed expansion, no edits to manuscript/supplement/original source.",
+  "provenance_boundary": {
+    "mlp_gmm": "FlatMixtureNet verbatim from run_p0c_fair_probabilistic_baselines.py (376,587 params at T=8; 397,067 at T=12 from 40 extra flattened concentration inputs x 512).",
+    "pi_mdfml_r": "Reconstructed from Supplement Method S30, models/pi_mdfml.py, and P0-1_独立复核结果.json (exact 876,257 trainable params across all 20 submodules and exact 696,303 NLL-connected params, invariant to T). Distinct from original inaccessible F:-drive checkpoints; must NEVER be merged into original paper main tables.",
+    "dropout_disclosure": "Both MLP-GMM and PI-MDFML-R apply matched 0.30 concentration-well masking (keeping >=1 well) and 0.30 whole-head masking during training; PI-MDFML-R fusion dropout is 0.30 (matching P0-1_独立复核记录.md; note historical F:-drive d4c1_training.py inherited 0.00 well-dropout default)."
+  },
+  "arms": {
+    "T8_D240": {
+      "n_obs": 8,
+      "horizon_days": 240,
+      "dates_days": [
+        30,
+        60,
+        90,
+        120,
+        150,
+        180,
+        210,
+        240
+      ],
+      "label": "8 obs / 240 d (orig. B8 dates)"
+    },
+    "T8_D360": {
+      "n_obs": 8,
+      "horizon_days": 360,
+      "dates_days": [
+        45,
+        90,
+        135,
+        180,
+        225,
+        270,
+        315,
+        360
+      ],
+      "label": "8 obs / 360 d (sparse-360)"
+    },
+    "T12_D240": {
+      "n_obs": 12,
+      "horizon_days": 240,
+      "dates_days": [
+        20,
+        40,
+        60,
+        80,
+        100,
+        120,
+        140,
+        160,
+        180,
+        200,
+        220,
+        240
+      ],
+      "label": "12 obs / 240 d (dense-240)"
+    },
+    "T12_D360": {
+      "n_obs": 12,
+      "horizon_days": 360,
+      "dates_days": [
+        30,
+        60,
+        90,
+        120,
+        150,
+        180,
+        210,
+        240,
+        270,
+        300,
+        330,
+        360
+      ],
+      "label": "12 obs / 360 d (orig. B12 dates)"
+    }
+  },
+  "seeds": [
+    42,
+    123,
+    2024,
+    2025,
+    3407
+  ],
+  "splits_per_seed": {
+    "train": {
+      "n": 2000,
+      "distribution": "mixed_balanced"
+    },
+    "val": {
+      "n": 400,
+      "distribution": "mixed_balanced",
+      "usage": "held out, never used for early stopping or tuning"
+    },
+    "test_outside": {
+      "n": 400,
+      "distribution": "outside_hotspots",
+      "role": "PRIMARY ENDPOINT"
+    },
+    "test_inside": {
+      "n": 400,
+      "distribution": "hotspot_radius_uniform",
+      "role": "SECONDARY STRATUM"
+    }
+  },
+  "pairing_and_noise": {
+    "generator_equations": "Supplement Eqs. G2-G4 + continuous-time extension p_eff(t) = t/30 - 1 (Table S7 p. 11)",
+    "conc_noise": "Independent Gaussian SD = 0.002 * (max_w C_t(w) + 1e-6)",
+    "head_noise": "Independent Gaussian SD = 0.005 m per grid cell",
+    "paired_key": "SHA-256('R2_3_NOISE_V1', seed, split, case_id, var_name, sensor_id, day_int) -> PCG64 standard normal",
+    "standardization": "Train-split-only per (seed, arm): signed log1p z-score for concentration (ddof=0, +1e-6), z-score for head (ddof=0, +1e-6). Zero validation/test leakage."
+  },
+  "training": {
+    "optimizer": "AdamW",
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 256,
+    "epochs": 200,
+    "expected_updates": 1600,
+    "grad_clip_norm": 1.0,
+    "checkpoint_selection": "final update (epoch 200)",
+    "mlp_gmm_objective": "symmetric joint NLL only",
+    "pi_mdfml_r_objective": "full Eq. (13) symmetric joint NLL + auxiliary supervision (med, b, 0.3*rec, 0.3*a) + 0.05 scheduled heuristic regularizers (Eqs. S30.6-S30.9)"
+  },
+  "evaluation": {
+    "primary_endpoint": "Outside clusters / Complete heads permutation-invariant 2D per-source RMSE (m), highest-weight component mean",
+    "secondary_metrics": [
+      "metric symmetric NLL (nat)",
+      "50%/80%/90%/95% joint HPD coverage (%)",
+      "full-space 4D region volume V_{alpha, R^4} (m^4)",
+      "ESS, MC SE, zero-hit count"
+    ],
+    "secondary_regimes": [
+      "Outside/Missing",
+      "Inside/Complete",
+      "Inside/Missing"
+    ],
+    "threshold_samples": 65536,
+    "importance_samples": 4096,
+    "factorial_contrasts": {
+      "count_main_12_minus_8": "0.5 * ((T12_D240 - T8_D240) + (T12_D360 - T8_D360))",
+      "horizon_main_360_minus_240": "0.5 * ((T8_D360 - T8_D240) + (T12_D360 - T12_D240))",
+      "interaction": "(T12_D360 - T8_D360) - (T12_D240 - T8_D240)",
+      "b12_minus_b8_diagonal": "T12_D360 - T8_D240"
+    },
+    "statistical_unit": "5 paired seeds; report seed-wise values, mean +/- SD (ddof=1), paired Cohen's d_z, descriptive 95% paired t-interval, exact two-sided sign-flip p (min p = 0.0625; NEVER claim two-sided p < 0.05)."
+  },
+  "architecture_audit_summary": {
+    "mlp_gmm": {
+      "T8_D240": {
+        "n_obs": 8,
+        "input_dim": 380,
+        "trainable_params": 376587,
+        "matches_supplement_376587_at_T8": true,
+        "delta_from_T8_due_to_flattened_inputs": 0,
+        "output_shapes_ok": true
+      },
+      "T8_D360": {
+        "n_obs": 8,
+        "input_dim": 380,
+        "trainable_params": 376587,
+        "matches_supplement_376587_at_T8": true,
+        "delta_from_T8_due_to_flattened_inputs": 0,
+        "output_shapes_ok": true
+      },
+      "T12_D240": {
+        "n_obs": 12,
+        "input_dim": 420,
+        "trainable_params": 397067,
+        "matches_supplement_376587_at_T8": null,
+        "delta_from_T8_due_to_flattened_inputs": 20480,
+        "output_shapes_ok": true
+      },
+      "T12_D360": {
+        "n_obs": 12,
+        "input_dim": 420,
+        "trainable_params": 397067,
+        "matches_supplement_376587_at_T8": null,
+        "delta_from_T8_due_to_flattened_inputs": 20480,
+        "output_shapes_ok": true
+      }
+    },
+    "pi_mdfml_r": {
+      "T8_D240": {
+        "n_obs": 8,
+        "dates_days": [
+          30,
+          60,
+          90,
+          120,
+          150,
+          180,
+          210,
+          240
+        ],
+        "trainable_params": 876257,
+        "matches_supplement_876257": true,
+        "nll_connected_params": 696303,
+        "non_nll_params": 179954,
+        "all_20_submodules_exact_match": true,
+        "output_shapes_ok": true
+      },
+      "T8_D360": {
+        "n_obs": 8,
+        "dates_days": [
+          45,
+          90,
+          135,
+          180,
+          225,
+          270,
+          315,
+          360
+        ],
+        "trainable_params": 876257,
+        "matches_supplement_876257": true,
+        "nll_connected_params": 696303,
+        "non_nll_params": 179954,
+        "all_20_submodules_exact_match": true,
+        "output_shapes_ok": true
+      },
+      "T12_D240": {
+        "n_obs": 12,
+        "dates_days": [
+          20,
+          40,
+          60,
+          80,
+          100,
+          120,
+          140,
+          160,
+          180,
+          200,
+          220,
+          240
+        ],
+        "trainable_params": 876257,
+        "matches_supplement_876257": true,
+        "nll_connected_params": 696303,
+        "non_nll_params": 179954,
+        "all_20_submodules_exact_match": true,
+        "output_shapes_ok": true
+      },
+      "T12_D360": {
+        "n_obs": 12,
+        "dates_days": [
+          30,
+          60,
+          90,
+          120,
+          150,
+          180,
+          210,
+          240,
+          270,
+          300,
+          330,
+          360
+        ],
+        "trainable_params": 876257,
+        "matches_supplement_876257": true,
+        "nll_connected_params": 696303,
+        "non_nll_params": 179954,
+        "all_20_submodules_exact_match": true,
+        "output_shapes_ok": true
+      }
+    }
+  }
+}

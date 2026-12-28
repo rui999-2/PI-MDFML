@@ -1,0 +1,82 @@
+{
+  "generate_synthetic.py": {
+    "path": "C:\\Users\\86166\\Documents\\666\\boundary_unknown\\data\\generate_synthetic.py",
+    "size_bytes": 8425,
+    "sha256": "71da45835986e3c58ce4517c50d0168c23bad91f7e4b48e198b1cd2c98c97a9e"
+  },
+  "pi_mdfml.py": {
+    "path": "C:\\Users\\86166\\Documents\\666\\boundary_unknown\\models\\pi_mdfml.py",
+    "size_bytes": 21756,
+    "sha256": "a9c587eb2fc04a438234ab160a5c6fcdd890046e70fe76181ec8f6d5343b0efb"
+  },
+  "run_p0c_fair_probabilistic_baselines.py": {
+    "path": "D:\\文档\\PI-MDFML_应急备份_20261103_112103\\当前工作区\\work\\run_p0c_fair_probabilistic_baselines.py",
+    "size_bytes": 32884,
+    "sha256": "7f80fe66e394a41563c532d10aae4d69e27d776e757ec78a95c7bdc2b42dd829"
+  },
+  "P0-1_独立复核结果.json": {
+    "path": "D:\\文档\\PI-MDFML_应急备份_20261103_112103\\当前工作区\\outputs\\P0-1_独立复核结果.json",
+    "size_bytes": 10924,
+    "sha256": "c14168d00a428e40bb6be73229717b4d4d1ad0a5a7a5c99f55b40932b538adc4"
+  },
+  "Supplement.pdf": {
+    "path": "C:\\Users\\86166\\.gemini\\antigravity\\brain\\9ddad765-7b29-49dd-95c9-d4de31c47f11\\.user_uploaded\\media_1798441607302_072f1830.pdf",
+    "size_bytes": 1473515,
+    "sha256": "b18715d47e7f67bf8611bec5d5da5844932c05f810038ce60114e8239e54de46"
+  },
+  "script:r2_3_common.py": {
+    "path": "C:\\Users\\86166\\Documents\\Codex\\2026-12-27\\codex-e-f-text-2026-11\\outputs\\R2_3_2x2_reconstruction\\scripts\\r2_3_common.py",
+    "size_bytes": 53431,
+    "sha256": "9ad3242b5c53c34fc2372de1246178293dea54f074855f56188fac610f21b19a"
+  },
+  "script:run_r2_3_preflight_and_smoke.py": {
+    "path": "C:\\Users\\86166\\Documents\\Codex\\2026-12-27\\codex-e-f-text-2026-11\\outputs\\R2_3_2x2_reconstruction\\scripts\\run_r2_3_preflight_and_smoke.py",
+    "size_bytes": 26330,
+    "sha256": "362d87175bafeb58fbcdaf87388215a36e8082b82c81ade1e2d0edf16103f78f"
+  },
+  "script:run_r2_3_full.py": {
+    "path": "C:\\Users\\86166\\Documents\\Codex\\2026-12-27\\codex-e-f-text-2026-11\\outputs\\R2_3_2x2_reconstruction\\scripts\\run_r2_3_full.py",
+    "size_bytes": 17196,
+    "sha256": "53c770afbbc88a0c9283f480951160101c5d0c9fa8f6f9b89fa96bd48044abdb"
+  },
+  "script:summarize_and_plot_r2_3.py": {
+    "path": "C:\\Users\\86166\\Documents\\Codex\\2026-12-27\\codex-e-f-text-2026-11\\outputs\\R2_3_2x2_reconstruction\\scripts\\summarize_and_plot_r2_3.py",
+    "size_bytes": 32524,
+    "sha256": "3482f72ff43ca45f8e54df21bfe2e2e4e64b2218a79582bc28808ff5ff03ccf0"
+  },
+  "config:protocol_freeze.json": {
+    "path": "C:\\Users\\86166\\Documents\\Codex\\2026-12-27\\codex-e-f-text-2026-11\\outputs\\R2_3_2x2_reconstruction\\protocol_freeze.json",
+    "size_bytes": 8247,
+    "sha256": "651f14bba005ededec56533d3ecf5faf946d6c8799a5a5a80538541b2148339e"
+  },
+  "config:preflight_and_smoke_report.json": {
+    "path": "C:\\Users\\86166\\Documents\\Codex\\2026-12-27\\codex-e-f-text-2026-11\\outputs\\R2_3_2x2_reconstruction\\preflight_and_smoke_report.json",
+    "size_bytes": 14277,
+    "sha256": "e8d69a2fe24709eeced21bd2316f9dccef39c1fcab819f6a7fca17b31638d541"
+  },
+  "data:paired_2x2_seed_123.npz": {
+    "path": "C:\\Users\\86166\\Documents\\Codex\\2026-12-27\\codex-e-f-text-2026-11\\outputs\\R2_3_2x2_reconstruction\\data\\paired_2x2_seed_123.npz",
+    "size_bytes": 9606096,
+    "sha256": "b5a481707d674b2e340847192aa16b9c265515008c3f3bff00bb7b23750f55a7"
+  },
+  "data:paired_2x2_seed_2024.npz": {
+    "path": "C:\\Users\\86166\\Documents\\Codex\\2026-12-27\\codex-e-f-text-2026-11\\outputs\\R2_3_2x2_reconstruction\\data\\paired_2x2_seed_2024.npz",
+    "size_bytes": 9611354,
+    "sha256": "065774c552f6dc02919b0dad55cb39e07ec1a2464824303cab94fffb796b029e"
+  },
+  "data:paired_2x2_seed_2025.npz": {
+    "path": "C:\\Users\\86166\\Documents\\Codex\\2026-12-27\\codex-e-f-text-2026-11\\outputs\\R2_3_2x2_reconstruction\\data\\paired_2x2_seed_2025.npz",
+    "size_bytes": 9603029,
+    "sha256": "0ce310397a0e5a2c355a08995235bb0af8415f69b5f9ca66db367fbce0d42f7c"
+  },
+  "data:paired_2x2_seed_3407.npz": {
+    "path": "C:\\Users\\86166\\Documents\\Codex\\2026-12-27\\codex-e-f-text-2026-11\\outputs\\R2_3_2x2_reconstruction\\data\\paired_2x2_seed_3407.npz",
+    "size_bytes": 9604925,
+    "sha256": "965202b511ec7d700e5551c8038df19d8bb2a322f1ebd0239164047ccd8544f0"
+  },
+  "data:paired_2x2_seed_42.npz": {
+    "path": "C:\\Users\\86166\\Documents\\Codex\\2026-12-27\\codex-e-f-text-2026-11\\outputs\\R2_3_2x2_reconstruction\\data\\paired_2x2_seed_42.npz",
+    "size_bytes": 9602386,
+    "sha256": "9a9357de77e9b516f2ff0bacc62548899e3e40d1e777045084830ba50625ba4b"
+  }
+}

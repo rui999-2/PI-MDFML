@@ -1,0 +1,8 @@
+{
+  "files_checked": 40,
+  "total_rows_checked": 256000,
+  "zero_hit_rows_total": 0,
+  "min_ess_overall": 538.0062376892018,
+  "max_rel_se_overall": 0.040186666488717444,
+  "failures": []
+}

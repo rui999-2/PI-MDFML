@@ -68,3 +68,9 @@ See `requirements.txt` for exact library versions.
 ## 5. Citation
 
 If you use these scripts, configurations, or numerical summaries, please cite the accompanying manuscript and archived release (see `CITATION.cff`).
+
+---
+
+## 6. Added in `v1.1.0-conhyd-r1` (Staged): Runnable Independent Reconstructed 2×2 Sensitivity Suite
+
+The directory `r2_3_2x2_reconstructed_suite/` adds the **complete, end-to-end runnable** Python implementation, frozen protocol metadata, all seed-level and eight-contrast summary CSVs, and vector `Fig. S14` for the independent reconstructed 2×2 observation-count × monitoring-horizon sensitivity analysis (main Sections 3.3, 4.3, 5.4; Supplementary Section S7, Tables S51–S53, Fig. S14). Unlike the historical F:-drive evaluation scripts in `scripts/`, this suite requires no external historical directories and executes end-to-end on CPU with `requirements.txt`.
