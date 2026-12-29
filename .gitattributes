@@ -1,0 +1,21 @@
+# Enforce deterministic LF line endings across Windows/macOS/Linux so SHA-256 manifests match Git blobs
+* text=auto eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.csv text eol=lf
+*.json text eol=lf
+*.tex text eol=lf
+*.bib text eol=lf
+*.txt text eol=lf
+*.svg text eol=lf
+*.cff text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+LICENSE* text eol=lf
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pt binary
+*.npz binary
+*.zip binary

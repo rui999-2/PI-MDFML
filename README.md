@@ -1,5 +1,13 @@
 # PI-MDFML: Physics-Informed Multi-Domain Fusion Learning for Groundwater Source Identification
 
+## Journal of Contaminant Hydrology · R1
+
+For *Assessing uncertainty in locating two groundwater contaminant sources under sparse monitoring*, use the [companion archive](conhyd_r1_probabilistic_archive/) at [v1.1.1-conhyd-r1](https://github.com/rui999-2/PI-MDFML/tree/v1.1.1-conhyd-r1/conhyd_r1_probabilistic_archive). Start with the [standalone observation-schedule sensitivity analysis](conhyd_r1_probabilistic_archive/r2_3_2x2_reconstructed_suite/README.md). The archive describes which historical inputs and checkpoints are unavailable.
+
+## Earlier deterministic study
+
+The results, instructions and citation below refer to the earlier study on unknown boundary conditions.
+
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-1.9+-orange.svg)](https://pytorch.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)

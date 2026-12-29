@@ -2,6 +2,7 @@
 """Independent verification, 2x2 factorial aggregation, report generation, and plotting for R2-3."""
 from __future__ import annotations
 
+import argparse
 import csv
 import json
 import math
@@ -603,7 +604,12 @@ def write_markdown_report(
 
 
 def main() -> int:
-    print("=== [1/4] Reading & verifying all 40 per-case CSVs (256,000 rows) ===", flush=True)
+    global OUTPUT_ROOT
+    parser = argparse.ArgumentParser(description="Verify all 40 per-case CSVs and generate summary report & plots")
+    parser.add_argument("--root", "--out-dir", dest="root", type=Path, default=SCRIPT_DIR.parent, help="Experiment directory containing per_case/")
+    args = parser.parse_args()
+    OUTPUT_ROOT = args.root.resolve()
+    print(f"=== [1/4] Reading & verifying all 40 per-case CSVs under {OUTPUT_ROOT} ===", flush=True)
     seed_rows, audit = load_and_verify_per_case()
     print(json.dumps(audit, ensure_ascii=False, indent=2), flush=True)
 

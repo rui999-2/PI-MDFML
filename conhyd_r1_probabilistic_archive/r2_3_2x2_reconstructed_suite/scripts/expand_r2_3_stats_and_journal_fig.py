@@ -2,17 +2,19 @@
 """Expanded 2x2 statistical tables (all 8 paired contrasts + 4-level inside/outside
 complete/missing summaries) and journal-grade 4-panel Fig. S14.
 
-Strictly read-only on per_case/*.csv (ZERO retraining, ZERO parameter changes).
-Outputs written inside outputs/R2_3_2x2_reconstruction/summaries & figures.
+Strictly read-only on input per_case/*.csv (or archived summaries/per_seed_summary.csv
+when raw per-case CSVs are not present). Writes all outputs strictly under --out-dir
+(defaulting to --root).
 """
 from __future__ import annotations
 
+import argparse
 import csv
-import json
 import math
 import sys
+from collections import defaultdict
 from pathlib import Path
-from typing import Dict, List, Tuple
+from typing import Dict, List, Optional, Sequence, Tuple
 
 import matplotlib
 matplotlib.use("Agg")
@@ -21,7 +23,7 @@ import numpy as np
 from scipy import stats
 
 SCRIPT_DIR = Path(__file__).resolve().parent
-OUTPUT_ROOT = SCRIPT_DIR.parent
+SUITE_ROOT = SCRIPT_DIR.parent
 sys.path.insert(0, str(SCRIPT_DIR))
 
 import r2_3_common as C
@@ -49,16 +51,28 @@ METRICS = [
 ]
 
 
-def load_per_seed_verified() -> List[dict]:
-    """Recompute per-seed metrics directly from all 40 verified per-case CSVs."""
-    from collections import defaultdict
+def load_per_seed_from_per_case(root: Path) -> Tuple[List[dict], List[int]]:
+    """Recompute per-seed metrics directly from <root>/per_case/*.csv."""
+    per_case_dir = root / "per_case"
+    available_csvs = sorted(per_case_dir.glob("*_per_case.csv"))
+    if not available_csvs:
+        raise FileNotFoundError(f"No *_per_case.csv files found in {per_case_dir}")
 
-    per_case_dir = OUTPUT_ROOT / "per_case"
+    # Discover seeds present across ALL 2 models x 4 arms
+    discovered_seeds = sorted(
+        {
+            int(p.stem.split("_seed_")[1].split("_per_case")[0])
+            for p in available_csvs
+            if "_seed_" in p.stem
+        }
+    )
     seed_rows: List[dict] = []
     for model in C.MODEL_ORDER:
         for arm in C.ARM_ORDER:
-            for seed in C.SEEDS:
+            for seed in discovered_seeds:
                 p = per_case_dir / f"{model}_{arm}_seed_{seed}_per_case.csv"
+                if not p.is_file():
+                    raise FileNotFoundError(f"Incomplete per_case set; missing {p}")
                 groups = defaultdict(list)
                 with p.open("r", encoding="utf-8-sig", newline="") as f:
                     for row in csv.DictReader(f):
@@ -99,12 +113,51 @@ def load_per_seed_verified() -> List[dict]:
                                 "vol95_1e8_m4": float(np.mean([x[3] for x in g95])) / 1e8,
                             }
                         )
-    return seed_rows
+    return seed_rows, discovered_seeds
 
 
-def compute_expanded_contrasts(seed_rows: List[dict]) -> Tuple[List[dict], List[dict], List[dict]]:
+def load_per_seed_from_csv(csv_path: Path) -> Tuple[List[dict], List[int]]:
+    """Load archived per_seed_summary.csv directly for read-only verification of Tables S51-S53 and Fig. S14."""
+    if not csv_path.is_file():
+        raise FileNotFoundError(f"per_seed_summary.csv not found: {csv_path}")
+    seed_rows: List[dict] = []
+    seeds_seen = set()
+    with csv_path.open("r", encoding="utf-8-sig", newline="") as f:
+        for row in csv.DictReader(f):
+            s = int(row["seed"])
+            seeds_seen.add(s)
+            seed_rows.append(
+                {
+                    "model": row["model"],
+                    "arm": row["arm"],
+                    "n_obs": int(row["n_obs"]),
+                    "horizon_days": int(row["horizon_days"]),
+                    "seed": s,
+                    "spatial_stratum": row["spatial_stratum"],
+                    "head_mode": row["head_mode"],
+                    "n_cases": int(row["n_cases"]),
+                    "rmse_m": float(row["rmse_m"]),
+                    "nll_nat": float(row["nll_nat"]),
+                    "cov50_pct": float(row["cov50_pct"]),
+                    "cov80_pct": float(row["cov80_pct"]),
+                    "cov90_pct": float(row["cov90_pct"]),
+                    "cov95_pct": float(row["cov95_pct"]),
+                    "vol50_1e8_m4": float(row["vol50_1e8_m4"]),
+                    "vol80_1e8_m4": float(row["vol80_1e8_m4"]),
+                    "vol90_1e8_m4": float(row["vol90_1e8_m4"]),
+                    "vol95_1e8_m4": float(row["vol95_1e8_m4"]),
+                }
+            )
+    return seed_rows, sorted(seeds_seen)
+
+
+def compute_expanded_contrasts(
+    seed_rows: List[dict],
+    seeds: Sequence[int],
+) -> Tuple[List[dict], List[dict], List[dict]]:
     idx = {(r["model"], r["spatial_stratum"], r["head_mode"], r["arm"], r["seed"]): r for r in seed_rows}
-    t_crit = float(stats.t.ppf(0.975, df=len(C.SEEDS) - 1))  # 2.776445
+    n_s = len(seeds)
+    t_crit = float(stats.t.ppf(0.975, df=n_s - 1)) if n_s >= 2 else float("nan")
 
     cell_rows: List[dict] = []
     contrast_rows: List[dict] = []
@@ -121,17 +174,17 @@ def compute_expanded_contrasts(seed_rows: List[dict]) -> Tuple[List[dict], List[
                         "arm": arm,
                         "n_obs": int(C.ARMS[arm]["n_obs"]),
                         "horizon_days": int(C.ARMS[arm]["horizon_days"]),
-                        "n_seeds": len(C.SEEDS),
+                        "n_seeds": n_s,
                     }
                     for mk, _ in METRICS:
-                        vals = np.array([idx[(model, stratum, head, arm, s)][mk] for s in C.SEEDS], dtype=np.float64)
+                        vals = np.array([idx[(model, stratum, head, arm, s)][mk] for s in seeds], dtype=np.float64)
                         rec[f"{mk}_mean"] = float(vals.mean())
-                        rec[f"{mk}_sd"] = float(vals.std(ddof=1))
+                        rec[f"{mk}_sd"] = float(vals.std(ddof=1)) if n_s >= 2 else 0.0
                     cell_rows.append(rec)
 
                 for mk, mlbl in METRICS:
                     by_c: Dict[str, List[float]] = {ck: [] for ck, _ in ALL_EIGHT_CONTRASTS}
-                    for s in C.SEEDS:
+                    for s in seeds:
                         y8_240 = idx[(model, stratum, head, "T8_D240", s)][mk]
                         y8_360 = idx[(model, stratum, head, "T8_D360", s)][mk]
                         y12_240 = idx[(model, stratum, head, "T12_D240", s)][mk]
@@ -149,65 +202,65 @@ def compute_expanded_contrasts(seed_rows: List[dict]) -> Tuple[List[dict], List[
                     for ck, clbl in ALL_EIGHT_CONTRASTS:
                         arr = np.asarray(by_c[ck], dtype=np.float64)
                         mean_d = float(arr.mean())
-                        sd_d = float(arr.std(ddof=1))
-                        se_d = sd_d / math.sqrt(len(arr))
-                        ci_lo = mean_d - t_crit * se_d
-                        ci_hi = mean_d + t_crit * se_d
-                        dz = (mean_d / sd_d) if sd_d > 0 else float("nan")
+                        sd_d = float(arr.std(ddof=1)) if n_s >= 2 else float("nan")
+                        se_d = (sd_d / math.sqrt(n_s)) if n_s >= 2 else float("nan")
+                        ci_lo = (mean_d - t_crit * se_d) if n_s >= 2 else float("nan")
+                        ci_hi = (mean_d + t_crit * se_d) if n_s >= 2 else float("nan")
+                        dz = (mean_d / sd_d) if (n_s >= 2 and sd_d > 0) else float("nan")
                         p_ex = C.exact_sign_flip_p_value(arr)
                         n_neg = int(np.sum(arr < 0))
                         n_pos = int(np.sum(arr > 0))
                         n_zero = int(np.sum(arr == 0))
-                        contrast_rows.append(
-                            {
-                                "model": model,
-                                "spatial_stratum": stratum,
-                                "head_mode": head,
-                                "metric": mk,
-                                "metric_label": mlbl,
-                                "contrast": ck,
-                                "contrast_label": clbl,
-                                "n_seeds": len(arr),
-                                "mean_diff": mean_d,
-                                "sd_diff": sd_d,
-                                "cohens_dz": dz,
-                                "ci95_low_t": ci_lo,
-                                "ci95_high_t": ci_hi,
-                                "exact_sign_flip_p": p_ex,
-                                "neg_pos_zero_seeds": f"{n_neg}/{n_pos}" if n_zero == 0 else f"{n_neg}/{n_pos} (0:{n_zero})",
-                                "seed_42": float(arr[0]),
-                                "seed_123": float(arr[1]),
-                                "seed_2024": float(arr[2]),
-                                "seed_2025": float(arr[3]),
-                                "seed_3407": float(arr[4]),
-                            }
-                        )
+                        row_d = {
+                            "model": model,
+                            "spatial_stratum": stratum,
+                            "head_mode": head,
+                            "metric": mk,
+                            "metric_label": mlbl,
+                            "contrast": ck,
+                            "contrast_label": clbl,
+                            "n_seeds": n_s,
+                            "mean_diff": mean_d,
+                            "sd_diff": sd_d,
+                            "cohens_dz": dz,
+                            "ci95_low_t": ci_lo,
+                            "ci95_high_t": ci_hi,
+                            "exact_sign_flip_p": p_ex,
+                            "neg_pos_zero_seeds": f"{n_neg}/{n_pos}" if n_zero == 0 else f"{n_neg}/{n_pos} (0:{n_zero})",
+                        }
+                        for si, sv in zip(seeds, arr):
+                            row_d[f"seed_{si}"] = float(sv)
+                        contrast_rows.append(row_d)
 
-        # Exploratory inside-minus-outside 50% coverage contrast per arm & head mode
         for head in ("complete", "missing"):
             for arm in C.ARM_ORDER:
-                out_vals = np.array([idx[(model, "outside", head, arm, s)]["cov50_pct"] for s in C.SEEDS], dtype=np.float64)
-                in_vals = np.array([idx[(model, "inside", head, arm, s)]["cov50_pct"] for s in C.SEEDS], dtype=np.float64)
+                out_vals = np.array([idx[(model, "outside", head, arm, s)]["cov50_pct"] for s in seeds], dtype=np.float64)
+                in_vals = np.array([idx[(model, "inside", head, arm, s)]["cov50_pct"] for s in seeds], dtype=np.float64)
                 gaps = in_vals - out_vals
                 mean_g = float(gaps.mean())
-                sd_g = float(gaps.std(ddof=1))
-                se_g = sd_g / math.sqrt(len(gaps))
+                sd_g = float(gaps.std(ddof=1)) if n_s >= 2 else float("nan")
+                se_g = (sd_g / math.sqrt(n_s)) if n_s >= 2 else float("nan")
                 spatial_gap_rows.append(
                     {
                         "model": model,
                         "head_mode": head,
                         "arm": arm,
+                        "n_seeds": n_s,
                         "outside_cov50_mean": float(out_vals.mean()),
-                        "outside_cov50_sd": float(out_vals.std(ddof=1)),
+                        "outside_cov50_sd": float(out_vals.std(ddof=1)) if n_s >= 2 else 0.0,
+                        "outside_cov50_min": float(out_vals.min()),
+                        "outside_cov50_max": float(out_vals.max()),
                         "outside_all_below_50": bool(np.all(out_vals < 50.0)),
                         "inside_cov50_mean": float(in_vals.mean()),
-                        "inside_cov50_sd": float(in_vals.std(ddof=1)),
+                        "inside_cov50_sd": float(in_vals.std(ddof=1)) if n_s >= 2 else 0.0,
+                        "inside_cov50_min": float(in_vals.min()),
+                        "inside_cov50_max": float(in_vals.max()),
                         "inside_all_above_50": bool(np.all(in_vals > 50.0)),
                         "gap_in_minus_out_pp_mean": mean_g,
                         "gap_in_minus_out_pp_sd": sd_g,
-                        "gap_ci95_low_t": mean_g - t_crit * se_g,
-                        "gap_ci95_high_t": mean_g + t_crit * se_g,
-                        "gap_cohens_dz": float(mean_g / sd_g) if sd_g > 0 else float("nan"),
+                        "gap_ci95_low_t": (mean_g - t_crit * se_g) if n_s >= 2 else float("nan"),
+                        "gap_ci95_high_t": (mean_g + t_crit * se_g) if n_s >= 2 else float("nan"),
+                        "gap_cohens_dz": float(mean_g / sd_g) if (n_s >= 2 and sd_g > 0) else float("nan"),
                         "gap_exact_sign_flip_p": C.exact_sign_flip_p_value(gaps),
                         "seeds_in_gt_out": f"{int(np.sum(gaps > 0))}/{len(gaps)}",
                     }
@@ -215,16 +268,14 @@ def compute_expanded_contrasts(seed_rows: List[dict]) -> Tuple[List[dict], List[
     return cell_rows, contrast_rows, spatial_gap_rows
 
 
-def make_journal_fig_s14(seed_rows: List[dict], cell_rows: List[dict]) -> List[Path]:
-    """Generate clean, journal-style 4-panel Fig. S14 (PDF, SVG, 300-DPI PNG).
-
-    (a) MLP-GMM outside/complete RMSE interaction plot
-    (b) PI-MDFML-R outside/complete RMSE interaction plot (shared y-axis with (a))
-    (c) MLP-GMM outside vs. inside nominal 50% joint coverage (complete heads)
-    (d) PI-MDFML-R outside vs. inside nominal 50% joint coverage (shared y-axis with (c))
-    Zero internal working labels (no R2-3, no F:, no internal audit text).
-    """
-    fig_dir = OUTPUT_ROOT / "figures"
+def make_journal_fig_s14(
+    out_dir: Path,
+    seed_rows: List[dict],
+    cell_rows: List[dict],
+    seeds: Sequence[int],
+) -> List[Path]:
+    """Generate clean, journal-style 4-panel Fig. S14 (PDF, SVG, 300-DPI PNG) inside out_dir/figures/."""
+    fig_dir = out_dir / "figures"
     fig_dir.mkdir(parents=True, exist_ok=True)
 
     plt.rcParams.update(
@@ -247,7 +298,6 @@ def make_journal_fig_s14(seed_rows: List[dict], cell_rows: List[dict]) -> List[P
     seed_idx = {(r["model"], r["spatial_stratum"], r["head_mode"], r["arm"], r["seed"]): r for r in seed_rows}
     cell_idx = {(r["model"], r["spatial_stratum"], r["head_mode"], r["arm"]): r for r in cell_rows}
 
-    # Okabe-Ito colorblind-safe palette
     c_blue = "#0072B2"
     c_vermilion = "#D55E00"
     c_teal = "#009E73"
@@ -255,10 +305,8 @@ def make_journal_fig_s14(seed_rows: List[dict], cell_rows: List[dict]) -> List[P
 
     fig, axes = plt.subplots(2, 2, figsize=(11.2, 8.0), dpi=300)
 
-    # ------------------------------------------------------------------
-    # Top row (a, b): Outside / Complete RMSE 2x2 interaction (shared y)
-    # ------------------------------------------------------------------
-    rmse_ylim = (39.5, 59.5)
+    all_rmses = [seed_idx[(m, "outside", "complete", a, s)]["rmse_m"] for m in C.MODEL_ORDER for a in C.ARM_ORDER for s in seeds]
+    rmse_ylim = (39.5, 59.5) if (min(all_rmses) >= 39.5 and max(all_rmses) <= 59.5) else (min(all_rmses) - 3.0, max(all_rmses) + 5.0)
     top_specs = [
         (0, "mlp_gmm", "(a) MLP-GMM: localisation RMSE"),
         (1, "pi_mdfml_r", "(b) PI-MDFML-R (reconstructed): localisation RMSE"),
@@ -270,7 +318,7 @@ def make_journal_fig_s14(seed_rows: List[dict], cell_rows: List[dict]) -> List[P
             (360, c_vermilion, "s", "T8_D360", "T12_D360"),
         ]:
             offset = -0.04 if h_days == 240 else 0.04
-            for s in C.SEEDS:
+            for s in seeds:
                 y8 = seed_idx[(model, "outside", "complete", arm8, s)]["rmse_m"]
                 y12 = seed_idx[(model, "outside", "complete", arm12, s)]["rmse_m"]
                 ax.plot([0 + offset, 1 + offset], [y8, y12], color=col, alpha=0.25, lw=1.0, zorder=1)
@@ -283,13 +331,13 @@ def make_journal_fig_s14(seed_rows: List[dict], cell_rows: List[dict]) -> List[P
             ax.errorbar(
                 [0 + offset, 1 + offset],
                 [m8, m12],
-                yerr=[sd8, sd12],
+                yerr=[sd8, sd12] if len(seeds) >= 2 else None,
                 color=col,
                 marker=marker,
                 markersize=6.5,
                 lw=2.2,
                 capsize=4,
-                label=f"{h_days}-day horizon (mean ± SD)",
+                label=f"{h_days}-day horizon (mean ± SD)" if len(seeds) >= 2 else f"{h_days}-day horizon",
                 zorder=4,
             )
 
@@ -303,10 +351,7 @@ def make_journal_fig_s14(seed_rows: List[dict], cell_rows: List[dict]) -> List[P
         ax.grid(axis="y", ls="--", alpha=0.35)
         ax.legend(frameon=True, facecolor="white", framealpha=0.92, edgecolor="#cccccc", loc="upper right")
 
-    # ------------------------------------------------------------------
-    # Bottom row (c, d): Outside vs. Inside 50% joint coverage (shared y)
-    # ------------------------------------------------------------------
-    cov_ylim = (15.0, 102.0)
+    cov_ylim = (0.0, 105.0) if len(seeds) < 2 else (15.0, 102.0)
     arm_x = np.arange(len(C.ARM_ORDER))
     arm_xlabels = ["8 obs\n240 d", "8 obs\n360 d", "12 obs\n240 d", "12 obs\n360 d"]
     bot_specs = [
@@ -318,11 +363,10 @@ def make_journal_fig_s14(seed_rows: List[dict], cell_rows: List[dict]) -> List[P
         ax.axhline(50.0, color="#222222", ls="--", lw=1.25, zorder=1, label="Nominal 50%")
 
         for stratum, col, marker, off, lbl in [
-            ("inside", c_teal, "^", -0.09, "Inside clusters (mean ± SD)"),
-            ("outside", c_purple, "o", +0.09, "Outside clusters (mean ± SD)"),
+            ("inside", c_teal, "^", -0.09, "Inside clusters (mean ± SD)" if len(seeds) >= 2 else "Inside clusters"),
+            ("outside", c_purple, "o", +0.09, "Outside clusters (mean ± SD)" if len(seeds) >= 2 else "Outside clusters"),
         ]:
-            # Individual seed markers connected across schedules
-            for s in C.SEEDS:
+            for s in seeds:
                 ys = [seed_idx[(model, stratum, "complete", arm, s)]["cov50_pct"] for arm in C.ARM_ORDER]
                 ax.plot(arm_x + off, ys, color=col, alpha=0.22, lw=0.9, zorder=2)
                 ax.scatter(arm_x + off, ys, color=col, alpha=0.45, s=16, zorder=3)
@@ -332,7 +376,7 @@ def make_journal_fig_s14(seed_rows: List[dict], cell_rows: List[dict]) -> List[P
             ax.errorbar(
                 arm_x + off,
                 means,
-                yerr=sds,
+                yerr=sds if len(seeds) >= 2 else None,
                 color=col,
                 marker=marker,
                 markersize=6.2,
@@ -373,56 +417,55 @@ def make_journal_fig_s14(seed_rows: List[dict], cell_rows: List[dict]) -> List[P
 
 
 def main() -> int:
-    seed_rows = load_per_seed_verified()
-    cell_rows, contrast_rows, spatial_gap_rows = compute_expanded_contrasts(seed_rows)
+    parser = argparse.ArgumentParser(description="Compute expanded 2x2 statistics and generate 4-panel Fig. S14")
+    parser.add_argument("--root", type=Path, default=SUITE_ROOT, help="Input experiment directory containing per_case/ or summaries/per_seed_summary.csv")
+    parser.add_argument("--out-dir", type=Path, default=None, help="Output directory for summaries/ and figures/ (defaults to --root)")
+    parser.add_argument("--from-per-seed-csv", type=Path, default=None, help="Optional explicit path to archived per_seed_summary.csv when raw per_case/*.csv files are absent")
+    args = parser.parse_args()
 
-    sum_dir = OUTPUT_ROOT / "summaries"
+    root = args.root.resolve()
+    out_dir = (args.out_dir if args.out_dir is not None else root).resolve()
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    per_case_dir = root / "per_case"
+    archived_csv = args.from_per_seed_csv if args.from_per_seed_csv is not None else (root / "summaries" / "per_seed_summary.csv")
+
+    if args.from_per_seed_csv is not None:
+        print(f"[MODE] Loading explicit archived per-seed CSV: {archived_csv}", flush=True)
+        seed_rows, seeds = load_per_seed_from_csv(archived_csv)
+    elif per_case_dir.is_dir() and any(per_case_dir.glob("*_per_case.csv")):
+        print(f"[MODE] Recomputing from raw per_case/*.csv under: {per_case_dir}", flush=True)
+        seed_rows, seeds = load_per_seed_from_per_case(root)
+    elif archived_csv.is_file():
+        print(f"[MODE] Raw per_case/*.csv not present; recomputing Tables S51-S53 & Fig. S14 from archived: {archived_csv}", flush=True)
+        seed_rows, seeds = load_per_seed_from_csv(archived_csv)
+    else:
+        raise FileNotFoundError(
+            f"Neither {per_case_dir}/*_per_case.csv nor {archived_csv} found. "
+            "Run run_r2_3_full.py --out-dir <root> first or pass --from-per-seed-csv."
+        )
+
+    cell_rows, contrast_rows, spatial_gap_rows = compute_expanded_contrasts(seed_rows, seeds)
+
+    sum_dir = out_dir / "summaries"
+    sum_dir.mkdir(parents=True, exist_ok=True)
+    C.atomic_write_csv(sum_dir / "per_seed_summary.csv", seed_rows)
     C.atomic_write_csv(sum_dir / "four_cell_all_regimes_4level.csv", cell_rows)
     C.atomic_write_csv(sum_dir / "paired_contrasts_all_8_summary.csv", contrast_rows)
     C.atomic_write_csv(sum_dir / "exploratory_spatial_cov50_gap.csv", spatial_gap_rows)
 
-    figs = make_journal_fig_s14(seed_rows, cell_rows)
+    figs = make_journal_fig_s14(out_dir, seed_rows, cell_rows, seeds)
 
-    # Print key verification numbers to stdout for exact audit
-    print("=== PRIMARY ENDPOINT (OUTSIDE / COMPLETE RMSE): ALL 8 CONTRASTS ===")
+    print(f"=== COMPLETED (seeds={seeds}, n_seeds={len(seeds)}, out_dir={out_dir}) ===", flush=True)
     for r in contrast_rows:
         if r["spatial_stratum"] == "outside" and r["head_mode"] == "complete" and r["metric"] == "rmse_m":
             print(
-                f"{r['model']:10s} | {r['contrast']:26s} | {r['mean_diff']:+7.3f} +/- {r['sd_diff']:.3f} m | "
-                f"dz={r['cohens_dz']:+6.2f} | 95%CI=[{r['ci95_low_t']:+7.3f}, {r['ci95_high_t']:+7.3f}] | "
-                f"p={r['exact_sign_flip_p']:.4f} | neg/pos={r['neg_pos_zero_seeds']}"
+                f"  {r['model']:10s} | {r['contrast']:26s} | mean={r['mean_diff']:+7.3f} m | "
+                f"p={r['exact_sign_flip_p']:.4f} | neg/pos={r['neg_pos_zero_seeds']}",
+                flush=True,
             )
-
-    print("\n=== EXPLORATORY SPATIAL 50% COVERAGE GAP (COMPLETE HEADS) ===")
-    for r in spatial_gap_rows:
-        if r["head_mode"] == "complete":
-            print(
-                f"{r['model']:10s} | {r['arm']:8s} | Out={r['outside_cov50_mean']:5.2f}+/-{r['outside_cov50_sd']:.2f}% "
-                f"(all<50={r['outside_all_below_50']}) | In={r['inside_cov50_mean']:5.2f}+/-{r['inside_cov50_sd']:.2f}% "
-                f"(all>50={r['inside_all_above_50']}) | Gap={r['gap_in_minus_out_pp_mean']:+6.2f}+/-{r['gap_in_minus_out_pp_sd']:.2f} pp"
-            )
-
-    print("\n=== EXPLORATORY SPATIAL 50% COVERAGE GAP (MISSING HEADS) ===")
-    for r in spatial_gap_rows:
-        if r["head_mode"] == "missing":
-            print(
-                f"{r['model']:10s} | {r['arm']:8s} | Out={r['outside_cov50_mean']:5.2f}+/-{r['outside_cov50_sd']:.2f}% "
-                f"| In={r['inside_cov50_mean']:5.2f}+/-{r['inside_cov50_sd']:.2f}% "
-                f"| Gap={r['gap_in_minus_out_pp_mean']:+6.2f}+/-{r['gap_in_minus_out_pp_sd']:.2f} pp"
-            )
-
-    print("\n=== FULL 4-LEVEL SUMMARY (OUTSIDE & INSIDE, COMPLETE & MISSING) ===")
-    for r in cell_rows:
-        print(
-            f"{r['model']:10s} | {r['spatial_stratum']:7s}/{r['head_mode']:8s} | {r['arm']:8s} | "
-            f"RMSE={r['rmse_m_mean']:5.2f}+/-{r['rmse_m_sd']:.2f} | NLL={r['nll_nat_mean']:6.3f}+/-{r['nll_nat_sd']:.3f} | "
-            f"C50/80/90/95={r['cov50_pct_mean']:5.2f}/{r['cov80_pct_mean']:5.2f}/{r['cov90_pct_mean']:5.2f}/{r['cov95_pct_mean']:5.2f} | "
-            f"V50/95={r['vol50_1e8_m4_mean']:.3f}/{r['vol95_1e8_m4_mean']:.3f}"
-        )
-
-    print("\n=== SAVED FIGURES ===")
     for p in figs:
-        print(f"  {p} ({p.stat().st_size:,} B)")
+        print(f"  [FIG] {p} ({p.stat().st_size:,} B)", flush=True)
     return 0
 
 

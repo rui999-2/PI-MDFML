@@ -1,0 +1,66 @@
+\documentclass[border=6pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\begin{document}
+\begin{minipage}{170mm}
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=3 by 1, horizontal sep=1.55cm},
+  width=.275\linewidth,
+  height=5.2cm,
+  grid=major,
+  grid style={gray!25},
+  tick label style={font=\footnotesize},
+  label style={font=\small},
+  title style={font=\small\bfseries},
+  xtick={1,2,3},
+  xticklabels={MLP-GMM,MLP-$t$,PI-MDFML},
+  xticklabel style={rotate=20, anchor=east, font=\footnotesize},
+  xmin=0.45, xmax=3.55,
+  legend style={font=\small, legend columns=2, draw=gray!40, fill=white, inner sep=4pt, column sep=9pt}
+]
+\nextgroupplot[title={(a) RMSE}, ylabel={RMSE (m)}, ymin=38, ymax=56, ybar=2pt, bar width=6.5pt, legend to name=complexitylegend]
+\addplot[draw=blue!75!black, fill=blue!65!white, error bars/.cd, y dir=both, y explicit] coordinates {
+(1,44.54) +- (0,0.85)
+(2,44.59) +- (0,2.06)
+(3,50.75) +- (0,2.67)
+};
+\addlegendentry{Complete heads}
+\addplot[draw=teal!80!black, fill=teal!55!white, error bars/.cd, y dir=both, y explicit] coordinates {
+(1,43.48) +- (0,0.82)
+(2,43.55) +- (0,2.17)
+(3,44.98) +- (0,2.19)
+};
+\addlegendentry{Missing heads}
+
+\nextgroupplot[title={(b) Joint NLL}, ylabel={NLL (nat)}, ymin=17.8, ymax=20.4, ybar=2pt, bar width=6.5pt]
+\addplot[draw=blue!75!black, fill=blue!65!white, error bars/.cd, y dir=both, y explicit] coordinates {
+(1,18.608) +- (0,0.109)
+(2,18.655) +- (0,0.141)
+(3,19.683) +- (0,0.284)
+};
+\addplot[draw=teal!80!black, fill=teal!55!white, error bars/.cd, y dir=both, y explicit] coordinates {
+(1,18.496) +- (0,0.102)
+(2,18.519) +- (0,0.111)
+(3,18.854) +- (0,0.186)
+};
+
+\nextgroupplot[title={(c) CPU forward cost}, ylabel={Forward time (ms/case)}, ymode=log, log origin=infty, ymin=0.005, ymax=1.2, ybar=0pt, bar width=10.5pt]
+\addplot[draw=orange!80!black, fill=orange!65!white, forget plot, error bars/.cd, y dir=both, y explicit] coordinates {
+(1,0.0130) +- (0,0.0007)
+(2,0.0137) +- (0,0.0006)
+(3,0.3314) +- (0,0.0143)
+};
+\node[font=\scriptsize, anchor=south] at (axis cs:1,0.016) {377k};
+\node[font=\scriptsize, anchor=south] at (axis cs:2,0.017) {377k};
+\node[font=\scriptsize, anchor=south] at (axis cs:3,0.42) {876k};
+\end{groupplot}
+\end{tikzpicture}
+\vspace{4pt}
+
+\pgfplotslegendfromname{complexitylegend}
+\end{minipage}
+\end{document}
